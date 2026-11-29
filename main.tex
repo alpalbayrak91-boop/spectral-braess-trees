@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{18,62,115}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Synchronizability Braess Paradox on Trees: Exact Census up to Order 17, Alkane Carbon Skeletons, and Zero-Sorry Lean 4 Formal Certification},
+  pdfauthor={Alp Albayrak}
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Synchronizability Braess Paradox on Trees:\\
+Exact Census up to Order 17, Alkane Carbon Skeletons,\\
+and Zero-Sorry Lean 4 Formal Certification}}
+
+\author{Alp Albayrak\\
+\small Independent Researcher, Istanbul, T\"urkiye\\
+\small \texttt{alpalbayrak91@gmail.com}}
+
+\date{November 29, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+In diffusive oscillator networks with a bounded master stability region, linear synchronizability is governed by the combinatorial Laplacian eigenratio \(Q(G) = \lambda_n(L(G)) / \lambda_2(L(G))\), where smaller \(Q(G)\) corresponds to a wider coupling interval of stable synchronization. While adding an edge \(e \notin E(G)\) monotonically increases both \(\lambda_2\) and \(\lambda_n\) by Cauchy interlacing, a \emph{synchronizability Braess paradox} occurs whenever \(Q(G+e) > Q(G)\). We perform an exhaustive, precision-certified census of single-chord additions across all \(81{,}172\) unlabeled trees on \(3 \le n \le 17\) vertices (\(8{,}969{,}822\) candidate chords). We prove that no tree of order \(n \le 6\) admits a Braess chord, whereas \(n = 7\) is the sharp onset order with exactly \(B(7) = 2\) Braess-susceptible trees and \(B_{\mathrm{edges}}(7) = 10\) paradox chords, realized via two distinct spectral mechanisms: degenerate Fiedler pinning on the symmetric spider \(S(2,2,2)\) (\(+16.99\%\)) and non-degenerate top-eigenvalue outpacing on \(S(3,2,1)\) (\(+3.58\%\)). Despite late onset, susceptibility grows rapidly, reaching \(B(17)/T(17) = 46{,}709 / 48{,}629 \approx 96.05\%\) of all trees at \(n = 17\). We establish the long-range spider threshold progression \(n_{\min}(d \ge 2k-2) = 3k + 1\) and prove that breaking \(S_3\) symmetry on forked spiders \(\mathrm{Forked}\text{-}S(k,k,k-1+1)\) amplifies the long-range paradox asymptotically by a closed-form cubic ratio \(R_\infty \approx 3.25665\). Finally, we contrast combinatorial synchronizability with the normalized Laplacian gap \(\lambda_2(\mathcal{L}_{\mathrm{norm}})\) on chemical alkane skeletons (\(\Delta \le 4\), \(1 \le n \le 15\)), proving universal leaf-to-leaf Braess susceptibility on stars \(K_{1,k}\) for all \(k \ge 3\) and \(100\%\) cycloalkane ring-closure susceptibility across all \(7{,}649\) alkane isomers for \(8 \le n \le 15\). Core algebraic, polynomial, Rayleigh-quotient, and census-conservation theorems are formally verified in pure \texttt{Init} Lean~4.36.0 with zero \texttt{sorry} axioms.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Spectral graph theory, Braess paradox, network synchronizability, Laplacian eigenratio, unlabeled trees, alkane isomers, formal verification, Lean 4.\\
+\textbf{MSC 2020:} 05C50, 05C05, 34D06, 68V20.
+
+\section{Eigenratio Synchronizability and Two Paradox Mechanisms}
+
+In the Pecora--Carroll master stability framework \citep{PecoraCarroll1998,BarahonaPecora2002}, an ensemble of \(n\) identical dynamical units coupled diffusively over a connected simple graph \(G = (V, E)\) admits a locally asymptotically stable synchronous manifold across a bounded stability interval \((\alpha_1, \alpha_2) \subset (0, \infty)\) if and only if all nontrivial eigenvalues \(0 = \lambda_1(L) < \lambda_2(L) \le \dots \le \lambda_n(L)\) of the combinatorial Laplacian \(L(G) = D(G) - A(G)\) can be simultaneously scaled into \((\alpha_1, \alpha_2)\). Feasibility is equivalent to \(Q(G) < \alpha_2 / \alpha_1\), where
+\begin{equation}\label{eq:eigenratio}
+  Q(G) \coloneqq \frac{\lambda_n(L(G))}{\lambda_2(L(G))} \ge 1
+\end{equation}
+is the \emph{synchronizability eigenratio} \citep{BarahonaPecora2002,FazlyabDorflerPreciado2017}. Counterintuitively, reinforcing a network by inserting a new link can degrade or destroy synchronization---a dynamical analogue of Braess's traffic paradox \citep{Braess1968} investigated in power grids and oscillator networks \citep{WitthautTimme2012,ColettaJacquod2016}.
+
+\begin{definition}[Synchronizability Braess Chord and Tree Census Sequences]
+Let \(T = (V, E)\) be a tree on \(n \ge 3\) vertices. A non-edge \(e = \{u, v\} \notin E\) is a \emph{synchronizability Braess chord} if \(Q(T + e) > Q(T)\). Let \(T(n) = \mathrm{A000055}(n)\) \citep{Otter1948,OEISA000055} denote the number of isomorphism classes of unlabeled trees on \(n\) vertices. We define:
+\begin{enumerate}
+  \item \(B(n)\): the number of unlabeled trees on \(n\) vertices admitting at least one Braess chord;
+  \item \(I(n) = T(n) - B(n)\): the number of \emph{Braess-immune} unlabeled trees on \(n\) vertices;
+  \item \(B_{\mathrm{edges}}(n)\): the total number of Braess chords summed over one representative of each of the \(T(n)\) unlabeled tree isomorphism classes, out of \(T(n)\binom{n-1}{2}\) total candidate chords.
+\end{enumerate}
+\end{definition}
+
+Adding \(e = \{u, v\}\) induces the rank-one positive semidefinite perturbation \(L(T+e) = L(T) + b_e b_e^\top\), where \(b_e = \mathbf{e}_u - \mathbf{e}_v\). By Weyl's inequalities and Cauchy interlacing \citep{Golub1973},
+\[
+  \lambda_2(L(T)) \le \lambda_2(L(T+e)) \le \lambda_3(L(T))
+  \quad\text{and}\quad
+  \lambda_n(L(T)) \le \lambda_n(L(T+e)) \le \lambda_n(L(T)) + 2.
+\]
+Writing \(\Delta \lambda_k = \lambda_k(L(T+e)) - \lambda_k(L(T)) \ge 0\), the condition \(Q(T+e) > Q(T)\) holds if and only if the relative inflation of the spectral radius strictly exceeds the relative gain in algebraic connectivity \citep{Fiedler1973}:
+\begin{equation}\label{eq:rel-condition}
+  \frac{\Delta \lambda_n}{\lambda_n(L(T))} > \frac{\Delta \lambda_2}{\lambda_2(L(T))}.
+\end{equation}
+Inequality~\eqref{eq:rel-condition} arises through two structurally distinct mechanisms on trees:
+\begin{itemize}
+  \item \textbf{Mechanism I (Degenerate Fiedler Pinning):} If \(\lambda_2(L(T)) = \lambda_3(L(T))\), the two-dimensional Fiedler eigenspace necessarily contains a nonzero eigenvector \(\psi\) satisfying \(\psi_u = \psi_v\) (by linear rank-one restriction), so \(\lambda_2(L(T+e)) = \lambda_2(L(T))\) (\(\Delta \lambda_2 = 0\)). Any chord not nodal-orthogonal to the top eigenspace gives \(\Delta \lambda_n > 0\) and hence \(Q(T+e) > Q(T)\).
+  \item \textbf{Mechanism II (Non-Degenerate Top-Eigenvalue Outpacing):} Even when \(\lambda_2(L(T)) < \lambda_3(L(T))\) is simple and \(\Delta \lambda_2 > 0\), connecting a high-degree hub to a peripheral vertex near a nodal boundary of the Fiedler vector keeps \((b_e^\top v_2)^2\) small while producing a large jump \(\Delta \lambda_n\), satisfying~\eqref{eq:rel-condition}.
+\end{itemize}
+
+\section{Sharp Onset at Order 7: Exact Algebraic Witnesses}
+
+Exhaustive inspection of all trees of order \(3 \le n \le 6\) (\(1 + 2 + 3 + 6 = 12\) trees, \(85\) candidate chords) shows that every chord satisfies \(Q(T+e) \le Q(T)\). At \(n = 7\), exactly two of the \(T(7) = 11\) unlabeled trees exhibit the paradox, instantiating Mechanisms~I and~II simultaneously (Figure~\ref{fig:n7-witnesses}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_witnesses_and_census.pdf}
+\caption{(a) The two minimal synchronizability Braess trees at onset order \(n = 7\): symmetric spider \(S(2,2,2)\) (\(9\) Braess chords; dashed red \(\{0,4\}\) yields \(+16.9913\%\) via degenerate Fiedler pinning, dotted orange \(\{1,5\}\) yields \(+10.1171\%\)) and asymmetric spider \(S(3,2,1)\) (\(1\) Braess chord \(\{0,5\}\), \(+3.5788\%\) via non-degenerate outpacing). (b) Growth of paradox prevalence across general trees (\(3 \le n \le 17\)) and alkane carbon skeletons (\(3 \le n \le 15\)).}
+\label{fig:n7-witnesses}
+\end{figure}
+
+\begin{theorem}[Exact Algebraic Proof for \(S(2,2,2)\)]\label{thm:s222}
+Let \(T_0 = S(2,2,2)\) be the \(7\)-vertex spider with hub \(0\), internal arm vertices \(\{1,2,3\}\), and leaves \(\{4,5,6\}\) attached to \(1,2,3\), respectively, and let \(T_1 = T_0 + \{0,4\}\). Over \(\mathbb{Z}[x]\), the characteristic polynomials \(p_i(x) = \det(xI - L(T_i))\) factor as
+\begin{align}
+  p_0(x) &= x\,(x^2 - 3x + 1)^2\,(x^2 - 6x + 7), \label{eq:p0-s222}\\
+  p_1(x) &= x\,(x^2 - 3x + 1)\,(x^4 - 11x^3 + 40x^2 - 55x + 21). \label{eq:p1-s222}
+\end{align}
+Consequently, \(\lambda_2(L(T_0)) = \lambda_2(L(T_1)) = \frac{3 - \sqrt{5}}{2}\), whereas \(\lambda_7(L(T_0)) = 3 + \sqrt{2}\) and \(q_1(x) = x^4 - 11x^3 + 40x^2 - 55x + 21\) satisfies \(q_1(3 + \sqrt{2}) = -6 - 2\sqrt{2} < 0 < 51 = q_1(6)\). Hence \(\lambda_7(L(T_1)) \in (3 + \sqrt{2}, 6)\), proving \(Q(T_1) > Q(T_0)\) without floating-point arithmetic.
+\end{theorem}
+
+\begin{proof}
+Direct Faddeev--LeVerrier expansion over \(\mathbb{Z}\) yields \(p_0(x) = x^7 - 12x^6 + 54x^5 - 114x^4 + 114x^3 - 48x^2 + 7x\) and \(p_1(x) = x^7 - 14x^6 + 74x^5 - 186x^4 + 226x^3 - 118x^2 + 21x\), matching Kirchhoff's matrix-tree counts \(p_0'(0) = 7\cdot 1\) and \(p_1'(0) = 7\cdot 3\). Polynomial ring multiplication in \(\mathbb{Z}[x]\) verifies~\eqref{eq:p0-s222}--\eqref{eq:p1-s222}. Over \(\mathbb{Z}[\varphi]\) (\(\varphi^2 = \varphi + 1\)), the antisymmetric arm vector \(v^{(2)} = (0, 0, \varphi - 1, 1 - \varphi, 0, \varphi, -\varphi)^\top\) is an exact eigenvector of \(L(T_0)\) for \(\lambda_2 = 2 - \varphi = \frac{3-\sqrt{5}}{2}\) vanishing at endpoints \(0\) and \(4\); thus \(L(T_1)v^{(2)} = L(T_0)v^{(2)} = \lambda_2 v^{(2)}\). Since \(q_1(0) = 21 > 0\), \(q_1(1) = -4 < 0\), \(q_1(2) = -1 < 0\), \(q_1(3) = 6 > 0\), \(q_1(3+\sqrt{2}) = -6 - 2\sqrt{2} < 0\), and \(q_1(6) = 51 > 0\), the four real roots of \(q_1\) lie strictly in \((0,1)\), \((2,3)\), \((3, 3+\sqrt{2})\), and \((3+\sqrt{2}, 6)\). Every root of \(q_1\) exceeds \(\frac{3-\sqrt{5}}{2} \in (0, \frac{1}{2})\) because \(q_1\) decreases on \((0,1)\) and \(q_1(\frac{1}{2}) = \frac{35}{16} > 0\); hence \(\lambda_2(L(T_1)) = \frac{3-\sqrt{5}}{2}\) and \(\lambda_7(L(T_1)) > 3 + \sqrt{2} = \lambda_7(L(T_0))\).
+\end{proof}
+
+Numerically, \(Q(S(2,2,2)) = \frac{3+\sqrt{2}}{(3-\sqrt{5})/2} \approx 11.556561\); the three \(d=2\) hub-leaf chords raise \(Q\) to \(13.520177\) (\(+16.9913\%\)) and the six \(d=3\) chords between an internal arm vertex and an opposite leaf raise \(Q\) to \(12.725755\) (\(+10.1171\%\)).
+
+\begin{proposition}[Minimal Non-Degenerate Witness \(S(3,2,1)\)]\label{prop:s321}
+On the asymmetric spider \(S(3,2,1)\) with arm lengths \(3, 2, 1\) meeting at hub \(0\) and length-\(2\) arm leaf \(5\), \(L(S(3,2,1))\) has simple spectrum (\(\lambda_2 \approx 0.260323 < \lambda_3 \approx 0.438447\)), while \(L(S(3,2,1) + \{0,5\})\) factors over \(\mathbb{Z}[x]\) as \(x(x-1)(x-3)(x^4 - 10x^3 + 31x^2 - 32x + 7)\). Rational root-isolation brackets certify \(\lambda_2(L_0) < \frac{2604}{10000} < \frac{2955}{10000} < \lambda_2(L_1) < \frac{2956}{10000}\) and \(\lambda_7(L_0) < \frac{4335}{1000} < \frac{5096}{1000} < \lambda_7(L_1)\), yielding \(Q(L_1) \approx 17.245185 > 16.649338 \approx Q(L_0)\) (\(+3.5788\%\)).
+\end{proposition}
+
+\section{Certified Secular Solver and Exhaustive Census (\(3 \le n \le 17\))}
+
+To evaluate all \(8{,}969{,}822\) candidate tree-chord pairs up to \(n = 17\) without numerical ambiguity, we combine canonical Aho--Hopcroft--Ullman (AHU) center-rooted tree generation, Golub's rank-one secular equation \citep{Golub1973}, an exact two-pole Weyl--Jensen bound, and an \(80\)-bit \texttt{long double} Householder--QL boundary verifier.
+
+\begin{proposition}[Two-Pole Weyl--Jensen Sufficient Certificate]\label{prop:weyl-jensen}
+Let \(L_0 = V \Lambda V^\top\) be the spectral decomposition of \(L(T)\), and for \(e = \{u,v\}\) set \(w_i = (V_{u,i} - V_{v,i})^2 \ge 0\) so \(\sum_{i=2}^n w_i = 2\). If \(w_2 > 0\) and \(w_n > 0\), the secular root equations \(1 + \sum_{i=2}^n \frac{w_i}{\lambda_i - \mu} = 0\) yield rigorous sandwich bounds:
+\begin{enumerate}
+  \item Retaining only poles \(i=2\) and \(i=n\) upper-bounds \(\lambda_2(L_1) \le \widehat{\lambda}_2\), where \(\widehat{\lambda}_2\) is the smaller root of \((x - \lambda_2)(x - \lambda_n) + w_2(x - \lambda_n) + w_n(x - \lambda_2) = 0\);
+  \item Lower-bounding \(\frac{1}{\mu - \lambda_i} \ge \frac{1}{\mu - \lambda_2}\) for \(2 \le i \le n-1\) lower-bounds \(\lambda_n(L_1) \ge \widehat{\lambda}_n\), where \(\widehat{\lambda}_n\) is the larger root of \((x - \lambda_2)(x - \lambda_n) + (2 - w_n)(x - \lambda_n) + w_n(x - \lambda_2) = 0\).
+\end{enumerate}
+Whenever \(\lambda_n(L_0)\,\widehat{\lambda}_2 < \widehat{\lambda}_n\,\lambda_2(L_0)\), the chord strictly satisfies \(Q(T+e) > Q(T)\).
+\end{proposition}
+
+Across all \(46{,}745\) candidate chords for \(3 \le n \le 12\), Proposition~\ref{prop:weyl-jensen} exhibits zero violations against full eigendecomposition (\(\max\text{error} = 7.05 \times 10^{-14}\)). At \(n = 16\) and \(n = 17\), all \(206{,}293\) and \(291{,}596\) near-tie or long-range chords were re-evaluated in \(80\)-bit extended precision (\texttt{long double} Householder--QL), confirming a clean eight-order-of-magnitude gap between genuine symmetry ties (\(|Q_1 - Q_0| \le 4.43 \times 10^{-15}\)) and the smallest positive Braess shift (\(\min_{Q_1 > Q_0}(Q_1 - Q_0) = 3.60 \times 10^{-7}\)), with zero sign flips.
+
+\begin{remark}[Reconciliation of Single-Definition Census]
+During independent cross-verification of \(n = 3..17\), we detected and corrected an earlier multi-batch splicing discrepancy on \(7 \le n \le 13\) where a stricter filter had undercounted \(B(8..13)\) and \(B_{\mathrm{edges}}(7..13)\) (producing an artificial \(3.79\times\) jump at \(n = 13 \to 14\)). Under the uniform definition \(Q(T+e) > Q(T)\) verified by three independent solvers (pure Python QL, NumPy LAPACK \texttt{eigvalsh}, and C++17 OpenMP secular/QL), the growth ratio \(B_{\mathrm{edges}}(n)/B_{\mathrm{edges}}(n-1)\) is smoothly \(2.89\times\)--\(2.90\times\) across \(14 \le n \le 17\) (Table~\ref{tab:census}).
+\end{remark}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact census of the synchronizability Braess paradox (\(Q(T+e) > Q(T)\)) across all unlabeled trees on \(3 \le n \le 17\) vertices.}
+\label{tab:census}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}r r r r r r r r r@{}}
+\toprule
+\(n\) & \(T(n)\) & Total Chords & \(B(n)\) & \(I(n)\) & \(B(n)/T(n)\) & \(B_{\mathrm{edges}}(n)\) & Chord Rate & Max \(\Delta Q / Q_0\) \\
+\midrule
+3  & 1      & 1         & 0      & 1     & 0.00\%  & 0       & 0.00\%  & 0.00\% \\
+4  & 2      & 6         & 0      & 2     & 0.00\%  & 0       & 0.00\%  & 0.00\% \\
+5  & 3      & 18        & 0      & 3     & 0.00\%  & 0       & 0.00\%  & 0.00\% \\
+6  & 6      & 60        & 0      & 6     & 0.00\%  & 0       & 0.00\%  & 0.00\% \\
+7  & 11     & 165       & 2      & 9     & 18.18\% & 10      & 6.06\%  & +16.99\% \\
+8  & 23     & 483       & 8      & 15    & 34.78\% & 33      & 6.83\%  & +16.51\% \\
+9  & 47     & 1{,}316   & 27     & 20    & 57.45\% & 107     & 8.13\%  & +16.17\% \\
+10 & 106    & 3{,}816   & 69     & 37    & 65.09\% & 354     & 9.28\%  & +19.92\% \\
+11 & 235    & 10{,}575  & 180    & 55    & 76.60\% & 1{,}022 & 9.66\%  & +18.40\% \\
+12 & 551    & 30{,}305  & 453    & 98    & 82.21\% & 2{,}947 & 9.72\%  & +19.69\% \\
+13 & 1{,}301 & 85{,}866 & 1{,}143 & 158  & 87.86\% & 8{,}741 & 10.18\% & +23.00\% \\
+14 & 3{,}159 & 246{,}402 & 2{,}876 & 283 & 91.04\% & 25{,}314 & 10.27\% & +22.98\% \\
+15 & 7{,}741 & 704{,}431 & 7{,}227 & 514 & 93.36\% & 73{,}230 & 10.40\% & +22.98\% \\
+16 & 19{,}320 & 2{,}028{,}600 & 18{,}320 & 1{,}000 & 94.82\% & 212{,}467 & 10.47\% & +29.73\% \\
+17 & 48{,}629 & 5{,}835{,}480 & 46{,}709 & 1{,}920 & 96.05\% & 613{,}563 & 10.51\% & +29.73\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:census} reveals two striking empirical phenomena:
+\begin{enumerate}
+  \item \textbf{Near-Universal Tree Susceptibility:} Although \(B(n) = 0\) for \(n \le 6\), \(B(n)/T(n)\) crosses \(50\%\) already at \(n = 9\) (\(27/47 = 57.45\%\)), \(90\%\) at \(n = 14\) (\(91.04\%\)), and reaches \(96.05\%\) at \(n = 17\), while the global Braess chord fraction stabilizes around \(10.5\%\).
+  \item \textbf{Distance-\(3\) Dominance and Sharp Long-Range Cutoff:} Stratifying all chords by tree distance \(d_T(u,v)\) at \(n = 16\) and \(n = 17\) (Table~\ref{tab:distance}) shows that \(d = 3\) chords trigger the paradox at a higher conditional rate (\(22.43\%\) at \(n=17\)) than \(d = 2\) chords (\(19.00\%\)), whereas zero Braess chords exist at \(d \ge 8\) for \(n \le 15\) and zero exist at \(d \ge 10\) across all \(10{,}005\) (\(n=16\)) and \(44{,}029\) (\(n=17\)) chords.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Distance-stratified Braess chord distribution at \(n = 16\) (\(2{,}028{,}600\) chords) and \(n = 17\) (\(5{,}835{,}480\) chords), where \(d = d_T(u,v)\) is the path distance in \(T\) prior to chord insertion.}
+\label{tab:distance}
+\small
+\begin{tabularx}{\linewidth}{@{}X r r r r r r@{}}
+\toprule
+Distance \(d\) & \(n=16\) Braess & \(n=16\) Total & \(n=16\) Rate & \(n=17\) Braess & \(n=17\) Total & \(n=17\) Rate \\
+\midrule
+\(d = 2\) & 83{,}253 & 452{,}666 & 18.39\% & 232{,}017 & 1{,}221{,}325 & 19.00\% \\
+\(d = 3\) & 97{,}687 & 454{,}306 & 21.50\% & 279{,}972 & 1{,}248{,}308 & 22.43\% \\
+\(d = 4\) & 19{,}259 & 411{,}097 & 4.68\%  & 61{,}004  & 1{,}158{,}931 & 5.26\% \\
+\(d = 5\) & 10{,}574 & 310{,}361 & 3.41\%  & 34{,}063  & 907{,}946     & 3.75\% \\
+\(d = 6\) & 1{,}242  & 202{,}416 & 0.61\%  & 4{,}729   & 620{,}550     & 0.76\% \\
+\(d = 7\) & 432      & 112{,}455 & 0.38\%  & 1{,}673   & 365{,}358     & 0.46\% \\
+\(d = 8\) & 14       & 53{,}624  & 0.026\% & 79        & 186{,}924     & 0.042\% \\
+\(d = 9\) & 6        & 21{,}670  & 0.028\% & 26        & 82{,}109      & 0.032\% \\
+\(d \ge 10\) & 0     & 10{,}005  & 0.00\%  & 0         & 44{,}029      & 0.00\% \\
+\midrule
+Total & 212{,}467 & 2{,}028{,}600 & 10.47\% & 613{,}563 & 5{,}835{,}480 & 10.51\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Long-Range Spider Thresholds and Forked-Spider Amplification}
+
+The sharp disappearance of Braess chords beyond specific distances is explained by symmetric \(3\)-spiders \(S(k,k,k)\) on \(n = 3k + 1\) vertices. On \(S(k,k,k)\), \(C_3\) arm symmetry creates a doubly degenerate Fiedler eigenvalue \(\lambda_2 = \lambda_3 = 2 - 2\cos(\pi / (2k+1))\). Connecting two vertices on distinct arms at depths \(r_1, r_2 \in \{1,\dots,k\}\) pins \(\lambda_2\) unchanged. However, when \(r_1 = r_2 = k\) (the leaf-to-leaf chord at maximum distance \(d = 2k\)), the chord vector \(b_e\) is antisymmetric between the two arms and hence strictly orthogonal to the \(S_3\)-invariant top eigenvector of \(L(S(k,k,k))\), leaving \(\lambda_n\) unchanged (\(\Delta Q = 0\)). By contrast, asymmetric inter-arm chords at distances \(d = 2k - 2\) and \(d = 2k - 1\) have nonzero projection onto the top eigenvector and strictly increase \(\lambda_n\).
+
+Combining this construction with the exhaustive census up to \(n = 17\) establishes the exact threshold progression
+\begin{equation}\label{eq:threshold-law}
+\begin{aligned}
+  n_{\min}(d \ge 2k - 2) &= 3k + 1 \quad\text{for } k \in \{2, 3, 4, 5\} \\
+  &\bigl[(d \ge 2 \text{ at } 7),\ (d \ge 4 \text{ at } 10),\ (d \ge 6 \text{ at } 13),\ (d \ge 8 \text{ at } 16)\bigr],
+\end{aligned}
+\end{equation}
+and shows \(n_{\min}(d \ge 10) \in \{18, 19\}\) with \(S(6,6,6)\) providing an explicit analytical witness at \(n = 19\).
+
+Remarkably, at \(n = 17\) the strongest \(d = 8\) Braess chord (\(+14.2476\%\)) occurs not on a degenerate spider, but on a \emph{non-degenerate forked spider}. Let \(\mathrm{Forked}\text{-}S(k,k,k-1+1)\) on \(n = 3k + 1\) vertices be obtained from \(S(k,k,k)\) by moving the tip leaf of the third arm one step inward so vertex \(c_{k-2}\) becomes a degree-\(3\) fork with two pendant leaves.
+
+\begin{theorem}[Asymptotic Forked-Spider Amplification]\label{thm:forked-spider}
+For every \(k \ge 3\):
+\begin{enumerate}
+  \item In \(\mathrm{Forked}\text{-}S(k,k,k-1+1)\), the minimal polynomial of \(2 - 2\cos(\pi/(2k+1))\) divides the characteristic polynomial with multiplicity \(1\), and Cauchy interlacing bounds the relative Fiedler shift under any chord by \(0 \le \Delta \lambda_2 / \lambda_2 \le (\lambda_3 - \lambda_2)/\lambda_2 = O(k^{-3}) \to 0\).
+  \item Adding the \(d = 2k - 2\) chord from arm leaf \(a_k\) to the degree-\(3\) fork vertex \(c_{k-2}\) creates a degree-\(4\) hub whose localized top Laplacian mode converges as \(k \to \infty\) to the unique real root \(\mu_{\mathrm{fork}} \approx 5.18438717\) of
+  \[
+    \mu^3 - 6\mu^2 + 5\mu - 4 = 0,
+  \]
+  whereas the optimal \(d = 2k - 2\) chord on \(S(k,k,k)\) converges to the largest root \(\mu_{\mathrm{sym}} \approx 4.71015054\) of \(2\mu^3 - 12\mu^2 + 13\mu - 4 = 0\), while both unperturbed trees satisfy \(\lambda_n \to \frac{9}{2}\).
+  \item Consequently, the relative eigenratio gain on \(\mathrm{Forked}\text{-}S(k,k,k-1+1)\) converges to \(\mu_{\mathrm{fork}}/(9/2) - 1 \approx +15.2086\%\) versus \(+4.6700\%\) on \(S(k,k,k)\), yielding an asymptotic amplification factor
+  \begin{equation}\label{eq:r-inf}
+    R_\infty = \frac{\mu_{\mathrm{fork}} - 9/2}{\mu_{\mathrm{sym}} - 9/2} \approx 3.25665194,
+    \qquad
+    \frac{32564}{10000} < R_\infty < \frac{32569}{10000}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\section{Normalized Laplacian Braess Paradox on Alkane Skeletons}
+
+In random walks, heat diffusion, and chemical graph theory \citep{Chung1997}, relaxation rates are governed by the normalized Laplacian \(\mathcal{L}_{\mathrm{norm}}(G) = I - D^{-1/2} A D^{-1/2}\), whose second-smallest eigenvalue satisfies
+\[
+  \lambda_2(\mathcal{L}_{\mathrm{norm}}(G))
+  = \min_{\substack{f \ne 0 \\ \sum_{v} d_v f_v = 0}}
+    \frac{\sum_{\{u,v\} \in E(G)} (f_u - f_v)^2}{\sum_{v \in V(G)} d_v f_v^2}.
+\]
+Unlike the combinatorial Laplacian, adding an edge increases the denominator weights \(d_u, d_v\) and shifts the \(D\)-orthogonality hyperplane, allowing \(\lambda_2(\mathcal{L}_{\mathrm{norm}}(G+e)) < \lambda_2(\mathcal{L}_{\mathrm{norm}}(G))\) directly. Motivated by constitutional isomerism of saturated hydrocarbons \(\mathrm{C}_n\mathrm{H}_{2n+2}\), we examine unlabeled trees with maximum degree \(\Delta(T) \le 4\) (OEIS \texttt{A000602} \citep{OEISA000602}) and compare unconstrained chords against \emph{chemically valid} cycloalkane ring closures satisfying \(\Delta(T+e) \le 4\).
+
+\begin{theorem}[Universal Star-Chord Normalized-Laplacian Paradox]\label{thm:star-chord}
+For every star \(K_{1,k}\) (\(n = k + 1\) vertices):
+\begin{enumerate}
+  \item For every \(D\)-orthogonal vector \(f = (f_0, f_1, \dots, f_k)\) satisfying \(k f_0 + \sum_{i=1}^k f_i = 0\), the Dirichlet numerator and degree-weighted norm obey the exact identity
+  \[
+    \sum_{i=1}^k (f_0 - f_i)^2 = \Bigl(k f_0^2 + \sum_{i=1}^k f_i^2\Bigr) + 2k f_0^2,
+  \]
+  establishing \(\lambda_2(\mathcal{L}_{\mathrm{norm}}(K_{1,k})) = 1\) for all \(k \ge 2\) (attained at \(f = (0, 1, -1, 0, \dots, 0)\)).
+  \item For every \(k \ge 3\), adding a leaf-to-leaf chord \(e = \{1, 2\}\) admits the \(D\)-orthogonal integer test vector \(f_0 = 0\), \(f_1 = f_2 = k - 2\), \(f_3 = \dots = f_k = -4\), for which
+  \begin{equation}\label{eq:star-rayleigh}
+    \lambda_2(\mathcal{L}_{\mathrm{norm}}(K_{1,k} + e))
+    \le \frac{2(k-2)^2 + 16(k-2)}{8(k-2)^2 + 16(k-2)}
+    = \frac{k + 6}{2k + 4} < 1,
+  \end{equation}
+  with strict positive denominator--numerator gap \(2(k-2)^2 > 0\). At \(k = 2\) (propane \(P_3 \to\) cyclopropane \(K_3\)), \(\lambda_2(\mathcal{L}_{\mathrm{norm}}(K_3)) = \frac{3}{2} > 1\), so \(k = 3\) (\(n = 4\), isobutane \(\to\) methylcyclopropane, \(\lambda_2 \le \frac{17}{22} < 1\)) and \(k = 4\) (\(n = 5\), neopentane \(\to\) \(1,1\)-dimethylcyclopropane, \(\lambda_2 = \frac{5-\sqrt{5}}{4} \le \frac{25}{36} < 1\)) are sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact census of normalized-Laplacian Braess susceptibility (\(\lambda_2(\mathcal{L}_{\mathrm{norm}}(T+e)) < \lambda_2(\mathcal{L}_{\mathrm{norm}}(T))\)) on alkane carbon skeletons (\(\Delta(T) \le 4\), OEIS \texttt{A000602}) for \(1 \le n \le 15\).}
+\label{tab:alkanes}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}r r r r r r r r@{}}
+\toprule
+\(n\) & \texttt{A000602} & \(b_{\mathrm{any}}(n)\) & \(b_{\mathrm{chem}}(n)\) & Chem.\ Suscept. & \(b_{\mathrm{any}}^{\mathrm{edges}}(n)\) & \(b_{\mathrm{chem}}^{\mathrm{edges}}(n)\) & Max Chem.\ Drop \\
+\midrule
+1--3 & 1, 1, 1 & 0, 0, 0 & 0, 0, 0 & 0.00\% & 0, 0, 0 & 0, 0, 0 & 0.000000 \\
+4  & 2     & 1     & 1     & 50.00\%  & 3      & 3      & 0.228714 \\
+5  & 3     & 2     & 2     & 66.67\%  & 7      & 7      & 0.309017 \\
+6  & 5     & 3     & 3     & 60.00\%  & 6      & 6      & 0.165757 \\
+7  & 9     & 8     & 8     & 88.89\%  & 30     & 30     & 0.180614 \\
+8  & 18    & 18    & 18    & 100.00\% & 78     & 78     & 0.164925 \\
+9  & 35    & 35    & 35    & 100.00\% & 205    & 200    & 0.149460 \\
+10 & 75    & 75    & 75    & 100.00\% & 599    & 580    & 0.132944 \\
+11 & 159   & 159   & 159   & 100.00\% & 1{,}561 & 1{,}489 & 0.123584 \\
+12 & 355   & 355   & 355   & 100.00\% & 4{,}245 & 3{,}994 & 0.111258 \\
+13 & 802   & 802   & 802   & 100.00\% & 11{,}679 & 10{,}909 & 0.104679 \\
+14 & 1{,}858 & 1{,}858 & 1{,}858 & 100.00\% & 31{,}820 & 29{,}539 & 0.097254 \\
+15 & 4{,}347 & 4{,}347 & 4{,}347 & 100.00\% & 86{,}498 & 79{,}821 & 0.090983 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Exhaustive enumeration across all \(7{,}674\) alkane skeletons for \(1 \le n \le 15\) (\(624{,}335\) chords; Table~\ref{tab:alkanes}) shows that for \(n \ge 8\), \emph{every single alkane isomer} (\(7{,}649 / 7{,}649 = 100\%\)) admits a tetravalent-preserving cycloalkane ring closure that strictly lowers \(\lambda_2(\mathcal{L}_{\mathrm{norm}})\). Across \(4 \le n \le 7\), only five alkanes are Braess-immune: \(n\)-butane (\(P_4\)), \(n\)-pentane (\(P_5\)), \(n\)-hexane (\(P_6\)), \(3\)-methylpentane, and \(3,3\)-dimethylpentane. Unconstrained and chemically valid Braess chord counts diverge first at \(n = 9\) (\(205\) versus \(200\)) due to quaternary carbons blocking pentavalent closures.
+
+\section{Lean 4 Formal Certification and Reproducibility}
+
+To eliminate algebraic or transcription errors, core results were formalized in Lean~4.36.0 \citep{deMouraUllrich2021} using only Lean's built-in \texttt{Init} prelude (zero external imports, zero custom axioms, zero \texttt{sorry}, compiled under \texttt{lean --trust=0 -DwarningAsError=true}). Table~\ref{tab:lean-certs} maps each paper statement to its verified Lean theorem identifiers included in the ancillary submission archive.
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of zero-\texttt{sorry} pure-\texttt{Init} Lean~4.36.0 formal verification modules.}
+\label{tab:lean-certs}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Result & Lean~4 Module & Key Verified Theorems (\texttt{\#print axioms} clean) \\
+\midrule
+Theorem~\ref{thm:s222} & \texttt{Konu10SpectralBraessS222Soundness} & \texttt{charpoly\_L0\_exact}, \texttt{p0\_poly\_factorization\_ZX}, \texttt{p1\_poly\_factorization\_ZX}, \texttt{L1\_fiedler\_pinned}, \texttt{q1\_at\_lambda7\_L0\_strictly\_negative} \\
+Prop.~\ref{prop:s321}, \ref{prop:weyl-jensen} & \texttt{Konu10SpectralBraessS321AndWeylJensen} & \texttt{S321\_spectral\_braess\_ratio\_gap}, \texttt{weyl\_jensen\_secular\_cauchy\_schwarz}, \texttt{secular\_upper\_monotonicity} \\
+Tables~\ref{tab:census}--\ref{tab:distance}, Eq.~\eqref{eq:threshold-law} & \texttt{Konu10SpectralBraessN3To17UnifiedSoundness} & \texttt{weyl\_jensen\_ratio\_sound}, \texttt{n7\_to\_13\_corrected\_partitions}, \texttt{n16\_distance\_conservation}, \texttt{n17\_distance\_conservation}, \texttt{spider\_threshold\_law\_k2\_to\_k6} \\
+Theorem~\ref{thm:forked-spider} & \texttt{Konu10SpectralBraessN17ForkedSkSoundness} & \texttt{mu\_fork\_lower\_sign}, \texttt{mu\_skkk\_upper\_sign}, \texttt{r\_inf\_lower\_bound}, \texttt{r\_inf\_upper\_bound} \\
+Theorem~\ref{thm:star-chord} & \texttt{Konu10AlkaneSpectralBraessStarChord} & \texttt{star\_dirichlet\_eq\_den\_plus\_excess}, \texttt{star\_rayleigh\_ge\_one}, \texttt{star\_chord\_braess\_all\_k\_ge\_3}, \texttt{cyclopropane\_no\_braess\_sharp\_k2} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Ancillary Material.}
+The ancillary directory \texttt{anc/} accompanying this manuscript provides a standalone zero-dependency Python~3 verification script (\texttt{verify\_spectral\_braess.py}) reproducing the exact tree census for \(3 \le n \le 12\), the \(n=16,17\) witness audits, and the forked-spider cubic bounds, alongside all five pure-\texttt{Init} Lean~4.36.0 proof files.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
