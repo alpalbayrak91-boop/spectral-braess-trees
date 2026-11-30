@@ -1,0 +1,50 @@
+name: ProofGate Portfolio CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  proofgate-spectral-braess-ci:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Lean 4.36.0 toolchain via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none --no-modify-path
+          ~/.elan/bin/elan toolchain install leanprover/lean4:v4.36.0
+          ~/.elan/bin/elan default leanprover/lean4:v4.36.0
+      - name: Run Spectral Braess Unittest Suite
+        run: python -W error::DeprecationWarning -m unittest discover -s tests -v
+      - name: Run ProofGate v2.7.2 Composite Action (Lean 4.36.0 --trust=0 + leanchecker + SARIF v2.1.0)
+        uses: alpalbayrak91-boop/proofgate@28e453ced2d4054084bc632c16b8de8f9e63e767
+        with:
+          mode: check-repo-ci
+          target: .
+          verify_lean_kernel: "true"
+          sarif_out: sarif-out/spectral-braess-ci.sarif.json
+        env:
+          INPUT_MODE: check-repo-ci
+          INPUT_TARGET: .
+          INPUT_VERIFY_LEAN_KERNEL: "true"
+          INPUT_SARIF_OUT: sarif-out/spectral-braess-ci.sarif.json
+      - name: Upload OASIS SARIF v2.1.0 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spectral-braess-proofgate-sarif
+          path: sarif-out/*.sarif.json
+      - name: Upload SARIF to GitHub Code Scanning
+        uses: github/codeql-action/upload-sarif@v3
+        continue-on-error: true
+        with:
+          sarif_file: sarif-out/spectral-braess-ci.sarif.json
+          category: proofgate-spectral-braess-ci

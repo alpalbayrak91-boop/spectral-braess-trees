@@ -236,7 +236,7 @@ theorem prodD_pos (xs : List (Int × Int)) (h : AllValid xs) : 0 < prodD xs := b
     simp only [prodD]
     exact Int.mul_pos hd_pos (ih htl)
 
-theorem weyl_jensen_cross_nonneg (d : Int) (hd : 0 < d) (xs : List (Int × Int)) (h : AllValid xs) :
+theorem weyl_jensen_cross_nonneg (d : Int) (_hd : 0 < d) (xs : List (Int × Int)) (h : AllValid xs) :
     0 ≤ prodD xs * sumWD xs + d * d * sumWOverDNum xs - 2 * d * prodD xs * sumW xs := by
   induction xs with
   | nil => simp [prodD, sumWD, sumWOverDNum, sumW]
