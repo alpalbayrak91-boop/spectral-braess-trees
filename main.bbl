@@ -1,4 +1,4 @@
-\begin{thebibliography}{25}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -69,6 +69,13 @@ Ronen Eldan, Mikl{\'o}s~Z. R{\'a}cz, and Tselil Schramm.
   584--611, 2017.
 \newblock \doi{10.1002/rsa.20696}.
 
+\bibitem[Eriksson(2026)]{Eriksson2026}
+Lluis Eriksson.
+\newblock Exact quantitative laws for the spectral {B}raess paradox:
+  Multiplicative {W}eyl bounds, degeneracy immunity, and the asymmetric
+  {C}heeger-spectral rift.
+\newblock Zenodo preprint, 2026.
+
 \bibitem[Golub(1973)]{Golub1973}
 Gene~H. Golub.
 \newblock Some modified matrix eigenvalue problems.
@@ -80,6 +87,15 @@ Aric Hagberg and Daniel~A. Schult.
 \newblock Rewiring networks for synchronization.
 \newblock \emph{Chaos}, 18\penalty0 (3):\penalty0 037105, 2008.
 \newblock \doi{10.1063/1.2975842}.
+
+\bibitem[Jang et~al.(2024)Jang, Kempton, Kim, Knudson, Madras, and
+  Song]{JangEtAl2024}
+Jihyeug Jang, Mark Kempton, Sooyeong Kim, Adam Knudson, Neal Madras, and Minho
+  Song.
+\newblock Kemeny's constant and enumerating {B}raess edges in trees.
+\newblock \emph{Linear and Multilinear Algebra}, 73\penalty0 (8):\penalty0
+  1529--1565, 2024.
+\newblock \doi{10.1080/03081087.2024.2435403}.
 
 \bibitem[Kirkland and Zeng(2016)]{KirklandZeng2016}
 Steve Kirkland and Ze~Zeng.

@@ -131,6 +131,7 @@ def prop_2pole(nmax=12):
     import networkx as nx
     print("== [prop-2pole] Proposition 3.1 soundness test, 4 <= n <=", nmax, "(numerical)")
     checked = viol2 = violn = fires = 0
+    pinned_nonpole = viol_r = r_checked = 0
     true_braess_fired_ok = 0
     for n in range(4, nmax + 1):
         for G in nx.nonisomorphic_trees(n):
@@ -171,6 +172,36 @@ def prop_2pole(nmax=12):
                     lnhat = (-b + math.sqrt(b * b - 4 * c)) / 2
                     if l2hat < e1[1] - 1e-9:
                         viol2 += 1
+                    # case lambda_2(L1) = nu_j (j >= 3) with W_j = 0 (not a root of g)
+                    for nu in np.unique(np.round(ev[ev > l2 + 1e-9], 9)):
+                        Wj = w[np.abs(ev - nu) < 1e-8].sum()
+                        if Wj < 1e-12 and abs(e1[1] - nu) < 1e-9:
+                            pinned_nonpole += 1
+                            break
+                    # the root r of g in (nu_2, next pole) is an upper bound for lambda_2(L1)
+                    if n <= 9:
+                        groups = []
+                        for lam, wl in zip(ev, w):
+                            if lam < 1e-9:
+                                continue
+                            if groups and abs(lam - groups[-1][0]) < 1e-8:
+                                groups[-1][1] += wl
+                            else:
+                                groups.append([lam, wl])
+                        nus = np.array([g_[0] for g_ in groups])
+                        Ws = np.array([g_[1] for g_ in groups])
+                        P, Wp = nus[Ws > 1e-12], Ws[Ws > 1e-12]
+                        if len(P) >= 2 and abs(P[0] - l2) < 1e-7:
+                            lo_, hi_ = P[0], P[1]
+                            for _ in range(200):
+                                mid = 0.5 * (lo_ + hi_)
+                                if 1 + np.sum(Wp / (P - mid)) < 0:
+                                    lo_ = mid
+                                else:
+                                    hi_ = mid
+                            r_checked += 1
+                            if e1[1] > hi_ + 1e-7 or hi_ > l2hat + 1e-7:
+                                viol_r += 1
                     if lnhat > e1[-1] + 1e-9:
                         violn += 1
                     if ln * l2hat < lnhat * l2:
@@ -180,6 +211,20 @@ def prop_2pole(nmax=12):
     print("  chords tested (w2 > 0, wn > 0):", checked)
     print("  violations of lambda_2(L1) <= l2hat:", viol2, "; of lambda_n(L1) >= lnhat:", violn)
     print("  certificate fires on", fires, "chords; of these truly Braess:", true_braess_fired_ok)
+    print("  chords with lambda_2(L1) = nu_j (j >= 3, W_j = 0), i.e. not a secular root:", pinned_nonpole)
+    print("  n <= 9: chords checked for lambda_2(L1) <= r <= l2hat (r = first secular root above nu_2):",
+          r_checked, " violations:", viol_r)
+    # explicit example: P_4 + chord between its ends = C_4
+    L = np.array([[1, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 1]], dtype=float)
+    ev, V = np.linalg.eigh(L)
+    w = (V[0, :] - V[3, :]) ** 2
+    L1 = L.copy()
+    L1[0, 0] += 1
+    L1[3, 3] += 1
+    L1[0, 3] -= 1
+    L1[3, 0] -= 1
+    print("  P4 + {0,3} = C4: nu =", np.round(ev[1:], 6), " W =", np.round(w[1:], 6),
+          " lambda_2(C4) =", round(np.linalg.eigvalsh(L1)[1], 6))
 
 
 def spider(arms):
@@ -311,7 +356,6 @@ def thm_star():
     print("  ratio simplifies to", sp.factor(sp.cancel(num / den)))
     print("  den - num =", sp.factor(den - num))
     assert sp.simplify(num / den - (k + 6) / (2 * k + 4)) == 0
-    print("  printed denominator 8(k-2)^2+16(k-2) would give", sp.factor(sp.cancel(num / (8 * m**2 + 16 * m))))
     for kk in (3, 4):
         print("  k=%d: (k+6)/(2k+4) = %s" % (kk, sp.Rational(kk + 6, 2 * kk + 4)))
     for kk, (bb, aa, cc) in ((3, (-1, 2, -5)), (4, (-1, 3, -4))):
