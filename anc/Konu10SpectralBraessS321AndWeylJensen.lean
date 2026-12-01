@@ -2,7 +2,6 @@
 # Spectral Braess Paradox: Second Minimal n=7 Witness S(3,2,1) & General-n Weyl-Jensen 2-Pole Inequalities
 # (Zero-Sorry, Pure-Init Lean 4)
 
-Topic: KONU-10-DISIPLINLERARASI-BILIM (FLEX-202611290114-26EA45)
 Complements: formal/Konu10SpectralBraessS222Soundness.lean (completes both B(7)=2 minimal trees)
 
 Proves with 0 sorry and 0 non-standard axioms:
@@ -236,7 +235,7 @@ theorem prodD_pos (xs : List (Int × Int)) (h : AllValid xs) : 0 < prodD xs := b
     simp only [prodD]
     exact Int.mul_pos hd_pos (ih htl)
 
-theorem weyl_jensen_cross_nonneg (d : Int) (hd : 0 < d) (xs : List (Int × Int)) (h : AllValid xs) :
+theorem weyl_jensen_cross_nonneg (d : Int) (_hd : 0 < d) (xs : List (Int × Int)) (h : AllValid xs) :
     0 ≤ prodD xs * sumWD xs + d * d * sumWOverDNum xs - 2 * d * prodD xs * sumW xs := by
   induction xs with
   | nil => simp [prodD, sumWD, sumWOverDNum, sumW]

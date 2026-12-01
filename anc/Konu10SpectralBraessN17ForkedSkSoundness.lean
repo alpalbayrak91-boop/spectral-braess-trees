@@ -1,7 +1,5 @@
 /-
   Konu10SpectralBraessN17ForkedSkSoundness.lean
-  AlpLab Bulut v15 | Package: FLEX-202611290743-917A8D | Account: alchengtang7
-  Topic: KONU-10-DISIPLINLERARASI-BILIM | Cost: 0.0000 USD | chr(36) = 0.
 
   Formal verification (Lean 4.36.0, 0 sorry, 0 custom axioms) of:
   1. Exact n=17 Spectral Braess census invariants (T=48,629, B=46,709, I=1,920,

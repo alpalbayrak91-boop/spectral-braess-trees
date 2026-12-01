@@ -1,9 +1,6 @@
 """Exact Enumeration of Spectral Braess Paradox on Unlabeled Trees (n = 3..12, 551 trees at n=12)
 via Golub-BNS Rank-1 Secular Equation + Rigorous Weyl-Jensen 2-Pole Sufficient Certificate.
 
-Topic: KONU-10-DISIPLINLERARASI-BILIM (FLEX-202611290114-26EA45)
-Package: KOTA-K10-hortazork-202611290120
-Cost: 0.0000 USD (zero-dependency Python 3 stdlib)
 """
 
 import json

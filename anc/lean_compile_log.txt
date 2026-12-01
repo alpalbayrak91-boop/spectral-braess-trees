@@ -1,0 +1,6 @@
+Lean 4.36.0 --trust=0 -DwarningAsError=true verification log (2026-12-01)
+PASS: anc/Konu10SpectralBraessS222Soundness.lean (0 sorry, 0 warnings)
+PASS: anc/Konu10SpectralBraessS321AndWeylJensen.lean (0 sorry, 0 warnings, _hd fixed)
+PASS: anc/Konu10SpectralBraessN3To17UnifiedSoundness.lean (0 sorry, 0 warnings)
+PASS: anc/Konu10SpectralBraessN17ForkedSkSoundness.lean (0 sorry, 0 warnings)
+PASS: anc/Konu10AlkaneSpectralBraessStarChord.lean (0 sorry, 0 warnings)

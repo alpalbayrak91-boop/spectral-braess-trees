@@ -1,8 +1,6 @@
 /-!
 # Spectral Braess Paradox on S(2,2,2) — Exact Algebraic Proof (Zero-Sorry, Pure-Init Lean 4)
 
-Topic: KONU-10-DISIPLINLERARASI-BILIM (FLEX-202611290114-26EA45)
-Package: KOTA-K10-hortazork-202611290120
 
 Proves with 0 sorry and 0 non-standard axioms:
 1. Exact 7x7 integer Laplacian L0 of S(2,2,2) and rank-1 update L1 = L0 + e_04 e_04^T.

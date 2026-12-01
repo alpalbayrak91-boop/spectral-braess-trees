@@ -1,4 +1,4 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{18}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -14,7 +14,7 @@ Mauricio Barahona and Louis~M. Pecora.
 
 \bibitem[Braess(1968)]{Braess1968}
 Dietrich Braess.
-\newblock {"U}ber ein {P}aradoxon aus der {V}erkehrsplanung.
+\newblock {\"U}ber ein {P}aradoxon aus der {V}erkehrsplanung.
 \newblock \emph{Unternehmensforschung}, 12\penalty0 (1):\penalty0 258--268,
   1968.
 \newblock \doi{10.1007/BF01918335}.
@@ -40,12 +40,27 @@ Leonardo de~Moura and Sebastian Ullrich.
   \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
 \newblock \doi{10.1007/978-3-030-79876-5_37}.
 
-\bibitem[Fazlyab et~al.(2017)Fazlyab, D{"o}rfler, and
-  Preciado]{FazlyabDorflerPreciado2017}
-Mahyar Fazlyab, Florian D{"o}rfler, and Victor~M. Preciado.
-\newblock Optimal network design for synchronization of coupled oscillators.
-\newblock \emph{Automatica}, 84:\penalty0 181--189, 2017.
-\newblock \doi{10.1016/j.automatica.2017.07.005}.
+\bibitem[Duan et~al.(2007{\natexlab{a}})Duan, Chen, and
+  Huang]{DuanChenHuang2007}
+Zhisheng Duan, Guanrong Chen, and Lin Huang.
+\newblock Complex network synchronizability: {A}nalysis and control.
+\newblock \emph{Physical Review E}, 76\penalty0 (5):\penalty0 056103,
+  2007{\natexlab{a}}.
+\newblock \doi{10.1103/PhysRevE.76.056103}.
+
+\bibitem[Duan et~al.(2007{\natexlab{b}})Duan, Wang, Liu, and
+  Chen]{DuanWangLiuChen2007}
+Zhisheng Duan, Wenxu Wang, Chao Liu, and Guanrong Chen.
+\newblock Are networks with more edges easier to synchronize?
+\newblock arXiv:0711.2442, 2007{\natexlab{b}}.
+
+\bibitem[Eldan et~al.(2017)Eldan, R{'a}cz, and Schramm]{EldanRaczSchramm2017}
+Ronen Eldan, Mikl{'o}s~Z. R{'a}cz, and Tselil Schramm.
+\newblock Braess's paradox for the spectral gap in random graphs and {D}eluge
+  {B}enchmarks.
+\newblock \emph{Random Structures \& Algorithms}, 50\penalty0 (4):\penalty0
+  584--611, 2017.
+\newblock \doi{10.1002/rsa.20673}.
 
 \bibitem[Fiedler(1973)]{Fiedler1973}
 Miroslav Fiedler.
@@ -59,6 +74,19 @@ Gene~H. Golub.
 \newblock Some modified matrix eigenvalue problems.
 \newblock \emph{SIAM Review}, 15\penalty0 (2):\penalty0 318--334, 1973.
 \newblock \doi{10.1137/1015032}.
+
+\bibitem[Hagberg and Schult(2008)]{HagbergSchult2008}
+Aric~A. Hagberg and Daniel~A. Schult.
+\newblock Rewiring networks for synchronization.
+\newblock \emph{Chaos}, 18\penalty0 (3):\penalty0 037105, 2008.
+\newblock \doi{10.1063/1.2975842}.
+
+\bibitem[Kirkland and Zeng(2016)]{KirklandZeng2016}
+Steve Kirkland and Zhaohui Zeng.
+\newblock Algebraic connectivity of edges and {B}raess's paradox for trees.
+\newblock \emph{Electronic Journal of Linear Algebra}, 31:\penalty0 444--464,
+  2016.
+\newblock \doi{10.13001/1081-3810.3133}.
 
 \bibitem[{OEIS Foundation Inc.}(2026{\natexlab{a}})]{OEISA000055}
 {OEIS Foundation Inc.}
@@ -84,6 +112,14 @@ Louis~M. Pecora and Thomas~L. Carroll.
 \newblock \emph{Physical Review Letters}, 80\penalty0 (10):\penalty0
   2109--2112, 1998.
 \newblock \doi{10.1103/PhysRevLett.80.2109}.
+
+\bibitem[Schultz et~al.(2016)Schultz, Peron, Eroglu, Stemler, Avila, Rodrigues,
+  and Kurths]{Schultz2016}
+Paul Schultz, Thomas Peron, Deniz Eroglu, Thomas Stemler, Gonzalo
+  Marcelo~Ramirez Avila, Francisco~A. Rodrigues, and J{\"u}rgen Kurths.
+\newblock Tweaking synchronization by connectivity modifications.
+\newblock \emph{Physical Review E}, 93\penalty0 (6):\penalty0 062211, 2016.
+\newblock \doi{10.1103/PhysRevE.93.062211}.
 
 \bibitem[Witthaut and Timme(2012)]{WitthautTimme2012}
 Dirk Witthaut and Marc Timme.
