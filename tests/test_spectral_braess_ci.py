@@ -61,7 +61,7 @@ class TestSpectralBraessCi(unittest.TestCase):
 
     def test_04_all_six_lean_proof_files_zero_sorry_and_axiom_free(self) -> None:
         lean_files = sorted(ROOT.rglob("*.lean"))
-        self.assertEqual(len(lean_files), 10)
+        self.assertEqual(len(lean_files), 9)
         for lf in lean_files:
             src = lf.read_text(encoding="utf-8")
             nb = re.sub(r"/-.*?-/", "", src, flags=re.DOTALL)

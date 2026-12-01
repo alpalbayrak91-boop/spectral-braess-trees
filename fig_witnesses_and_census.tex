@@ -38,7 +38,7 @@
   \draw[crimson,line width=1.45pt,densely dashed] (s0) to[bend right=42] (s4);
   \draw[amber,line width=1.2pt,densely dotted] (s1) to[bend right=26] (s5);
 
-  \node[align=center,font=\scriptsize] at (1.85,0.78) {\textbf{\(S(2,2,2)\)}: \(9\) Braess chords\\\(\{0,4\}\): \(+16.99\%\) (Fiedler pinned)};
+  \node[align=center,font=\scriptsize] at (1.95,0.70) {\textbf{\(S(2,2,2)\)}: \(9\) Braess chords\\\(\{0,4\}\): \(+16.99\%\)\\(Fiedler pinned)};
 
   % S(3,2,1)
   \node[hnode] (t0) at (6.35,3.05) {0};
@@ -86,7 +86,7 @@
 
   % Onset line at n=7
   \draw[black!55,line width=0.65pt,dash dot] (11.65,1.20) -- (11.65,5.15);
-  \node[right,font=\scriptsize,text=black!75] at (11.7100,2.55) {Onset \(n=7\)};
+  \node[right,font=\scriptsize,text=black!75] at (11.7100,4.45) {Onset \(n=7\)};
 
   % Curves
   \draw[navy,line width=1.35pt] (9.85,1.2) -- (10.3,1.2) -- (10.75,1.2) -- (11.2,1.2) -- (11.65,1.8908) -- (12.1,2.5216) -- (12.55,3.3831) -- (13.0,3.6734) -- (13.45,4.1108) -- (13.9,4.324) -- (14.35,4.5387) -- (14.8,4.6595) -- (15.25,4.7477) -- (15.7,4.8032) -- (16.15,4.8499);
@@ -141,18 +141,18 @@
   \node[rotate=90,font=\scriptsize] at (8.98,3.18) {Percentage (\%)};
 
   % Legend box
-  \filldraw[fill=white,draw=black!40,rounded corners=1.5pt] (12.05,1.35) rectangle (16.05,2.78);
-  \draw[navy,line width=1.3pt] (12.22,2.52) -- (12.68,2.52);
-  \filldraw[navy] (12.45,2.52) circle (1.4pt);
-  \node[right,font=\tiny] at (12.74,2.52) {Trees \(B(n)/T(n)\) [\(Q\)]};
+  \filldraw[fill=white,draw=black!40,rounded corners=1.5pt] (13.100,2.050) rectangle (16.100,3.480);
+  \draw[navy,line width=1.3pt] (13.270,3.220) -- (13.730,3.220);
+  \filldraw[navy] (13.500,3.220) circle (1.4pt);
+  \node[right,font=\tiny] at (13.790,3.220) {Trees \(B(n)/T(n)\)};
 
-  \draw[forest,line width=1.15pt,densely dashed] (12.22,2.07) -- (12.68,2.07);
-  \filldraw[forest] (12.395,2.015) rectangle (12.505,2.125);
-  \node[right,font=\tiny] at (12.74,2.07) {Alkanes \(b_{\mathrm{chem}}(n)/\mathrm{A000602}(n)\)};
+  \draw[forest,line width=1.15pt,densely dashed] (13.270,2.770) -- (13.730,2.770);
+  \filldraw[forest] (13.445,2.715) rectangle (13.555,2.825);
+  \node[right,font=\tiny] at (13.790,2.770) {Alkanes \(b_{\mathrm{chem}}/\mathrm{A000602}\)};
 
-  \draw[crimson,line width=1.15pt,densely dotted] (12.22,1.62) -- (12.68,1.62);
-  \filldraw[crimson] (12.45,1.69) -- (12.39,1.57) -- (12.51,1.57) -- cycle;
-  \node[right,font=\tiny] at (12.74,1.62) {Chord rate \(B_{\mathrm{edges}}(n)/\text{Total}\)};
+  \draw[crimson,line width=1.15pt,densely dotted] (13.270,2.320) -- (13.730,2.320);
+  \filldraw[crimson] (13.500,2.390) -- (13.440,2.270) -- (13.560,2.270) -- cycle;
+  \node[right,font=\tiny] at (13.790,2.320) {Chord rate \(B_{\mathrm{edges}}/\text{total}\)};
 
 \end{tikzpicture}
 \end{document}

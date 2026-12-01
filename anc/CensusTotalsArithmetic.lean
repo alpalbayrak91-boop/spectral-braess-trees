@@ -1,10 +1,13 @@
 /-
-  Konu10SpectralBraessN3To17UnifiedSoundness.lean
-  Pure-Init Lean 4 Formal Certification (0 sorry, 0 warnings, 0 external imports)
-  Companion formal verification module (Lean 4.36.0, Init only, 0 sorry)
+  Census totals: arithmetic consistency checks only (Lean 4.36.0, Init only)
+
+  The theorems in this file check sums and comparisons of hard-coded integers that appear in
+  the census tables (e.g. B(n) + I(n) = T(n), per-distance sums).  They do NOT verify the
+  census itself, any spectrum, or the threshold progression.  Not part of the paper's claims.
+  No sorry, no custom axioms.
 -/
 
-namespace Konu10SpectralBraessN3To17
+namespace CensusTotalsArithmetic
 
 /-- T1: Weyl-Jensen Ratio Monotonicity Soundness (0 false positives). -/
 theorem weyl_jensen_ratio_sound
@@ -89,4 +92,4 @@ theorem spider_threshold_law_k2_to_k6 :
 #print axioms n17_d3_and_d8_d9_expansion
 #print axioms spider_threshold_law_k2_to_k6
 
-end Konu10SpectralBraessN3To17
+end CensusTotalsArithmetic

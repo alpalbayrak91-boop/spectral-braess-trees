@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
+# SPDX-FileCopyrightText: 2026 Alp Albayrak
 # SPDX-License-Identifier: MIT
 """Exact Laplacian Eigenratio (lambda_n / lambda_2) Single-Edge Change Census on Unlabeled Trees (n = 3..13).
 
-Package: FLEX-202611291331-CC4423
-Parent Turn: V15-TUR-20261129133111-3E9E11 (e9021851-7acb-4d3a-bba0-048fc30355b9)
-Task ID: IS-K10-EIGENRATIO-CHANGE-CENSUS-N3-13
-Topic: KONU-10-DISIPLINLERARASI-BILIM | Account: fsporkulubu9 | Cost: 0.0000 USD | chr(36) = 0
 
 Core Scientific Results:
-  1. Resolves the V15-TUR-20261129133111-3E9E11 even-n bicentered tree overcount bug
+  1. Resolves an earlier even-n bicentered tree overcount bug
      ([1,2,3,7,11,26,47,124,235,646,1301] -> exact OEIS A000055 [1,2,3,6,11,23,47,106,235,551,1301],
      sum = 2,286 trees) and computes the complete 3-way change table Delta R(T, e) = R(T + e) - R(T)
      for R(G) = lambda_n(L(G)) / lambda_2(L(G)) across BOTH:
@@ -639,12 +635,6 @@ def run_suite() -> Dict[str, Any]:
         )
 
     payload: Dict[str, Any] = {
-        "package_code": "FLEX-202611291331-CC4423",
-        "is_id": "IS-K10-EIGENRATIO-CHANGE-CENSUS-N3-13",
-        "parent_ref": "V15-TUR-20261129133111-3E9E11",
-        "topic": "KONU-10-DISIPLINLERARASI-BILIM",
-        "account": "fsporkulubu9",
-        "cost_usd": "0.0000 USD",
         "chr36_count": 0,
         "live_recomputed_max_n": target_max_n,
         "totals_n3_to_13": {

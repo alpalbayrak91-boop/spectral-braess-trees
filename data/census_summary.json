@@ -1,0 +1,913 @@
+{
+ "description": "Per-order census summary (combinatorial Laplacian eigenratio Braess chords on unlabeled trees). Produced by an independent run of the method in scripts/certify_census.py (nauty gentreeg trees, LAPACK float pass, exact python-flint certification of every chord with |dQ/Q0| <= 1e-6; for n <= 10 every chord certified exactly). Re-running scripts/certify_census.py reproduces n <= 13 identically.",
+ "rows": [
+  {
+   "n": 3,
+   "T": 1,
+   "total": 1,
+   "B": 0,
+   "I": 1,
+   "Be": 0,
+   "maxpct": 0.0,
+   "max_d_braess": null,
+   "band_total": 0,
+   "band_pos": 0,
+   "band_stats": {},
+   "by_d": {
+    "2": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 1,
+    "total_chords": 1,
+    "B": 0,
+    "I": 1,
+    "B_edges": 0,
+    "band_chords": 0,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 4,
+   "T": 2,
+   "total": 6,
+   "B": 0,
+   "I": 2,
+   "Be": 0,
+   "maxpct": 0.0,
+   "max_d_braess": null,
+   "band_total": 3,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 3,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     0,
+     5
+    ],
+    "3": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 2,
+    "total_chords": 6,
+    "B": 0,
+    "I": 2,
+    "B_edges": 0,
+    "band_chords": 3,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 5,
+   "T": 3,
+   "total": 18,
+   "B": 0,
+   "I": 3,
+   "Be": 0,
+   "maxpct": 0.0,
+   "max_d_braess": null,
+   "band_total": 7,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 7,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     0,
+     13
+    ],
+    "3": [
+     0,
+     4
+    ],
+    "4": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 3,
+    "total_chords": 18,
+    "B": 0,
+    "I": 3,
+    "B_edges": 0,
+    "band_chords": 7,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 6,
+   "T": 6,
+   "total": 60,
+   "B": 0,
+   "I": 6,
+   "Be": 0,
+   "maxpct": 0.0,
+   "max_d_braess": null,
+   "band_total": 16,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 16,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     0,
+     37
+    ],
+    "3": [
+     0,
+     17
+    ],
+    "4": [
+     0,
+     5
+    ],
+    "5": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 6,
+    "total_chords": 60,
+    "B": 0,
+    "I": 6,
+    "B_edges": 0,
+    "band_chords": 16,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 7,
+   "T": 11,
+   "total": 165,
+   "B": 2,
+   "I": 9,
+   "Be": 10,
+   "maxpct": 16.99,
+   "max_d_braess": 3,
+   "band_total": 39,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 39,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     4,
+     88
+    ],
+    "3": [
+     6,
+     49
+    ],
+    "4": [
+     0,
+     22
+    ],
+    "5": [
+     0,
+     5
+    ],
+    "6": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 11,
+    "total_chords": 165,
+    "B": 2,
+    "I": 9,
+    "B_edges": 10,
+    "band_chords": 39,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 8,
+   "T": 23,
+   "total": 483,
+   "B": 8,
+   "I": 15,
+   "Be": 33,
+   "maxpct": 16.51,
+   "max_d_braess": 3,
+   "band_total": 84,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 84,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     17,
+     226
+    ],
+    "3": [
+     16,
+     149
+    ],
+    "4": [
+     0,
+     75
+    ],
+    "5": [
+     0,
+     26
+    ],
+    "6": [
+     0,
+     6
+    ],
+    "7": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 23,
+    "total_chords": 483,
+    "B": 8,
+    "I": 15,
+    "B_edges": 33,
+    "band_chords": 84,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 9,
+   "T": 47,
+   "total": 1316,
+   "B": 27,
+   "I": 20,
+   "Be": 107,
+   "maxpct": 16.17,
+   "max_d_braess": 3,
+   "band_total": 190,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 190,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     55,
+     545
+    ],
+    "3": [
+     52,
+     398
+    ],
+    "4": [
+     0,
+     239
+    ],
+    "5": [
+     0,
+     96
+    ],
+    "6": [
+     0,
+     31
+    ],
+    "7": [
+     0,
+     6
+    ],
+    "8": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 47,
+    "total_chords": 1316,
+    "B": 27,
+    "I": 20,
+    "B_edges": 107,
+    "band_chords": 190,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 10,
+   "T": 106,
+   "total": 3816,
+   "B": 69,
+   "I": 37,
+   "Be": 354,
+   "maxpct": 19.92,
+   "max_d_braess": 5,
+   "band_total": 459,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 459,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     173,
+     1409
+    ],
+    "3": [
+     164,
+     1127
+    ],
+    "4": [
+     11,
+     744
+    ],
+    "5": [
+     6,
+     358
+    ],
+    "6": [
+     0,
+     133
+    ],
+    "7": [
+     0,
+     37
+    ],
+    "8": [
+     0,
+     7
+    ],
+    "9": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 106,
+    "total_chords": 3816,
+    "B": 69,
+    "I": 37,
+    "B_edges": 354,
+    "band_chords": 459,
+    "band_braess": 0,
+    "exact_all": true
+   }
+  },
+  {
+   "n": 11,
+   "T": 235,
+   "total": 10575,
+   "B": 180,
+   "I": 55,
+   "Be": 1022,
+   "maxpct": 18.4,
+   "max_d_braess": 5,
+   "band_total": 1074,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 1074,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     489,
+     3528
+    ],
+    "3": [
+     484,
+     2994
+    ],
+    "4": [
+     29,
+     2163
+    ],
+    "5": [
+     20,
+     1164
+    ],
+    "6": [
+     0,
+     510
+    ],
+    "7": [
+     0,
+     165
+    ],
+    "8": [
+     0,
+     43
+    ],
+    "9": [
+     0,
+     7
+    ],
+    "10": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 235,
+    "total_chords": 10575,
+    "B": 180,
+    "I": 55,
+    "B_edges": 1022,
+    "band_chords": 1074,
+    "band_braess": 0,
+    "exact_all": false
+   }
+  },
+  {
+   "n": 12,
+   "T": 551,
+   "total": 30305,
+   "B": 453,
+   "I": 98,
+   "Be": 2947,
+   "maxpct": 19.69,
+   "max_d_braess": 5,
+   "band_total": 2632,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 2632,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     1351,
+     9202
+    ],
+    "3": [
+     1394,
+     8217
+    ],
+    "4": [
+     139,
+     6311
+    ],
+    "5": [
+     63,
+     3764
+    ],
+    "6": [
+     0,
+     1832
+    ],
+    "7": [
+     0,
+     706
+    ],
+    "8": [
+     0,
+     214
+    ],
+    "9": [
+     0,
+     50
+    ],
+    "10": [
+     0,
+     8
+    ],
+    "11": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 551,
+    "total_chords": 30305,
+    "B": 453,
+    "I": 98,
+    "B_edges": 2947,
+    "band_chords": 2632,
+    "band_braess": 0,
+    "exact_all": false
+   }
+  },
+  {
+   "n": 13,
+   "T": 1301,
+   "total": 85866,
+   "B": 1143,
+   "I": 158,
+   "Be": 8741,
+   "maxpct": 23.0,
+   "max_d_braess": 7,
+   "band_total": 6598,
+   "band_pos": 0,
+   "band_stats": {
+    "exact_tie": 6598,
+    "exact_l2pinned_lnup": 0,
+    "exact_l2up_lnpinned": 0,
+    "arb": 0,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     3816,
+     23915
+    ],
+    "3": [
+     4097,
+     22177
+    ],
+    "4": [
+     529,
+     18022
+    ],
+    "5": [
+     280,
+     11576
+    ],
+    "6": [
+     13,
+     6218
+    ],
+    "7": [
+     6,
+     2679
+    ],
+    "8": [
+     0,
+     953
+    ],
+    "9": [
+     0,
+     260
+    ],
+    "10": [
+     0,
+     57
+    ],
+    "11": [
+     0,
+     8
+    ],
+    "12": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": {
+    "T": 1301,
+    "total_chords": 85866,
+    "B": 1143,
+    "I": 158,
+    "B_edges": 8741,
+    "band_chords": 6598,
+    "band_braess": 0,
+    "exact_all": false
+   }
+  },
+  {
+   "n": 14,
+   "T": 3159,
+   "total": 246402,
+   "B": 2876,
+   "I": 283,
+   "Be": 25314,
+   "maxpct": 22.98,
+   "max_d_braess": 7,
+   "band_total": 16667,
+   "band_pos": 4,
+   "band_stats": {
+    "exact_tie": 16663,
+    "exact_l2pinned_lnup": 3,
+    "exact_l2up_lnpinned": 0,
+    "arb": 1,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     10688,
+     63384
+    ],
+    "3": [
+     11792,
+     60684
+    ],
+    "4": [
+     1823,
+     51402
+    ],
+    "5": [
+     945,
+     35250
+    ],
+    "6": [
+     46,
+     20394
+    ],
+    "7": [
+     20,
+     9752
+    ],
+    "8": [
+     0,
+     3880
+    ],
+    "9": [
+     0,
+     1257
+    ],
+    "10": [
+     0,
+     324
+    ],
+    "11": [
+     0,
+     65
+    ],
+    "12": [
+     0,
+     9
+    ],
+    "13": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": null
+  },
+  {
+   "n": 15,
+   "T": 7741,
+   "total": 704431,
+   "B": 7227,
+   "I": 514,
+   "Be": 73230,
+   "maxpct": 22.98,
+   "max_d_braess": 7,
+   "band_total": 42710,
+   "band_pos": 19,
+   "band_stats": {
+    "exact_tie": 42689,
+    "exact_l2pinned_lnup": 15,
+    "exact_l2up_lnpinned": 0,
+    "arb": 6,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     29817,
+     168347
+    ],
+    "3": [
+     33977,
+     165315
+    ],
+    "4": [
+     5965,
+     145231
+    ],
+    "5": [
+     3133,
+     104888
+    ],
+    "6": [
+     249,
+     64831
+    ],
+    "7": [
+     89,
+     33579
+    ],
+    "8": [
+     0,
+     14772
+    ],
+    "9": [
+     0,
+     5374
+    ],
+    "10": [
+     0,
+     1626
+    ],
+    "11": [
+     0,
+     385
+    ],
+    "12": [
+     0,
+     73
+    ],
+    "13": [
+     0,
+     9
+    ],
+    "14": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": null
+  },
+  {
+   "n": 16,
+   "T": 19320,
+   "total": 2028600,
+   "B": 18320,
+   "I": 1000,
+   "Be": 212467,
+   "maxpct": 29.73,
+   "max_d_braess": 9,
+   "band_total": 111289,
+   "band_pos": 51,
+   "band_stats": {
+    "exact_tie": 111228,
+    "exact_l2pinned_lnup": 44,
+    "exact_l2up_lnpinned": 0,
+    "arb": 17,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     83253,
+     452666
+    ],
+    "3": [
+     97687,
+     454306
+    ],
+    "4": [
+     19259,
+     411097
+    ],
+    "5": [
+     10574,
+     310361
+    ],
+    "6": [
+     1242,
+     202416
+    ],
+    "7": [
+     432,
+     112455
+    ],
+    "8": [
+     14,
+     53624
+    ],
+    "9": [
+     6,
+     21670
+    ],
+    "10": [
+     0,
+     7375
+    ],
+    "11": [
+     0,
+     2071
+    ],
+    "12": [
+     0,
+     466
+    ],
+    "13": [
+     0,
+     82
+    ],
+    "14": [
+     0,
+     10
+    ],
+    "15": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": null
+  },
+  {
+   "n": 17,
+   "T": 48629,
+   "total": 5835480,
+   "B": 46709,
+   "I": 1920,
+   "Be": 613563,
+   "maxpct": 29.73,
+   "max_d_braess": 9,
+   "band_total": 291741,
+   "band_pos": 191,
+   "band_stats": {
+    "exact_tie": 291485,
+    "exact_l2pinned_lnup": 138,
+    "exact_l2up_lnpinned": 0,
+    "arb": 118,
+    "UNRESOLVED": 0
+   },
+   "by_d": {
+    "2": [
+     232017,
+     1221325
+    ],
+    "3": [
+     279972,
+     1248308
+    ],
+    "4": [
+     61004,
+     1158931
+    ],
+    "5": [
+     34063,
+     907946
+    ],
+    "6": [
+     4729,
+     620550
+    ],
+    "7": [
+     1673,
+     365358
+    ],
+    "8": [
+     79,
+     186924
+    ],
+    "9": [
+     26,
+     82109
+    ],
+    "10": [
+     0,
+     30975
+    ],
+    "11": [
+     0,
+     9811
+    ],
+    "12": [
+     0,
+     2597
+    ],
+    "13": [
+     0,
+     544
+    ],
+    "14": [
+     0,
+     91
+    ],
+    "15": [
+     0,
+     10
+    ],
+    "16": [
+     0,
+     1
+    ]
+   },
+   "rerun_with_scripts_certify_census_py": null
+  }
+ ],
+ "totals": {
+  "trees": 81135,
+  "chords": 8947524,
+  "band_chords": 473509
+ }
+}
