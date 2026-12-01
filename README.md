@@ -24,14 +24,9 @@ Census up to Order 17 and Alkane Carbon Skeletons* (Alp Albayrak).
 Requirements for the scripts: Python 3, `numpy`, `networkx`, `python-flint` (and `sympy` for
 `check_paper_claims.py`).
 
-## Other material (not part of the paper's claims)
-- `anc/CensusTotalsArithmetic.lean`, `anc/verify_n3_to_17_unified_audit.py`: arithmetic consistency
-  checks of hard-coded table values (they do not recompute the census for `n >= 11`).
-- `anc/konu10_n3_13_eigenratio_change_census.py`, `anc/Konu10EigenratioChangeCensusN3To13Soundness.lean`:
-  a separate census of all changes of the eigenratio for `n <= 13`.
-- `formal/`, `tools/`, `tests/`: later extensions (e.g. an `n = 18` census). These have not been
-  independently re-verified and are not used in the paper.
-- `oeis_hazir_gonderimler_20261129.md`: draft OEIS sequence notes.
+## Note
+Earlier exploratory files (not independently verified, not used in the paper) were moved to the
+branch `archive/unverified-agent-files-20261201`.
 
 ## License
 Manuscript: CC BY 4.0. Code and Lean files: MIT (see `LICENSE`).

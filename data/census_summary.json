@@ -28,6 +28,13 @@
     "band_chords": 0,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": null,
+   "out_of_band_ball_recheck": {
+    "checked": 0,
+    "mismatch": 0
    }
   },
   {
@@ -67,6 +74,13 @@
     "band_chords": 3,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 1.7763568394002505e-15,
+   "out_of_band_ball_recheck": {
+    "checked": 153,
+    "mismatch": 0
    }
   },
   {
@@ -110,6 +124,13 @@
     "band_chords": 7,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 5.329070518200751e-15,
+   "out_of_band_ball_recheck": {
+    "checked": 185,
+    "mismatch": 0
    }
   },
   {
@@ -157,6 +178,13 @@
     "band_chords": 16,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 3.019806626980426e-14,
+   "out_of_band_ball_recheck": {
+    "checked": 231,
+    "mismatch": 0
    }
   },
   {
@@ -208,6 +236,13 @@
     "band_chords": 39,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 1.4210854715202004e-13,
+   "out_of_band_ball_recheck": {
+    "checked": 231,
+    "mismatch": 0
    }
   },
   {
@@ -263,6 +298,13 @@
     "band_chords": 84,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 1.1013412404281553e-13,
+   "out_of_band_ball_recheck": {
+    "checked": 252,
+    "mismatch": 0
    }
   },
   {
@@ -322,6 +364,13 @@
     "band_chords": 190,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 2.5579538487363607e-13,
+   "out_of_band_ball_recheck": {
+    "checked": 260,
+    "mismatch": 0
    }
   },
   {
@@ -385,6 +434,13 @@
     "band_chords": 459,
     "band_braess": 0,
     "exact_all": true
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 8.171241461241152e-13,
+   "out_of_band_ball_recheck": {
+    "checked": 261,
+    "mismatch": 0
    }
   },
   {
@@ -452,6 +508,13 @@
     "band_chords": 1074,
     "band_braess": 0,
     "exact_all": false
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 1.2576606422953773e-12,
+   "out_of_band_ball_recheck": {
+    "checked": 372,
+    "mismatch": 0
    }
   },
   {
@@ -523,6 +586,13 @@
     "band_chords": 2632,
     "band_braess": 0,
     "exact_all": false
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 1.2931877790833823e-12,
+   "out_of_band_ball_recheck": {
+    "checked": 361,
+    "mismatch": 0
    }
   },
   {
@@ -598,6 +668,13 @@
     "band_chords": 6598,
     "band_braess": 0,
     "exact_all": false
+   },
+   "band_braess_min_rel_dQ": null,
+   "band_braess_min_abs_dQ": null,
+   "band_exact_ties_float_absmax_dQ": 2.0321522242738865e-12,
+   "out_of_band_ball_recheck": {
+    "checked": 375,
+    "mismatch": 0
    }
   },
   {
@@ -668,7 +745,14 @@
      1
     ]
    },
-   "rerun_with_scripts_certify_census_py": null
+   "rerun_with_scripts_certify_census_py": null,
+   "band_braess_min_rel_dQ": 2.777224314542738e-07,
+   "band_braess_min_abs_dQ": 1.2527754279290093e-05,
+   "band_exact_ties_float_absmax_dQ": 5.016431714466307e-12,
+   "out_of_band_ball_recheck": {
+    "checked": 372,
+    "mismatch": 0
+   }
   },
   {
    "n": 15,
@@ -742,7 +826,14 @@
      1
     ]
    },
-   "rerun_with_scripts_certify_census_py": null
+   "rerun_with_scripts_certify_census_py": null,
+   "band_braess_min_rel_dQ": 9.250801691574425e-08,
+   "band_braess_min_abs_dQ": 3.7816642191046412e-06,
+   "band_exact_ties_float_absmax_dQ": 6.423306331271306e-12,
+   "out_of_band_ball_recheck": {
+    "checked": 376,
+    "mismatch": 0
+   }
   },
   {
    "n": 16,
@@ -820,7 +911,14 @@
      1
     ]
    },
-   "rerun_with_scripts_certify_census_py": null
+   "rerun_with_scripts_certify_census_py": null,
+   "band_braess_min_rel_dQ": 2.3402076338518485e-08,
+   "band_braess_min_abs_dQ": 1.0719534770942118e-06,
+   "band_exact_ties_float_absmax_dQ": 1.0103917702508625e-11,
+   "out_of_band_ball_recheck": {
+    "checked": 378,
+    "mismatch": 0
+   }
   },
   {
    "n": 17,
@@ -902,12 +1000,20 @@
      1
     ]
    },
-   "rerun_with_scripts_certify_census_py": null
+   "rerun_with_scripts_certify_census_py": null,
+   "band_braess_min_rel_dQ": 7.083273367715491e-09,
+   "band_braess_min_abs_dQ": 3.5964022515599936e-07,
+   "band_exact_ties_float_absmax_dQ": 1.4210854715202004e-11,
+   "out_of_band_ball_recheck": {
+    "checked": 374,
+    "mismatch": 0
+   }
   }
  ],
  "totals": {
   "trees": 81135,
   "chords": 8947524,
-  "band_chords": 473509
+  "band_chords": 473509,
+  "out_of_band_ball_recheck": 4181
  }
 }

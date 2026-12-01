@@ -1,4 +1,4 @@
-arXiv upload checklist -- Synchronizability Braess Paradox on Trees (revised 2026-12-01)
+arXiv upload checklist -- Synchronizability Braess Paradox on Trees (revised 2026-12-01, second revision)
 =====================================================================================
 
 1. Upload file:
@@ -11,7 +11,7 @@ arXiv upload checklist -- Synchronizability Braess Paradox on Trees (revised 202
    - Cross-list: nlin.AO
    - MSC-class: 05C50, 05C05, 05C30, 34D06
    - License: CC BY 4.0 (manuscript); ancillary code and Lean files are MIT-licensed
-   - Comments: 11 pages, 1 figure, 5 tables. Ancillary files: Python scripts for the census
+   - Comments: 12 pages, 1 figure, 5 tables. Ancillary files: Python scripts for the census
      (floating point plus exact certification of near-ties), the alkane census and the checks of
      individual claims; per-order result tables (JSON); four Lean 4 files checking finite
      algebraic certificates.
@@ -31,9 +31,10 @@ arXiv upload checklist -- Synchronizability Braess Paradox on Trees (revised 202
    - anc/verify_spectral_braess.py      standard-library floating-point cross-check, n = 3..12
    - anc/data/census_summary.json       per-order census results (n = 3..17)
    - anc/data/alkane_census.json        per-order alkane results (n = 1..15)
+   - anc/data/PROVENANCE.md             origin of the data files
    - anc/S222Witness.lean
    - anc/S321Witness.lean
    - anc/ForkedSpiderCubics.lean
    - anc/StarChordNormalizedLaplacian.lean
 
-4. Build check: pdflatex, bibtex, pdflatex, pdflatex -- no undefined references, no overfull boxes.
+4. Build check: pdflatex, bibtex, pdflatex, pdflatex -- no undefined references, no overfull boxes (12 pages).

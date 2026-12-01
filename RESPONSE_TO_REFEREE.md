@@ -175,3 +175,70 @@ sympy 1.14, python-flint 0.9.0) and Lean 4.36.0.
 ## Not verified / open
 - OEIS absence of the new sequences was checked only against a local copy.
 - Conjecture 4.3 remains unproved.
+
+---
+
+# Second referee (minor revision)
+
+## Blocking items
+
+### E1. Proof of Proposition 3.1 — done
+- The claim "lambda_2(L1) is its root in (nu_2, nu_3)" was wrong when W_3 = 0
+  (e.g. P4 plus the chord joining its ends is C4, with lambda_2 = 2 = nu_3). The proof now
+  takes r = the root of g in (nu_2, nu_{j*}), j* = min{j >= 3 : W_j > 0}; then
+  lambda_2(L1) <= r because r is a positive eigenvalue of L1, and g_2(r) <= g(r) = 0 because every
+  term of g with 3 <= j <= m-1 is positive at r, so r <= hat-lambda_2. The C4 example is
+  mentioned in the proof. Part (2) now says explicitly why lambda_n(L1) is the secular root above
+  nu_m. The statement of the proposition is unchanged.
+- Verification: `python scripts/check_paper_claims.py prop-2pole` now also counts chords
+  where lambda_2(L1) equals some nu_j (j >= 3, W_j = 0), checks lambda_2(L1) <= r <= hat-lambda_2
+  on every tested chord, and prints the C4 example (results in the PR description).
+
+### E2. "degree-preserving ring closure" — done
+- Abstract now reads "a ring closure respecting the valence bound (both ends of degree at most 3)".
+  The body already uses "chemically valid" = Delta(T+e) <= 4.
+
+### E3. Description of R_inf — done
+- Abstract: "R_inf = (mu_fork - 9/2)/(mu_sym - 9/2), an explicit expression in the real roots of
+  two cubics (supported numerically for k <= 30)".
+
+### E4. Public repository — done
+- The `main` branch as of today (0fec9ac) was pushed unchanged to
+  `archive/unverified-agent-files-20261201`; nothing was deleted from history.
+- Removed from the PR branch: `formal/`, `tools/`, the tests of those files,
+  `anc/CensusTotalsArithmetic.lean`, `anc/Konu10EigenratioChangeCensusN3To13Soundness.lean`,
+  `anc/konu10_n3_13_eigenratio_change_census.py`, `anc/verify_n3_to_17_unified_audit.py`,
+  `oeis_hazir_gonderimler_20261129.md`. The remaining test inventory counts 4 Lean files.
+- README rewritten to the paper, reproduction and certificate scope, with one line pointing to
+  the archive branch. GitHub description updated to "Computational census of synchronizability
+  Braess chords on trees up to order 17; code, data and Lean-checked algebraic certificates";
+  the topic "formal-verification" was removed.
+- Commit history was not rewritten (the author's decision).
+
+## Recommended items
+1. Section 4: the antisymmetric modes give 2 - 2cos(pi/(2k+1)) with multiplicity two
+   (Dirichlet path argument); that it is lambda_2 is stated as numerical for 2 <= k <= 30
+   (checked with numpy).
+2. The vague sentence "the minimum is attained by S(k,k,k) or a close relative" was removed.
+3. Discriminants -1328 and -152 added (sympy).
+4. `anc/ForkedSpiderCubics.lean`: the arithmetic bookkeeping theorems were removed; only the
+   cubic sign changes and the R_inf bounds remain; header refers to Conjecture 4.3; compiles with
+   `lean --trust=0 -DwarningAsError=true` (exit 0), no axioms used.
+5. Figure 1(a): S(3,2,1) relabelled to match Proposition 2.2 (arms 0-1-2-3, 0-4-5, 0-6; chord {0,5}).
+6. Added Jang, Kempton, Kim, Knudson, Madras, Song, "Kemeny's constant and enumerating Braess
+   edges in trees", Linear Multilinear Algebra 73(8) 1529-1565, doi:10.1080/03081087.2024.2435403,
+   arXiv:2309.02977 (checked with Crossref and the arXiv API); cited in Section 1 and Section 3.
+7. `data/PROVENANCE.md` states where the n = 14..17 values and the 4,181-chord out-of-band
+   re-check come from; `data/census_summary.json` now contains, per order, the smallest certified
+   positive shifts (Table 2) and the out-of-band re-check counts.
+8. The line referring to the old misprinted denominator was removed from `check_paper_claims.py`.
+9. AI statement now says that the verification scripts were also written with AI assistance.
+
+## Priority check
+- L. Eriksson, "Exact Quantitative Laws for the Spectral Braess Paradox: Multiplicative Weyl Bounds,
+  Degeneracy Immunity, and the Asymmetric Cheeger-Spectral Rift", Zenodo,
+  doi:10.5281/zenodo.24641969 (v1, 28 November 2026). Found through OpenAlex (W7240930335) and the
+  Zenodo record page. It proves general lower bounds for the normalized-Laplacian eigenvalue
+  ratios lambda_j(G+H)/lambda_j(G) after adding a graph H. It does not treat the combinatorial
+  eigenratio, tree enumeration, the order-7 witnesses, stars with a chord, or alkanes. It is cited
+  as related work in Section 5; no claim of the paper had to be changed.
