@@ -98,11 +98,11 @@
 %A A000001 Alp Albayrak, Nov 29 2026
 ```
 
-## Yedek / 2. Dalga Adayi (Ilk 2 Taslak Onaylandiktan Sonra): Alkan Karbon Iskeletlerinde (`A000602`) Sikloalkan Braess Halka Kapanislari (`n = 1..15`)
+## Yedek / 2. Dalga Adayi (Ilk 2 Taslak Onaylandiktan Sonra): Alkan Karbon Iskeletlerinde (`A000602`) Sikloalkan Braess Halka Kapanislari (`n = 1..18`)
 
 ```text
 %I A000002
-%S A000002 0,0,0,3,7,6,30,78,200,580,1489,3994,10909,29539,79821
+%S A000002 0,0,0,3,7,6,30,78,200,580,1489,3994,10909,29539,79821,217857,592375,1617111
 %N A000002 Total number of tetravalent-preserving chord additions (max degree <= 4) across one representative of each n-carbon alkane skeleton (A000602) that strictly decrease the normalized Laplacian spectral gap lambda_2(I - D^(-1/2)*A*D^(-1/2)).
 %C A000002 Every alkane isomer on n >= 8 carbons admits at least one such Braess ring closure; unconstrained vs chemically valid chord counts first diverge at n = 9 (205 vs 200) due to quaternary carbons.
 %H A000002 Fan R. K. Chung, <a href="https://doi.org/10.1090/cbms/092">Spectral Graph Theory</a>, CBMS Regional Conference Series in Mathematics, Vol. 92, Amer. Math. Soc., 1997.
