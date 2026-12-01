@@ -1,30 +1,17 @@
 /-!
-# Spectral Braess Paradox: Second Minimal n=7 Witness S(3,2,1) & General-n Weyl-Jensen 2-Pole Inequalities
-# (Zero-Sorry, Pure-Init Lean 4)
+# S(3,2,1) + {0,5}: exact sign certificates (Lean 4.36.0, Init only)
 
-Topic: KONU-10-DISIPLINLERARASI-BILIM (FLEX-202611290114-26EA45)
-Complements: formal/Konu10SpectralBraessS222Soundness.lean (completes both B(7)=2 minimal trees)
-
-Proves with 0 sorry and 0 non-standard axioms:
-Part A — Second minimal n=7 Braess tree S(3,2,1) + (0,5) (non-degenerate Fiedler mechanism):
-  1. Exact 7x7 integer Laplacian L0 of S(3,2,1) and rank-1 update L1 = L0 + e_05 e_05^T.
-  2. Symmetry, zero row-sum, exact Faddeev-LeVerrier characteristic polynomials p0, p1, Kirchhoff 1 -> 3.
-  3. Exact Z[X] factorizations:
-       p0(x) = x * (x^6 - 12x^5 + 54x^4 - 114x^3 + 115x^2 - 50x + 7)
-       p1(x) = x * (x - 1) * (x - 3) * (x^4 - 10x^3 + 31x^2 - 32x + 7)
-  4. Exact integer eigenvector witnesses for lambda = 1 and lambda = 3 of L1.
-  5. Exact cleared-denominator integer sign-alternation certificates bracketing all 6 roots of q0
-     and all 4 roots of r1, plus 217*6 = 1302 < 1313 = 101*13 certifying Q(L0) < 217/13 < 101/6 < Q(L1).
-Part B — General arbitrary-n algebraic Weyl-Jensen 2-Pole Certificate:
-  6. Arbitrary-n weighted Cauchy-Schwarz / Jensen secular inequality:
-       (sum_k w_k / d_k) * (sum_k w_k * d_k) >= (sum_k w_k)^2
-     in cleared-denominator exact integer form: S_num(xs) * T(xs) >= P(xs) * W(xs)^2.
-  7. Arbitrary-n secular monotonicity lemma for the lambda_2 upper bound:
-       0 < a_k <= b_k  ==>  sum_k w_k / a_k >= sum_k w_k / b_k
-     in cleared-denominator exact integer form: S_num(a) * P(b) >= S_num(b) * P(a).
+Companion file for Proposition 2.2 of "Synchronizability Braess Paradox on Trees".
+Part A (checked): integer Laplacians, characteristic polynomials and their factorizations,
+integer eigenvectors of L1 for 1 and 3, integer sign-alternation certificates bracketing all
+roots of q0 = p0/x (degree 6) and r1 (degree 4), and 217/13 < 101/6.
+The link from these brackets to Q = lambda_7 / lambda_2 is made in the paper, not in Lean.
+Part B: general integer Cauchy-Schwarz and monotonicity lemmas for finite weighted sums.
+These are auxiliary inequalities; they do NOT formalize Proposition 3.1 of the paper.
+No sorry, no custom axioms.
 -/
 
-namespace Konu10SpectralBraessS321WeylJensen
+namespace SpectralBraessS321
 
 -- ============================================================================
 -- PART A: SECOND MINIMAL n=7 WITNESS S(3,2,1) + (0,5)
@@ -389,4 +376,4 @@ theorem secular_upper_monotonicity (xs : List (Int × Int × Int)) (h : AllOrder
 #print axioms weyl_jensen_secular_cauchy_schwarz
 #print axioms secular_upper_monotonicity
 
-end Konu10SpectralBraessS321WeylJensen
+end SpectralBraessS321

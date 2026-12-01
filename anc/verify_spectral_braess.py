@@ -1,9 +1,10 @@
-"""Exact Enumeration of Spectral Braess Paradox on Unlabeled Trees (n = 3..12, 551 trees at n=12)
-via Golub-BNS Rank-1 Secular Equation + Rigorous Weyl-Jensen 2-Pole Sufficient Certificate.
+"""Floating-point enumeration of the eigenratio Braess paradox on unlabeled trees, 3 <= n <= 12.
 
-Topic: KONU-10-DISIPLINLERARASI-BILIM (FLEX-202611290114-26EA45)
-Package: KOTA-K10-hortazork-202611290120
-Cost: 0.0000 USD (zero-dependency Python 3 stdlib)
+Pure Python 3 (standard library only): AHU tree generation, cyclic Jacobi eigensolver, rank-one
+secular equation, and the two-pole sufficient certificate of Proposition 3.1 of the paper.
+This script is a floating-point cross-check (threshold 1e-8 on dQ), not an exact
+certification; exact certification of near-ties is done by scripts/certify_census.py.
+License: MIT (see LICENSE).
 """
 
 import json
@@ -159,51 +160,58 @@ def rank1_l2_ln(vals, vecs, u, v):
     return l2_1, ln1
 
 
-def weyl_jensen_certificate(vals, vecs, u, v):
-    """O(n) closed-form provable upper bound on lambda_2(L1) and lower bound on lambda_n(L1).
+def weyl_jensen_certificate(vals, vecs, u, v, tol=1e-8):
+    """Two-pole secular bounds of Proposition 3.1 (sign-corrected version).
 
-    Handles degenerate Fiedler and degenerate top eigenspaces explicitly:
-      1) If l3 - l2 < 1e-8 (degenerate Fiedler), Cauchy interlacing pins lambda_2(L1) = l2.
-         Otherwise l2_hat = min(l3, l2 + w2^2 / (1 + sum_{k>=3} w_k^2 / (l_k - l2))) >= lambda_2(L1).
-      2) Group all eigenvectors with |l_k - l_n| < 1e-8 into wn_sq; remaining poles have l_k < l_n.
-         By Jensen's inequality on convex t -> 1/(x - t) for t < x, replacing remaining poles by
-         their weighted mean l_eff yields a provable lower bound ln_hat <= lambda_n(L1).
-      Therefore Q_hat = ln_hat / l2_hat <= lambda_n(L1) / lambda_2(L1) = Q(G + e) ALWAYS holds!
+    Group the nonzero eigenvalues of L0 into distinct values nu_2 < ... < nu_m with weights
+    W_j = squared norm of the projection of b = e_u - e_v onto the nu_j-eigenspace
+    (sum_j W_j = 2).  Returns (l2_hat, ln_hat) with
+        lambda_2(L0 + b b^T) <= l2_hat   and   lambda_n(L0 + b b^T) >= ln_hat:
+      l2_hat = smaller root of (x - nu_2)(x - nu_m) - W_2 (x - nu_m) - W_m (x - nu_2)
+               (= nu_2 if nu_2 is multiple or W_2 = 0, by interlacing);
+      ln_hat = larger root of (x - nu_2)(x - nu_m) - (W - W_m)(x - nu_m) - W_m (x - nu_2),
+               W = sum_j W_j (= nu_m if W_m = 0).
+    If ln(L0) * l2_hat < ln_hat * l2(L0) then Q(T + e) > Q(T).
     """
-    n = len(vals)
-    l2, l3, ln = vals[1], vals[2], vals[-1]
-    w2_sq = (vecs[1][u] - vecs[1][v]) ** 2
-    if l3 - l2 < 1e-8:
-        l2_hat = l2
-    else:
-        s_rest2 = 0.0
-        for k in range(2, n):
-            dk = vals[k] - l2
-            if dk > 1e-9:
-                wk = vecs[k][u] - vecs[k][v]
-                s_rest2 += (wk * wk) / dk
-        l2_hat = min(l3, l2 + w2_sq / (1.0 + s_rest2))
-    wn_sq = 0.0
-    W_rest = 0.0
-    L_rest = 0.0
-    for k in range(1, n):
-        wk = vecs[k][u] - vecs[k][v]
-        w2k = wk * wk
-        if ln - vals[k] < 1e-8:
-            wn_sq += w2k
+    groups = []  # [nu, W, multiplicity]
+    for k in range(1, len(vals)):
+        wk = (vecs[k][u] - vecs[k][v]) ** 2
+        if groups and abs(vals[k] - groups[-1][0]) < tol:
+            groups[-1][1] += wk
+            groups[-1][2] += 1
         else:
-            W_rest += w2k
-            L_rest += w2k * vals[k]
-    if wn_sq < 1e-14:
-        ln_hat = max(ln, (L_rest / W_rest) + W_rest) if W_rest > 1e-12 else ln
-    elif W_rest > 1e-12:
-        le = L_rest / W_rest
-        b_q = -(ln + le + wn_sq + W_rest)
-        c_q = ln * le + wn_sq * le + W_rest * ln
-        disc = max(0.0, b_q * b_q - 4.0 * c_q)
-        ln_hat = 0.5 * (-b_q + math.sqrt(disc))
+            groups.append([vals[k], wk, 1])
+    nu2, W2, m2 = groups[0]
+    num, Wm, _mm = groups[-1]
+    W = sum(g[1] for g in groups)
+    if len(groups) == 1:
+        return nu2, num
+    if m2 >= 2 or W2 < 1e-14:
+        l2_hat = nu2
     else:
-        ln_hat = ln + wn_sq
+        def h2(x):
+            return (x - nu2) * (x - num) - W2 * (x - num) - Wm * (x - nu2)
+        lo, hi = nu2, num  # h2(lo) > 0 >= h2(hi); smaller root in (lo, hi]
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if h2(mid) > 0.0:
+                lo = mid
+            else:
+                hi = mid
+        l2_hat = min(hi, groups[1][0])
+    if Wm < 1e-14:
+        ln_hat = num
+    else:
+        def hn(x):
+            return (x - nu2) * (x - num) - (W - Wm) * (x - num) - Wm * (x - nu2)
+        lo, hi = num, num + W  # hn(lo) < 0 <= hn(hi); larger root in (lo, hi]
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if hn(mid) < 0.0:
+                lo = mid
+            else:
+                hi = mid
+        ln_hat = lo
     return l2_hat, ln_hat
 
 

@@ -1,23 +1,19 @@
 /-!
-# Spectral Braess Paradox on S(2,2,2) — Exact Algebraic Proof (Zero-Sorry, Pure-Init Lean 4)
+# S(2,2,2) + {0,4}: exact algebraic certificates (Lean 4.36.0, Init only)
 
-Topic: KONU-10-DISIPLINLERARASI-BILIM (FLEX-202611290114-26EA45)
-Package: KOTA-K10-hortazork-202611290120
-
-Proves with 0 sorry and 0 non-standard axioms:
-1. Exact 7x7 integer Laplacian L0 of S(2,2,2) and rank-1 update L1 = L0 + e_04 e_04^T.
-2. Symmetry, zero row-sum, and exact Faddeev-LeVerrier characteristic polynomials p0, p1.
-3. Exact polynomial ring Z[X] factorizations AND pointwise Int factorizations:
-   p0(x) = x * (x^2 - 3x + 1)^2 * (x^2 - 6x + 7)
-   p1(x) = x * (x^2 - 3x + 1) * (x^4 - 11x^3 + 40x^2 - 55x + 21)
-4. Exact eigenvector witnesses in Z[phi] (2-dim Fiedler eigenspace for L0; pinned 1-dim
-   Fiedler eigenvector vFiedler2 with vFiedler2(0)=vFiedler2(4)=0 surviving unchanged in L1).
-5. Exact eigenvector witness in Z[sqrt(2)] for lambda_7(L0) = 3 + sqrt(2).
-6. Exact sign certificate in Z[sqrt(2)]: q1(3 + sqrt(2)) = -6 - 2*sqrt(2) < 0 and q1(6) = 51 > 0,
-   proving lambda_7(L1) > 3 + sqrt(2) = lambda_7(L0) while lambda_2(L1) = lambda_2(L0).
+Companion file for Theorem 2.1 of "Synchronizability Braess Paradox on Trees".
+Checked: the integer Laplacians L0, L1; the Faddeev-LeVerrier output polynomials p0, p1
+(computed by a function defined in this file) and their factorizations in Z[x]; exact
+eigenvector equations over Z[phi] (Fiedler pair of L0, one Fiedler vector vanishing at 0 and 4,
+hence an eigenvector of L1) and over Z[sqrt 2] (top eigenvector of L0); the signs
+q1(3 + sqrt 2) = -6 - 2 sqrt 2 < 0 and q1(6) = 51 > 0.
+NOT formalized: that the Faddeev-LeVerrier output equals det(xI - L), the ordering of the
+roots, the intermediate value argument, and the final inequality Q(T1) > Q(T0); these steps are
+carried out in the paper.
+No sorry, no custom axioms.
 -/
 
-namespace Konu10SpectralBraessS222
+namespace SpectralBraessS222
 
 abbrev Mat7 := Fin 7 → Fin 7 → Int
 
@@ -263,4 +259,4 @@ theorem algebraic_roots_exact :
 #print axioms q1_at_six_strictly_positive
 #print axioms algebraic_roots_exact
 
-end Konu10SpectralBraessS222
+end SpectralBraessS222

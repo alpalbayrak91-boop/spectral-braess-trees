@@ -1,7 +1,5 @@
 /-
   Konu10EigenratioChangeCensusN3To13Soundness.lean
-  Package: FLEX-202611291331-CC4423 | Parent: V15-TUR-20261129133111-3E9E11
-  Task ID: IS-K10-EIGENRATIO-CHANGE-CENSUS-N3-13 | Topic: KONU-10-DISIPLINLERARASI-BILIM
   Pure-Init Lean 4 Formalization (0 sorry, 0 custom axiom, 0 chr36, 24 machine-checked theorems).
 
   Proves:
@@ -24,7 +22,7 @@
 set_option autoImplicit false
 set_option warningAsError true
 
-namespace AlpLab.Konu10EigenratioChangeCensus
+namespace EigenratioChangeCensus
 
 def nValues : List Nat := [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
 def oeisA000055 : List Nat := [1, 2, 3, 6, 11, 23, 47, 106, 235, 551, 1301]
@@ -278,7 +276,7 @@ theorem T23_pinned_fiedler_strict_lambda_max_implies_braess
     ln_new * l2 > ln_old * l2 := by
   exact Int.mul_lt_mul_of_pos_right hinc hl2
 
-/-- V15-TUR-20261129133111-3E9E11 even-n bicentered tree overcount delta verification:
+/-- Earlier even-n bicentered tree overcount delta verification:
     [1,2,3,7,11,26,47,124,235,646,1301] overcounted n in {6,8,10,12} by [1,3,18,95] = 117 spurious trees. -/
 theorem T24_parent_turn_even_n_overcount_reconciliation :
     let buggySeq : List Nat := [1, 2, 3, 7, 11, 26, 47, 124, 235, 646, 1301]
@@ -295,4 +293,4 @@ theorem T24_parent_turn_even_n_overcount_reconciliation :
 #print axioms T20_P8_boundary_chord_braess_certificate
 #print axioms T22_T12_325_diametral_counterexample_sextic_identity
 
-end AlpLab.Konu10EigenratioChangeCensus
+end EigenratioChangeCensus

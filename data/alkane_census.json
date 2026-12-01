@@ -1,0 +1,881 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "A000602": 1,
+   "b_any": 0,
+   "b_chem": 0,
+   "chem_suscept_pct": 0.0,
+   "e_any": 0,
+   "e_chem": 0,
+   "total_chords": 0,
+   "total_chem_chords": 0,
+   "max_chem_drop": 0.0,
+   "max_chem_drop_rel": 0.0,
+   "argmax": null,
+   "band_cnt": 0,
+   "band_pos": 0,
+   "immune_trees": [
+    []
+   ]
+  },
+  {
+   "n": 2,
+   "A000602": 1,
+   "b_any": 0,
+   "b_chem": 0,
+   "chem_suscept_pct": 0.0,
+   "e_any": 0,
+   "e_chem": 0,
+   "total_chords": 0,
+   "total_chem_chords": 0,
+   "max_chem_drop": 0.0,
+   "max_chem_drop_rel": 0.0,
+   "argmax": null,
+   "band_cnt": 0,
+   "band_pos": 0,
+   "immune_trees": [
+    [
+     [
+      0,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "A000602": 1,
+   "b_any": 0,
+   "b_chem": 0,
+   "chem_suscept_pct": 0.0,
+   "e_any": 0,
+   "e_chem": 0,
+   "total_chords": 1,
+   "total_chem_chords": 1,
+   "max_chem_drop": 0.0,
+   "max_chem_drop_rel": 0.0,
+   "argmax": null,
+   "band_cnt": 0,
+   "band_pos": 0,
+   "immune_trees": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "A000602": 2,
+   "b_any": 1,
+   "b_chem": 1,
+   "chem_suscept_pct": 50.0,
+   "e_any": 3,
+   "e_chem": 3,
+   "total_chords": 6,
+   "total_chem_chords": 6,
+   "max_chem_drop": 0.228714,
+   "max_chem_drop_rel": 0.228714,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "band_cnt": 0,
+   "band_pos": 0,
+   "immune_trees": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "A000602": 3,
+   "b_any": 2,
+   "b_chem": 2,
+   "chem_suscept_pct": 66.67,
+   "e_any": 7,
+   "e_chem": 7,
+   "total_chords": 18,
+   "total_chem_chords": 18,
+   "max_chem_drop": 0.309017,
+   "max_chem_drop_rel": 0.309017,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ]
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "band_cnt": 0,
+   "band_pos": 0,
+   "immune_trees": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "A000602": 5,
+   "b_any": 3,
+   "b_chem": 3,
+   "chem_suscept_pct": 60.0,
+   "e_any": 6,
+   "e_chem": 6,
+   "total_chords": 50,
+   "total_chem_chords": 49,
+   "max_chem_drop": 0.070738,
+   "max_chem_drop_rel": 0.212214,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "band_cnt": 4,
+   "band_pos": 0,
+   "immune_trees": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "A000602": 9,
+   "b_any": 8,
+   "b_chem": 8,
+   "chem_suscept_pct": 88.89,
+   "e_any": 30,
+   "e_chem": 30,
+   "total_chords": 135,
+   "total_chem_chords": 129,
+   "max_chem_drop": 0.068348,
+   "max_chem_drop_rel": 0.233356,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "band_cnt": 12,
+   "band_pos": 0,
+   "immune_trees": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "A000602": 18,
+   "b_any": 18,
+   "b_chem": 18,
+   "chem_suscept_pct": 100.0,
+   "e_any": 78,
+   "e_chem": 78,
+   "total_chords": 378,
+   "total_chem_chords": 354,
+   "max_chem_drop": 0.049375,
+   "max_chem_drop_rel": 0.224225,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "band_cnt": 9,
+   "band_pos": 0,
+   "immune_trees": []
+  },
+  {
+   "n": 9,
+   "A000602": 35,
+   "b_any": 35,
+   "b_chem": 35,
+   "chem_suscept_pct": 100.0,
+   "e_any": 205,
+   "e_chem": 200,
+   "total_chords": 980,
+   "total_chem_chords": 905,
+   "max_chem_drop": 0.058938,
+   "max_chem_drop_rel": 0.237224,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ]
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "band_cnt": 22,
+   "band_pos": 0,
+   "immune_trees": []
+  },
+  {
+   "n": 10,
+   "A000602": 75,
+   "b_any": 75,
+   "b_chem": 75,
+   "chem_suscept_pct": 100.0,
+   "e_any": 599,
+   "e_chem": 580,
+   "total_chords": 2700,
+   "total_chem_chords": 2478,
+   "max_chem_drop": 0.052783,
+   "max_chem_drop_rel": 0.252032,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "band_cnt": 48,
+   "band_pos": 0,
+   "immune_trees": []
+  },
+  {
+   "n": 11,
+   "A000602": 159,
+   "b_any": 159,
+   "b_chem": 159,
+   "chem_suscept_pct": 100.0,
+   "e_any": 1561,
+   "e_chem": 1489,
+   "total_chords": 7155,
+   "total_chem_chords": 6487,
+   "max_chem_drop": 0.04463,
+   "max_chem_drop_rel": 0.243213,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "band_cnt": 119,
+   "band_pos": 0,
+   "immune_trees": []
+  },
+  {
+   "n": 12,
+   "A000602": 355,
+   "b_any": 355,
+   "b_chem": 355,
+   "chem_suscept_pct": 100.0,
+   "e_any": 4245,
+   "e_chem": 3994,
+   "total_chords": 19525,
+   "total_chem_chords": 17597,
+   "max_chem_drop": 0.04585,
+   "max_chem_drop_rel": 0.249861,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "band_cnt": 209,
+   "band_pos": 0,
+   "immune_trees": []
+  },
+  {
+   "n": 13,
+   "A000602": 802,
+   "b_any": 802,
+   "b_chem": 802,
+   "chem_suscept_pct": 100.0,
+   "e_any": 11679,
+   "e_chem": 10909,
+   "total_chords": 52932,
+   "total_chem_chords": 47365,
+   "max_chem_drop": 0.048828,
+   "max_chem_drop_rel": 0.266086,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      10,
+      12
+     ]
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "band_cnt": 404,
+   "band_pos": 0,
+   "immune_trees": []
+  },
+  {
+   "n": 14,
+   "A000602": 1858,
+   "b_any": 1858,
+   "b_chem": 1858,
+   "chem_suscept_pct": 100.0,
+   "e_any": 31820,
+   "e_chem": 29539,
+   "total_chords": 144924,
+   "total_chem_chords": 129019,
+   "max_chem_drop": 0.027886,
+   "max_chem_drop_rel": 0.22881,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      11,
+      13
+     ]
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "band_cnt": 595,
+   "band_pos": 1,
+   "immune_trees": []
+  },
+  {
+   "n": 15,
+   "A000602": 4347,
+   "b_any": 4347,
+   "b_chem": 4347,
+   "chem_suscept_pct": 100.0,
+   "e_any": 86498,
+   "e_chem": 79821,
+   "total_chords": 395577,
+   "total_chem_chords": 350383,
+   "max_chem_drop": 0.025265,
+   "max_chem_drop_rel": 0.228872,
+   "argmax": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      11,
+      13
+     ],
+     [
+      11,
+      14
+     ]
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "band_cnt": 1346,
+   "band_pos": 2,
+   "immune_trees": []
+  }
+ ],
+ "unresolved_ties": 0,
+ "elapsed_s": 339.9,
+ "total_trees": 7671,
+ "total_chords": 624381
+}

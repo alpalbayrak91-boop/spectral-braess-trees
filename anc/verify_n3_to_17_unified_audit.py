@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-# SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15 Research
+# SPDX-FileCopyrightText: 2026 Alp Albayrak
 # SPDX-License-Identifier: MIT
-"""Unified Exact Spectral Braess Paradox Audit (n = 3..17): Independent n=16
-Verification (19,320 trees, 2,028,600 chords), First Exact n=17 Census
-(48,629 trees, 5,835,480 chords), and Correction of the n=7..13 OEIS Splice Bug.
+"""Consistency audit of the census tables (Python 3 stdlib).
 
-Companion audit script (Python 3 stdlib)
-Topic: KONU-10-DISIPLINLERARASI-BILIM | Cost: 0.0000 USD | chr(36) = 0.
+Scope: recomputes the census for n <= 10 in floating point; for 11 <= n <= 17 it only checks
+sums and comparisons of hard-coded table values (it does NOT recompute those orders).
+The census itself is reproduced by scripts/certify_census.py.
 """
 from __future__ import annotations
 

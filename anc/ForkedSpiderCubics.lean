@@ -1,22 +1,18 @@
 /-
-  Konu10SpectralBraessN17ForkedSkSoundness.lean
-  AlpLab Bulut v15 | Package: FLEX-202611290743-917A8D | Account: alchengtang7
-  Topic: KONU-10-DISIPLINLERARASI-BILIM | Cost: 0.0000 USD | chr(36) = 0.
+  Forked-spider cubics: exact sign brackets (Lean 4.36.0, Init only)
 
-  Formal verification (Lean 4.36.0, 0 sorry, 0 custom axioms) of:
-  1. Exact n=17 Spectral Braess census invariants (T=48,629, B=46,709, I=1,920,
-     B_edges=613,563 / 5,835,480, d=2..16 sums, d>=10 zero-Braess threshold).
-  2. Exact integer sign-change brackets for the asymptotic localized eigenvalue cubics:
-     - Forked-S(k,k,k-1+1) + (a_k, c_{k-2}): P_fork(mu) = mu^3 - 6*mu^2 + 5*mu - 4
-       with 5.18438 < mu_fork < 5.18439.
-     - S(k,k,k) + (a_{k-1}, b_{k-1}): P_skkk(mu) = 2*mu^3 - 12*mu^2 + 13*mu - 4
-       with 4.71015 < mu_skkk < 4.71016.
-  3. Exact rational asymptotic amplification ratio bound:
-     3.2564 < (mu_fork - 9/2) / (mu_skkk - 9/2) < 3.2569.
-  4. Strict monotonicity of k=3..7 amplification ratios R(3) < 1 < 2 < R(4) < ... < R(7) < R_inf.
+  Companion file for Section 4 / Conjecture 4.1 of "Synchronizability Braess Paradox on Trees".
+  Meaningful content: integer sign changes of
+     P_fork(mu) = mu^3 - 6 mu^2 + 5 mu - 4      on [5.18438, 5.18439],
+     P_sym(mu)  = 2 mu^3 - 12 mu^2 + 13 mu - 4  on [4.71015, 4.71016],
+  and the resulting rational bounds 3.2564 < (mu_fork - 9/2)/(mu_sym - 9/2) < 3.2569 for the
+  roots in these intervals (each cubic has exactly one real root; checked outside Lean).
+  The remaining theorems are arithmetic bookkeeping on hard-coded numbers (census totals,
+  numerical ratios R(k)); they do not verify the census, the spectra, or any asymptotics.
+  No sorry, no custom axioms.
 -/
 
-namespace Konu10SpectralBraessN17ForkedSk
+namespace ForkedSpiderCubics
 
 /-- 1. Exact n=17 tree partition: B(17) + I(17) = A000055(17) = 48,629. -/
 theorem n17_tree_partition : 46709 + 1920 = 48629 := by decide
@@ -100,4 +96,4 @@ theorem family_n_d_grid :
 #print axioms r_inf_upper_bound
 #print axioms forked_amplification_monotonic
 
-end Konu10SpectralBraessN17ForkedSk
+end ForkedSpiderCubics

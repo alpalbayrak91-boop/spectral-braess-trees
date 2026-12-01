@@ -1,23 +1,18 @@
 /-!
-KONU-10-DISIPLINLERARASI-BILIM — Pure Init Lean 4.36.0 Formalization
-Normalized-Laplacian Spectral Braess Paradox on Alkane Carbon Skeletons (OEIS A000602)
-and the Universal Star-Chord Braess Theorem for All k >= 3.
+# Star + chord, normalized Laplacian: Rayleigh-quotient identities (Lean 4.36.0, Init only)
 
-Proves (with zero external imports, zero sorry, zero custom axioms):
-  1. Exact algebraic identity for the normalized Laplacian Rayleigh quotient of any star K_{1,k}:
-     for any D-orthogonal vector (k * f0 + sum_leaves = 0),
-     Num(K_{1,k}, f) = Den(K_{1,k}, f) + 2 * k * f0^2 >= Den(K_{1,k}, f),
-     establishing lambda_2(L_norm(K_{1,k})) >= 1 (attained with equality at f0 = 0).
-  2. Universal Star-Chord Braess Theorem (for ALL k >= 3): adding a single leaf-to-leaf chord
-     to K_{1,k} yields a D-orthogonal integer test vector f with
-     Num(K_{1,k}+e, f) / Den(K_{1,k}+e, f) = (k + 6) / (2 * k + 4) < 1,
-     proving lambda_2(L_norm(K_{1,k} + e)) < lambda_2(L_norm(K_{1,k})) for all k >= 3.
-  3. Sharp threshold at k = 3 (n = 4, isobutane -> methylcyclopropane) and k = 4
-     (n = 5, neopentane -> 1,1-dimethylcyclopropane), plus tight integer Rayleigh certificates
-     17/22 (< 0.773) and 25/36 (< 0.695), and non-Braessness at k = 2 (propane -> cyclopropane).
+Companion file for Theorem 5.1 of "Synchronizability Braess Paradox on Trees".
+Checked over Int: (1) for every D-orthogonal vector on K_{1,k} (k f0 + sum of leaves = 0),
+Num = Den + 2 k f0^2; (2) for K_{1,k} + {1,2}, k >= 3, the integer test vector
+(hub 0, chord leaves k-2, other leaves -4) is D-orthogonal with Num = (k-2)(2k+12),
+Den = (k-2)(4k+8) and Num < Den; (3) the k = 3 and k = 4 test vectors with Rayleigh
+quotients 17/22 and 25/36; (4) the K_3 (k = 2) statement.
+NOT formalized: the Courant-Fischer characterization of lambda_2 (used in the paper to turn
+these identities into eigenvalue bounds); only integer vectors are treated.
+No sorry, no custom axioms.
 -/
 
-namespace Konu10AlkaneSpectralBraess
+namespace StarChordNormalizedLaplacian
 
 /-- Sum of leaf values in a star K_{1,k}. -/
 def sumLeaves : List Int → Int
@@ -174,4 +169,4 @@ theorem cyclopropane_no_braess_sharp_k2 (x y z : Int) (horth : x + y + z = 0) :
 #print axioms dimethylcyclopropane_tight_braess_witness
 #print axioms cyclopropane_no_braess_sharp_k2
 
-end Konu10AlkaneSpectralBraess
+end StarChordNormalizedLaplacian
