@@ -7,19 +7,19 @@
   3. Uc bagimsiz hesaplama motoru (saf Python Householder-QL, NumPy LAPACK `eigvalsh` ve C++17 OpenMP sekuler + 80-bit `long double` QL) + Lean 4.36.0 (`0 sorry`) ile dogrulanmistir.
 - **OEIS Editor Kurali Notu:** `LINKS (%H)` satirlari Sean A. Irvine'in onceki taslak (`A400041`/`A400042`) uyarisi uyarinca **yazar soyadina gore kesin alfabetik** (`Barahona` -> `Coletta` -> `Pecora` -> `Witthaut`) siralanmistir; arXiv on-baskisi yayinlandiginda `Alp Albayrak` satiri en uste eklenecektir.
 
-## Dizi 1 (Ana Aday #1): `B(n)` — Spektral Eszamanlanabilirlik Braess Paradoksu Gosteren Etiketsiz Agac Sayisi (`n = 1..17`)
+## Dizi 1 (Ana Aday #1): `B(n)` — Spektral Eszamanlanabilirlik Braess Paradoksu Gosteren Etiketsiz Agac Sayisi (`n = 1..18`)
 
 ### Tek-Blok OEIS Formati (`%I, %S, %N, %C, %H, %e, %o, %Y, %K, %O, %A`)
 
 ```text
 %I A000000
-%S A000000 0,0,0,0,0,0,2,8,27,69,180,453,1143,2876,7227,18320,46709
+%S A000000 0,0,0,0,0,0,2,8,27,69,180,453,1143,2876,7227,18320,46709,120029
 %N A000000 Number of unlabeled trees on n vertices admitting at least one chord addition that strictly increases the Laplacian eigenratio lambda_n(L) / lambda_2(L).
 %C A000000 For a connected graph G on n >= 2 vertices with combinatorial Laplacian L = D - A and eigenvalues 0 = lambda_1 < lambda_2 <= ... <= lambda_n, the eigenratio Q(G) = lambda_n / lambda_2 governs linear synchronizability of diffusively coupled oscillators in the Pecora-Carroll master stability framework (smaller Q(G) implies wider synchronizability).
 %C A000000 Adding a non-edge e to a tree T monotonically increases both lambda_2 and lambda_n, yet a(n) counts the isomorphism classes of n-vertex trees T for which at least one chord e satisfies Q(T + e) > Q(T) (a synchronizability Braess paradox).
 %C A000000 No tree on n <= 6 vertices exhibits the paradox: a(1) = ... = a(6) = 0.
 %C A000000 At n = 7, out of A000055(7) = 11 unlabeled trees, exactly a(7) = 2 trees exhibit the paradox: the symmetric spider S(2,2,2) (where lambda_2 = (3 - sqrt(5))/2 has multiplicity 2 and remains pinned while lambda_7 = 3 + sqrt(2) strictly increases under 9 chords) and the asymmetric spider S(3,2,1) (where a simple Fiedler eigenvalue is outpaced by lambda_7 under 1 hub-to-leaf chord).
-%C A000000 Although a(n) = 0 for n <= 6, the fraction a(n)/A000055(n) exceeds 1/2 at n = 9 (27/47) and reaches 46709/48629 (approx. 96.05%) at n = 17.
+%C A000000 Although a(n) = 0 for n <= 6, the fraction a(n)/A000055(n) exceeds 1/2 at n = 9 (27/47) and reaches 46709/48629 (approx. 96.05%) at n = 17 and 120029/123867 (approx. 96.90%) at n = 18.
 %H A000000 Mauricio Barahona and Louis M. Pecora, <a href="https://doi.org/10.1103/PhysRevLett.89.054101">Synchronization in Small-World Systems</a>, Phys. Rev. Lett. 89 (2002), 054101.
 %H A000000 Tommaso Coletta and Philippe Jacquod, <a href="https://doi.org/10.1103/PhysRevE.93.032222">Linear stability and the Braess paradox in coupled-oscillator networks and electric power grids</a>, Phys. Rev. E 93 (2016), 032222.
 %H A000000 Louis M. Pecora and Thomas L. Carroll, <a href="https://doi.org/10.1103/PhysRevLett.80.2109">Master Stability Functions for Synchronized Coupled Systems</a>, Phys. Rev. Lett. 80 (1998), 2109-2112.
@@ -55,13 +55,13 @@
 %A A000000 Alp Albayrak, Nov 29 2026
 ```
 
-## Dizi 2 (Ana Aday #2): `B_edges(n)` — Etiketsiz `n`-Koseli Agaclarda Toplam Spektral Braess Kiris Sayisi (`n = 1..17`)
+## Dizi 2 (Ana Aday #2): `B_edges(n)` — Etiketsiz `n`-Koseli Agaclarda Toplam Spektral Braess Kiris Sayisi (`n = 1..18`)
 
 ### Tek-Blok OEIS Formati (`%I, %S, %N, %C, %H, %e, %o, %Y, %K, %O, %A`)
 
 ```text
 %I A000001
-%S A000001 0,0,0,0,0,0,10,33,107,354,1022,2947,8741,25314,73230,212467,613563
+%S A000001 0,0,0,0,0,0,10,33,107,354,1022,2947,8741,25314,73230,212467,613563,1773496
 %N A000001 Total number of chord additions across one representative of each isomorphism class of n-vertex unlabeled trees that strictly increase the Laplacian eigenratio lambda_n(L) / lambda_2(L).
 %C A000001 Across all A000055(n) isomorphism classes of unlabeled trees T on n vertices, there are A000055(n) * binomial(n-1, 2) ways to add a single non-tree edge e = {u,v} (counted with multiplicity over labeled vertex pairs of one representative tree per isomorphism class).
 %C A000001 a(n) counts how many such pairs (T, e) satisfy Q(T + e) > Q(T), where Q(G) = lambda_n(L(G)) / lambda_2(L(G)) is the combinatorial Laplacian eigenratio measuring linear synchronizability degradation (Braess paradox in coupled oscillator networks).
@@ -110,4 +110,17 @@
 %K A000002 nonn,more
 %O A000002 1,4
 %A A000002 Alp Albayrak, Nov 29 2026
+```
+
+## Dizi 3 (Tamamlayici Aday #3): `I(n)` — Spektral BraessBagisik (Immune) Etiketsiz Agac Sayisi (`n = 1..18`)
+
+```text
+%I A000003
+%S A000003 1,1,1,2,3,6,9,15,20,37,55,98,158,283,514,1000,1920,3838
+%N A000003 Number of unlabeled trees on n vertices for which no single chord addition strictly increases the Laplacian eigenratio lambda_n(L) / lambda_2(L).
+%C A000003 Equals A000055(n) - B(n); agrees with A000055(n) for 1 <= n <= 6 and satisfies a(n)/A000055(n) = 3838/123867 (approx. 3.10%) at n = 18.
+%Y A000003 Cf. A000055.
+%K A000003 nonn,more,hard
+%O A000003 1,4
+%A A000003 Alp Albayrak, Dec 01 2026
 ```
