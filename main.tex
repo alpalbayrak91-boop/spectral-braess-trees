@@ -44,9 +44,10 @@ A Computational Census up to Order 17\\
 and Alkane Carbon Skeletons}}
 
 \author{Alp Albayrak\\
-\small Independent Researcher, Istanbul, T\"urkiye}
+\small Independent researcher, Istanbul, T\"urkiye\\
+\small ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}}
 
-\date{December 1, 2026}
+\date{Version 1.1, December 2, 2026}
 
 \begin{document}
 
@@ -54,11 +55,14 @@ and Alkane Carbon Skeletons}}
 
 \begin{abstract}
 \noindent
-For diffusively coupled identical oscillators whose master stability function is negative on a single bounded interval, linear synchronizability is governed by the Laplacian eigenratio \(Q(G) = \lambda_n(L(G)) / \lambda_2(L(G))\): smaller \(Q\) means a wider range of stable coupling strengths. Adding an edge never decreases \(\lambda_2\) or \(\lambda_n\), yet it can increase \(Q\); we call such an added edge a \emph{Braess chord}. We report a computational census of single-chord additions to all \(81{,}135\) unlabeled trees with \(3 \le n \le 17\) vertices (\(8{,}947{,}524\) candidate chords). For \(n \le 10\) every chord is classified with exact arithmetic; for \(11 \le n \le 17\) every chord with \(|\Delta Q / Q| \le 10^{-6}\) (\(472{,}711\) chords) is classified exactly and the remaining chords by floating-point eigenvalues. No tree with \(n \le 6\) has a Braess chord; at \(n = 7\) exactly two trees do, the spiders \(S(2,2,2)\) and \(S(3,2,1)\), for which we give exact algebraic certificates. The fraction of trees with a Braess chord rises to \(46{,}709/48{,}629 \approx 96.05\%\) at \(n = 17\), while about \(10.5\%\) of all chords are Braess chords. We record the largest tree distance spanned by a Braess chord for each \(n \le 17\) and observe, on spiders and forked spiders, a numerical amplification phenomenon whose conjectured limit \(R_\infty \approx 3.25665\) is \(R_\infty = (\mu_{\mathrm{fork}} - 9/2)/(\mu_{\mathrm{sym}} - 9/2)\), an explicit expression in the real roots of two cubics (supported numerically for \(k \le 30\)). Finally, for the normalized Laplacian we prove that a leaf-to-leaf chord lowers \(\lambda_2\) on every star \(K_{1,k}\), \(k \ge 3\), and find computationally that every tree of maximum degree at most \(4\) (alkane carbon skeleton) with \(8 \le n \le 15\) has a ring closure respecting the valence bound (both ends of degree at most \(3\)) that lowers \(\lambda_2\). Several algebraic certificates are additionally checked in Lean~4.
+For diffusively coupled identical oscillators whose master stability function is negative on a single bounded interval, linear synchronizability is governed by the Laplacian eigenratio \(Q(G) = \lambda_n(L(G)) / \lambda_2(L(G))\): smaller \(Q\) means a wider range of stable coupling strengths. Adding an edge never decreases \(\lambda_2\) or \(\lambda_n\), yet it can increase \(Q\); we call such an added edge a \emph{Braess chord}. We report a computational census of single-chord additions to all \(81{,}135\) unlabeled trees with \(3 \le n \le 17\) vertices (\(8{,}947{,}524\) candidate chords). For \(n \le 10\) every chord is classified with exact arithmetic; for \(11 \le n \le 17\) every chord with \(|\Delta Q / Q| \le 10^{-6}\) (\(472{,}711\) chords) is classified exactly and the remaining chords by floating-point eigenvalues. No tree with \(n \le 6\) has a Braess chord; at \(n = 7\) exactly two trees do, the spiders \(S(2,2,2)\) and \(S(3,2,1)\), for which we give exact algebraic certificates. The fraction of trees with a Braess chord rises to \(46{,}709/48{,}629 \approx 96.05\%\) at \(n = 17\), while about \(10.5\%\) of all chords are Braess chords. We record the largest tree distance spanned by a Braess chord for each \(n \le 17\) and prove, on spiders and forked spiders, an amplification phenomenon: the ratio of the relative gains of two long chords converges to \(R_\infty = (\mu_{\mathrm{fork}} - 9/2)/(\mu_{\mathrm{sym}} - 9/2) \approx 3.25665\), an explicit expression in the real roots of two cubics, with explicit exponential rates for the top eigenvalues and an \(O(k^{-3})\) rate for the ratio (this was a conjecture in version~1.0). Finally, for the normalized Laplacian we prove that a leaf-to-leaf chord lowers \(\lambda_2\) on every star \(K_{1,k}\), \(k \ge 3\), and find computationally that every tree of maximum degree at most \(4\) (alkane carbon skeleton) with \(8 \le n \le 15\) has a ring closure respecting the valence bound (both ends of degree at most \(3\)) that lowers \(\lambda_2\). Several algebraic certificates are additionally checked in Lean~4.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Spectral graph theory, Braess paradox, network synchronizability, Laplacian eigenratio, unlabeled trees, alkane isomers, exact computation.\\
 \textbf{MSC 2020:} 05C50, 05C05, 05C30, 34D06.
+
+\medskip
+\noindent\textbf{Version 1.1 (December 2, 2026).} Conjecture~4.3 of version~1.0 is now Theorem~\ref{thm:forked-spider}, with a complete proof in Appendix~\ref{app:proof} and certification scripts in \texttt{proofs/theorem\_4\_3/}. Observation~\ref{obs:fork}(1) on \(\lambda_2\) is proved for all \(k\); the relation of the limit \(9/2\) to the literature on limit points of Laplacian spectral radii is stated in Remark~\ref{rem:literature}. The abstract, the introduction, the Lean table and the reproducibility section were updated accordingly; all other results are unchanged.
 
 \section{Eigenratio Synchronizability and Two Paradox Mechanisms}
 
@@ -66,7 +70,7 @@ In the master stability framework of Pecora and Carroll \citep{PecoraCarroll1998
 \begin{equation}\label{eq:eigenratio}
   Q(G) \coloneqq \frac{\lambda_n(L(G))}{\lambda_2(L(G))} \ge 1
 \end{equation}
-is the \emph{synchronizability eigenratio} \citep{BarahonaPecora2002,NishikawaMotterLaiHoppensteadt2003}. When the stability region is unbounded or consists of several intervals, \(Q\) need not represent synchronizability \citep{DuanChen2012}; all statements below concern \(Q\) itself. It is well known that adding links can increase \(Q\) \citep{NishikawaMotterLaiHoppensteadt2003,MotterZhouKurths2005,DuanChenHuang2007,DuanWangLiuChen2007}, a dynamical analogue of Braess's traffic paradox \citep{Braess1968}; related phenomena have been studied in oscillator networks and power grids \citep{WitthautTimme2012,ColettaJacquod2016,PadePereira2015}, and single-edge modifications aimed at improving synchronizability were analysed in \citep{HagbergSchult2008,WangWuDongChen2010,SchultzEtAl2016}. Bounds on the Laplacian spectral ratio \(\lambda_n/\lambda_2\), including for trees, are studied in \citep{YouLiu2012,LinMiao2021,LinWangCai2023}. For the normalized Laplacian, Eldan, R\'acz and Schramm \citep{EldanRaczSchramm2017} proved that adding a random edge to a dense Erd\H{o}s--R\'enyi graph decreases the spectral gap with probability bounded away from zero, and Kirkland and Zeng \citep{KirklandZeng2016} studied a Braess-type paradox for Kemeny's constant on trees, and Jang et al.\ \citep{JangEtAl2024} enumerated such Braess edges in families of trees. The present note is a computational contribution: exact enumeration data for trees up to order \(17\), the minimal examples at order \(7\), numerical observations on spiders, and a census for trees of maximum degree at most four.
+is the \emph{synchronizability eigenratio} \citep{BarahonaPecora2002,NishikawaMotterLaiHoppensteadt2003}. When the stability region is unbounded or consists of several intervals, \(Q\) need not represent synchronizability \citep{DuanChen2012}; all statements below concern \(Q\) itself. It is well known that adding links can increase \(Q\) \citep{NishikawaMotterLaiHoppensteadt2003,MotterZhouKurths2005,DuanChenHuang2007,DuanWangLiuChen2007}, a dynamical analogue of Braess's traffic paradox \citep{Braess1968}; related phenomena have been studied in oscillator networks and power grids \citep{WitthautTimme2012,ColettaJacquod2016,PadePereira2015}, and single-edge modifications aimed at improving synchronizability were analysed in \citep{HagbergSchult2008,WangWuDongChen2010,SchultzEtAl2016}. Bounds on the Laplacian spectral ratio \(\lambda_n/\lambda_2\), including for trees, are studied in \citep{YouLiu2012,LinMiao2021,LinWangCai2023}. For the normalized Laplacian, Eldan, R\'acz and Schramm \citep{EldanRaczSchramm2017} proved that adding a random edge to a dense Erd\H{o}s--R\'enyi graph decreases the spectral gap with probability bounded away from zero, and Kirkland and Zeng \citep{KirklandZeng2016} studied a Braess-type paradox for Kemeny's constant on trees, and Jang et al.\ \citep{JangEtAl2024} enumerated such Braess edges in families of trees. The present note is a computational contribution: exact enumeration data for trees up to order \(17\), the minimal examples at order \(7\), an asymptotic theorem on spiders and forked spiders (Theorem~\ref{thm:forked-spider}, proved in Appendix~\ref{app:proof}), and a census for trees of maximum degree at most four.
 
 \begin{definition}[Braess chord and census sequences]
 Let \(T = (V, E)\) be a tree on \(n \ge 3\) vertices. A non-edge \(e = \{u, v\} \notin E\) is a \emph{(synchronizability) Braess chord} if \(Q(T + e) > Q(T)\). Let \(T(n) = \mathrm{A000055}(n)\) \citep{Otter1948,OEISA000055} be the number of unlabeled trees on \(n\) vertices. We define:
@@ -268,18 +272,43 @@ Here \(\mu_{\mathrm{fork}}\) and \(\mu_{\mathrm{sym}}\) are the unique real root
 \[
   \mu^3 - 6\mu^2 + 5\mu - 4 = 0 \qquad\text{and}\qquad 2\mu^3 - 12\mu^2 + 13\mu - 4 = 0,
 \]
-respectively. The value \(9/2\) is the eigenvalue of the localized mode of the infinite three-arm spider (a decaying eigenvector with ratio \(-\frac12\) along the arms satisfies \(2 + t + 1/t = 3 + 3t\) at \(t = \frac12\), giving \(\lambda = \frac92\)); the two cubics are, in the same heuristic sense, the conjectured limiting equations of the modes created by the chords. We have not proved these limits.
+respectively. The value \(9/2\) is the eigenvalue of the localized mode of the infinite three-arm spider (a decaying eigenvector with ratio \(-\frac12\) along the arms satisfies \(2 + t + 1/t = 3 + 3t\) at \(t = \frac12\), giving \(\lambda = \frac92\)); the two cubics are the limiting equations of the modes created by the chords. Theorem~\ref{thm:forked-spider} below makes this precise.
 
-\begin{conjecture}[Asymptotic forked-spider amplification]\label{conj:forked-spider}
-As \(k \to \infty\), the relative eigenratio gain of the chord \(\{a_k, c_{k-2}\}\) on \(\mathrm{Forked}\text{-}S(k,k,k-1+1)\) converges to \(\mu_{\mathrm{fork}}/(9/2) - 1 \approx 15.2086\%\), the gain of \(\{a_{k-1}, b_{k-1}\}\) on \(S(k,k,k)\) converges to \(\mu_{\mathrm{sym}}/(9/2) - 1 \approx 4.6700\%\), and hence \(R(k) \to R_\infty\), where
-\begin{equation}\label{eq:r-inf}
-  R_\infty = \frac{\mu_{\mathrm{fork}} - 9/2}{\mu_{\mathrm{sym}} - 9/2} \approx 3.25665194,
-  \qquad
-  \frac{32564}{10000} < R_\infty < \frac{32569}{10000}.
-\end{equation}
-\end{conjecture}
+Write \(S_k = S(k,k,k)\), \(S_k^+ = S_k + \{a_{k-1}, b_{k-1}\}\), \(F_k = \mathrm{Forked}\text{-}S(k,k,k-1+1)\), \(F_k^+ = F_k + \{a_k, c_{k-2}\}\), \(\theta_k = 2 - 2\cos(\pi/(2k+1))\), and let \(\Gamma_{\mathrm{sym}}(k)\), \(\Gamma_{\mathrm{fork}}(k)\) be the relative gains \(Q(G+e)/Q(G) - 1\) of the two chords, \(R(k) = \Gamma_{\mathrm{fork}}(k)/\Gamma_{\mathrm{sym}}(k)\). For \(\lambda > 4\) let \(t(\lambda) \in (-1, 0)\) be the root of \(t + 1/t = 2 - \lambda\), and put \(\rho_{\mathrm{sym}} = t(\mu_{\mathrm{sym}})^2 = 0.19414572\ldots\), \(\rho_{\mathrm{fork}} = t(\mu_{\mathrm{fork}})^2 = 0.12475727\ldots\)
 
-The bounds in~\eqref{eq:r-inf} are proved (sign changes of the two cubics at rational points; checked exactly and in Lean); the convergence statements are supported only by Observation~\ref{obs:fork} for \(k \le 30\).
+\begin{theorem}[Asymptotic forked-spider amplification; Conjecture~4.3 of version~1.0]\label{thm:forked-spider}\label{conj:forked-spider}
+For every \(k \ge 3\):
+\begin{enumerate}
+  \item \(\lambda_2(S_k) = \lambda_3(S_k) = \lambda_2(S_k^+) = \lambda_2(F_k) = \theta_k\), and for \(k \ge 4\), \(\theta_k \le \lambda_2(F_k^+) \le \theta_k / (1 - 50\pi^2/(2k+1)^3)\).
+  \item The top eigenvalues satisfy
+  \[
+  \begin{aligned}
+    0 &< \tfrac92 - \lambda_n(S_k) \le \tfrac54\, 4^{-k}, &
+    0 &< \lambda_n(F_k) - \tfrac92 \le 30\cdot 4^{-k},\\
+    0 &< \mu_{\mathrm{sym}} - \lambda_n(S_k^+) \le \tfrac{33}{4}\,\rho_{\mathrm{sym}}^{\,k}, &
+    0 &< \lambda_n(F_k^+) - \mu_{\mathrm{fork}} \le 116\,\rho_{\mathrm{fork}}^{\,k}.
+  \end{aligned}
+  \]
+  \item Consequently \(\Gamma_{\mathrm{sym}}(k) \to \mu_{\mathrm{sym}}/(9/2) - 1 \approx 4.6700\%\), \(\Gamma_{\mathrm{fork}}(k) \to \mu_{\mathrm{fork}}/(9/2) - 1 \approx 15.2086\%\) and \(R(k) \to R_\infty\), where
+  \begin{equation}\label{eq:r-inf}
+    R_\infty = \frac{\mu_{\mathrm{fork}} - 9/2}{\mu_{\mathrm{sym}} - 9/2} \approx 3.25665194,
+    \qquad
+    \frac{32564}{10000} < R_\infty < \frac{32569}{10000}.
+  \end{equation}
+  More precisely, for \(k \ge 4\),
+  \(|\Gamma_{\mathrm{sym}}(k) - \tfrac{2\mu_{\mathrm{sym}} - 9}{9}| \le \tfrac{11}{6}\rho_{\mathrm{sym}}^{\,k} + \tfrac{3}{10}4^{-k}\),
+  \(|\Gamma_{\mathrm{fork}}(k) - \tfrac{2\mu_{\mathrm{fork}} - 9}{9}| \le 1.153\,(50\pi^2/(2k+1)^3 + 7\cdot 4^{-k})\), and
+  \(|R(k) - R_\infty| \le 1700/k^3\).
+\end{enumerate}
+\end{theorem}
+
+The bounds in~\eqref{eq:r-inf} are proved by sign changes of the two cubics at rational points (checked exactly and in Lean). The proof of the theorem is in Appendix~\ref{app:proof}. The limits and exponential rates follow from elementary, hand-checkable estimates (Section~\ref{app:hand}). The specific constants \(\tfrac54, 30, \tfrac{33}{4}, 116\), valid for all \(k \ge 3\), are certified with interval arithmetic. The constants in~(2) are close to optimal: the normalized errors tend to \(\tfrac98\), \(\tfrac{117}{4}\), \(7.1715\ldots\) and \(115.0601\ldots\)
+
+\begin{remark}[Literature]\label{rem:literature}
+The limit \(\lambda_n(S_k) \to 9/2 = \Delta^2/(\Delta - 1)\) (\(\Delta = 3\)) is classical. It belongs to the theory of limit points of spectral radii initiated by Hoffman \citep{Hoffman1972} and Shearer \citep{Shearer1989}; for Laplacian limit points see \citep{Guo2008,BelardoOliveiraTrevisan2024}. Graphs whose signless Laplacian index (equal to the Laplacian index for trees) does not exceed \(4.5\) were studied in \citep{WangHuangBelardoLiMarzi2009,BelardoBrunettiTrevisanWang2022}. In this language, \(\mu_{\mathrm{sym}}\) and \(\mu_{\mathrm{fork}}\) are explicit Laplacian limit points realised by unicyclic sequences. They lie in the range above \(4.38\ldots\), where the density of Laplacian limit points is open \citep{BelardoOliveiraTrevisan2024}. The method of proof (Schur complement at one vertex, transfer solutions on pendant paths) is standard. What is new is limited to: the two limits for these chord sequences, the amplification ratio \(R_\infty\), the exact value of \(\lambda_2\) for all \(k\), and the explicit rates.
+\end{remark}
+
+\paragraph{Open questions.} Numerically \(R(k)\) increases with \(k\) (exactly for \(3 \le k \le 12\), numerically up to \(k = 160\)), and \(k^3(R_\infty - R(k)) \approx 60\); the proved constant \(1700\) is far from sharp. The relative shift \(\lambda_2(F_k^+)/\theta_k - 1\) appears to behave like \(\pi^2/(4k^3)\), against the proved bound \(\approx 61.7/k^3\). The monotonicity of \(R(k)\), the sharp constants, and the analogous statements for the general family \(\mathrm{Forked}\text{-}S(k_1,k_2,k_3-1+1)\) (for example the chord \(\{b_5, c_3\}\) at \(n = 17\)) remain open.
 
 \section{Normalized Laplacian Braess Paradox on Alkane Skeletons}
 
@@ -359,7 +388,7 @@ Result & Lean file & Checked in Lean (not checked: see text) \\
 \midrule
 Thm.~\ref{thm:s222} & \texttt{S222Witness.lean} & integer Laplacians; Faddeev--LeVerrier output polynomials and their factorizations in \(\mathbb{Z}[x]\); eigenvector equations over \(\mathbb{Z}[\varphi]\) and \(\mathbb{Z}[\sqrt2]\); \(q_1(3+\sqrt2) = -6-2\sqrt2\), \(q_1(6) = 51\). Not checked: that the output equals \(\det(xI-L)\), root ordering, the conclusion \(Q(T_1) > Q(T_0)\). \\
 Prop.~\ref{prop:s321} & \texttt{S321Witness.lean} & factorizations; integer sign-alternation certificates bracketing all roots; \(217/13 < 101/6\). Not checked: the link to \(Q\). (Its general weighted-sum inequalities are auxiliary and do not formalize Proposition~\ref{prop:weyl-jensen}.) \\
-Conj.~\ref{conj:forked-spider}, Eq.~\eqref{eq:r-inf} & \texttt{ForkedSpider}\allowbreak\texttt{Cubics.lean} & sign changes of the two cubics at \(5.18438, 5.18439\) and \(4.71015, 4.71016\); the rational bounds on \(R_\infty\). The convergence statements are not checked (they are conjectural). \\
+Thm.~\ref{thm:forked-spider}, Eq.~\eqref{eq:r-inf} & \texttt{ForkedSpider}\allowbreak\texttt{Cubics.lean} & sign changes of the two cubics at \(5.18438, 5.18439\) and \(4.71015, 4.71016\); the rational bounds on \(R_\infty\). Not checked in Lean: the convergence statements (proved in Appendix~\ref{app:proof}). \\
 Thm.~\ref{thm:star-chord} & \texttt{StarChord}\allowbreak\texttt{NormalizedLaplacian.lean} & the identity of part~(1) and the test-vector computations of part~(2) over \(\mathbb{Z}\) for all \(k \ge 3\), and the \(k = 3, 4\) vectors. Not checked: Courant--Fischer. \\
 \bottomrule
 \end{tabularx}
@@ -371,7 +400,8 @@ The source repository \url{https://github.com/alpalbayrak91-boop/spectral-braess
 \begin{itemize}
   \item \texttt{certify\_census.py}: the tree census of Section~\ref{sec:census} (floating-point pass plus exact certification of the band, or of every chord with \texttt{--exact-all}); requires \texttt{numpy}, \texttt{networkx}, \texttt{python-flint}. On a single core it reproduces \(n \le 10\) with every chord certified exactly in about a minute and \(11 \le n \le 13\) in about a minute and a half; the counts for \(14 \le n \le 17\) in Tables~\ref{tab:census}--\ref{tab:band} were obtained with the same procedure (about \(5.8\) million chords at \(n = 17\)) and are listed in \texttt{census\_summary.json};
   \item \texttt{alkane\_census.py}: Table~\ref{tab:alkanes};
-  \item \texttt{check\_paper\_claims.py}: the exact and numerical checks of Theorems~\ref{thm:s222} and~\ref{thm:star-chord}, Propositions~\ref{prop:s321} and~\ref{prop:weyl-jensen}, Observations~\ref{obs:skkk} and~\ref{obs:fork}, and the cubic facts behind Conjecture~\ref{conj:forked-spider};
+  \item \texttt{check\_paper\_claims.py}: the exact and numerical checks of Theorems~\ref{thm:s222} and~\ref{thm:star-chord}, Propositions~\ref{prop:s321} and~\ref{prop:weyl-jensen}, Observations~\ref{obs:skkk} and~\ref{obs:fork}, and the cubic facts behind Theorem~\ref{thm:forked-spider};
+  \item \texttt{proofs/theorem\_4\_3/}: the scripts and outputs behind the proof of Theorem~\ref{thm:forked-spider} (Appendix~\ref{app:proof}): interval-arithmetic certificate of the constants, exact characteristic polynomials for \(3 \le k \le 12\), comparison of the closed-form secular functions with the Laplacian for \(k \le 40\) (at roots) and \(k \le 12\) (as functions), and lemma-by-lemma counterexample searches for \(k \le 200\); see the \texttt{README} there;
   \item \texttt{verify\_spectral\_braess.py}: an independent standard-library floating-point cross-check for \(3 \le n \le 12\) (AHU tree generation, Jacobi eigensolver, threshold \(10^{-8}\)); it reproduces the counts of Table~\ref{tab:census} for \(n \le 12\);
   \item the four Lean files of Table~\ref{tab:lean-certs}.
 \end{itemize}
@@ -379,9 +409,135 @@ The sequences \(B(n)\), \(I(n)\), \(B_{\mathrm{edges}}(n)\) and \(b^{\mathrm{edg
 
 \section*{Statement on the Use of AI Tools}
 
-AI assistants based on large language models were used in this work for writing and running computational code, for checking calculations, and for drafting and editing the text. All numerical results reported here were reproduced with independent scripts, which are provided with the paper (these verification scripts were also written with AI assistance), and the exact certificates were checked as described above. The author takes full responsibility for the content of the paper.
+AI assistants based on large language models were used in this work for writing and running computational code, for checking calculations, and for drafting and editing the text. All numerical results reported here were reproduced with independent scripts, which are provided with the paper (these verification scripts were also written with AI assistance), and the exact certificates were checked as described above. For Theorem~\ref{thm:forked-spider}, the first draft of the proof idea (the two elimination identities and the comparison of the forked arm with a path) came from a Gemini-based agent in the author's automated workflow; the complete proof and its certificates were written in a separate stage and checked independently, including by an exact computation that does not use the closed forms. The author takes full responsibility for the content of the paper.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+
+\section{Proof of Theorem~\ref{thm:forked-spider}}\label{app:proof}
+
+Throughout, \(k \ge 3\), \(L = D - A\), and for \(\lambda > 4\) we use the parameter \(t = t(\lambda) \in (-1, 0)\), \(t + 1/t = 2 - \lambda\). The map \(\lambda \mapsto t\) is increasing, \(dt/d\lambda = t^2/(1-t^2)\), and \(t(9/2) = -1/2\). We write \(U = t^{2k}\).
+
+Steps marked \textbf{[P]} are proved in the text. Steps marked \textbf{[P-CA]} are computer-assisted. They are decided by outward-rounded interval arithmetic (\texttt{mpmath.iv}) in the script \texttt{certify\_bounds.py} of \texttt{proofs/\allowbreak theorem\_4\_3/}. Only the sharp constants of Theorem~\ref{thm:forked-spider}(2) for all \(k \ge 3\) use [P-CA]. The limits and exponential rates are [P] (Section~\ref{app:hand}).
+
+\subsection{Two general lemmas}
+
+\begin{lemma}[Secular principle; choice of the root]\label{lem:secular}
+Let \(M\) be real symmetric, \(v\) an index, \(M'\) the principal submatrix without \(v\), \(\beta = \lambda_{\max}(M')\), and \(b = -M_{V \setminus v,\, v}\). For \(\lambda > \beta\) let \(\Phi(\lambda) = M_{vv} - \lambda - b^\top (M' - \lambda)^{-1} b\). Then:
+\begin{enumerate}
+  \item \(\Phi\) is strictly decreasing on \((\beta, \infty)\), with \(\Phi' \le -1\);
+  \item the eigenvalues of \(M\) in \((\beta, \infty)\) are exactly the zeros of \(\Phi\) there;
+  \item if \(\Phi(\lambda_0) > 0\) for some \(\lambda_0 > \beta\), then \(\lambda_{\max}(M)\) is the unique zero of \(\Phi\) in \((\lambda_0, \infty)\). If \(\Phi < 0\) on \([\lambda_1, \infty)\) with \(\lambda_1 > \beta\), then \(M\) has no eigenvalue in \([\lambda_1, \infty)\).
+\end{enumerate}
+\textbf{[P]}
+\end{lemma}
+
+\begin{proof}
+With \(M' = \sum_i \beta_i u_i u_i^\top\), the term \(b^\top(M'-\lambda)^{-1}b = \sum_i (b\cdot u_i)^2/(\beta_i - \lambda)\) has nonnegative derivative; this gives (1). If \(M(x_v, y) = \lambda (x_v, y)\) with \(\lambda > \beta\), then \((M' - \lambda) y = b x_v\). So \(x_v \ne 0\), \(y = x_v (M'-\lambda)^{-1} b\), and the \(v\)-row reads \(\Phi(\lambda) x_v = 0\). Conversely, a zero gives the eigenvector \((1, (M'-\lambda)^{-1}b)\). This proves (2). (3) follows from (1), (2) and \(\Phi \to -\infty\).
+\end{proof}
+
+For a Laplacian (or its restriction to an invariant subspace), \(b^\top (M' - \lambda)^{-1} b = \sum_{u \sim v} x_u\), where \(x\) solves the eigenvalue equations off \(v\) with \(x_v = 1\).
+
+\begin{lemma}[Pendant paths]\label{lem:arms}
+Let \(p_1, \dots, p_\ell\) be a path attached to \(v\), with \(p_1 \sim v\) and \(\deg p_j = 2\) for \(j < \ell\). It is \emph{free} if \(p_\ell\) is a leaf. It is \emph{clamped} if \(\deg p_\ell = 2\) and the second neighbour of \(p_\ell\) is deleted. The principal submatrix on \(\{p_j\}\) has all eigenvalues \(\le 2 + 2\cos(\pi/(\ell+1)) < 4\). For \(\lambda > 4\) the path contributes to \(b^\top(M'-\lambda)^{-1}b\) the amount
+\[
+  r^N_\ell = \frac{t + t^{2\ell}}{1 + t^{2\ell+1}} \ \text{(free)}, \qquad
+  r^D_\ell = \frac{t - t^{2\ell+1}}{1 - t^{2\ell+2}} \ \text{(clamped)},
+\]
+with \(0 < r^N_\ell - t = t^{2\ell}(1-t^2)/(1 - |t|^{2\ell+1}) \le |t|^{2\ell}\), \(0 < r^D_\ell - t = |t|^{2\ell+1}(1-t^2)/(1 - t^{2\ell+2}) \le |t|^{2\ell+1}\), and \(r^D_0 = 0\). A pendant leaf contributes \(1/(1-\lambda)\). \textbf{[P]}
+\end{lemma}
+
+\begin{proof}
+The eigenvalue bound follows from monotonicity in the diagonal. The vectors \(x_j = (t^j + t^{2\ell+1-j})/(1 + t^{2\ell+1})\) and \(x_j = (t^j - t^{2\ell+2-j})/(1 - t^{2\ell+2})\) satisfy \(x_0 = 1\) and the interior equations \(x_{j-1} + x_{j+1} = (2-\lambda) x_j\). The end conditions are \(x_{\ell+1} = x_\ell\) (free) and \(x_{\ell+1} = 0\) (clamped). The solution is unique because \(\lambda\) is not an eigenvalue of the block.
+\end{proof}
+
+\subsection{The second eigenvalue: proof of part (1)}
+
+Let \(B_k\) be the matrix of an arm with the hub deleted (diagonal \(2, \dots, 2, 1\)). Its eigenvalues are \(2 - 2\cos((2j-1)\pi/(2k+1))\) with eigenvectors \(\sin((2j-1) i \pi/(2k+1))\). In particular \(\lambda_{\min}(B_k) = \theta_k\), with eigenvector \(p_i = \sin(i\varphi)\), \(\varphi = \pi/(2k+1)\), and \(\|p\|^2 = (2k+1)/4\).
+
+\emph{\(S_k\) and \(S_k^+\).} Deleting the hub, Cauchy interlacing gives \(\lambda_2(S_k) \ge \theta_k\). The vectors vanishing at the hub and equal to \(c_i p\) on arm \(i\) with \(\sum c_i = 0\) form a two-dimensional \(\theta_k\)-eigenspace orthogonal to \(\mathbf 1\). Hence \(\lambda_2(S_k) = \lambda_3(S_k) = \theta_k\). Rank-one interlacing gives \(\lambda_2(S_k^+) = \theta_k\). \textbf{[P]}
+
+\emph{\(F_k\).} Let \(B^F_k\) be the matrix of the forked arm with the hub deleted, and \(\theta^F_k = \lambda_{\min}(B^F_k)\). Its ground vector \(y\) is positive (Perron--Frobenius) and has equal values on the two pendant leaves. Transplanting \(y\) to the path (the leaf \(c_k\) placed after \(c_{k-1}\)) keeps the norm and lowers the quadratic form by \((y_{c_{k-2}} - y_{c_k})^2\). So \(\theta_k \le \theta^F_k\), and Cauchy interlacing gives \(\lambda_2(F_k) \ge \theta_k\). The vector \((p, -p, 0)\) on the arms \((a, b, c)\) is a \(\theta_k\)-eigenvector, so \(\lambda_2(F_k) = \theta_k\). \textbf{[P]}
+
+\emph{\(F_k^+\).} The hub-deleted matrix of \(F_k\) is \(B_k \oplus B_k \oplus B^F_k\). By rank-one and Cauchy interlacing,
+\[
+  \theta_k = \lambda_2(F_k) \le \lambda_2(F_k^+) \le \lambda_3(F_k) \le \min\bigl(\theta^F_k,\ 2 - 2\cos(3\pi/(2k+1))\bigr) \le \theta^F_k .
+\]
+Test \(B^F_k\) with \(z = (p_1, \dots, p_{k-2};\ p_{k-2}, p_{k-2})\), i.e. the value \(p_{k-2}\) on both leaves. Then
+\(z^\top B^F_k z \le \theta_k \|p\|^2\) and \(\|z\|^2 = \|p\|^2 - D\), with \(D = p_{k-1}^2 + p_k^2 - 2p_{k-2}^2 \le 2\sin^2(5\varphi/2) \le \tfrac{25}{2}\varphi^2\), because \(p_{k-2} = \cos(5\varphi/2)\). Hence \(\theta^F_k \le \theta_k/(1 - 50\pi^2/(2k+1)^3)\) for \(k \ge 4\). \textbf{[P]}
+
+\subsection{Thresholds and exact secular functions}
+
+\begin{lemma}[Localisation thresholds]\label{lem:beta}
+\textbf{[P]}
+\begin{enumerate}
+  \item \(S_k\), \(v =\) hub: three free arms remain, so \(\beta < 4\).
+  \item \(S_k^+\): the swap \(\sigma: a_j \leftrightarrow b_j\) is an automorphism. On \(\sigma\)-even vectors \(L(S_k^+)\) acts as \(L(S_k)\), so these eigenvalues are \(\le \lambda_n(S_k) < 9/2\). On \(\sigma\)-odd vectors (\(x_{\mathrm{hub}} = 0\), \(x|_c = 0\)) it acts on \(x|_a\) as the tridiagonal \(M_k\) with diagonal \((2, \dots, 2, 4, 1)\). In \(M_k\), with \(v = a_{k-1}\), a clamped arm of length \(k-2\) and a singleton of diagonal \(1\) remain, so \(\beta < 4\).
+  \item \(F_k\), \(v =\) hub: two free arms and the forked-arm block \(C_k\) remain. At the fork vertex \(f = c_{k-2}\) of \(C_k\), the secular function is \(3 - \lambda - r^D_{k-3} - 2/(1-\lambda) < 3 - \lambda - t + 2/(\lambda-1)\). The right-hand side vanishes at \(\lambda = 2 + \sqrt5\) (\(t = (1-\sqrt5)/2\)) and is decreasing. By Lemma~\ref{lem:secular}(3), \(\beta < 2 + \sqrt5\).
+  \item \(F_k^+\), \(v = f = c_{k-2}\): two leaves and \(H_k\) remain, where \(H_k\) is the hub with a free arm of length \(k\) and clamped arms of lengths \(k\) and \(k-3\). Its secular function at the hub is \(< 3 - \lambda - 3t \le 0\) for \(\lambda \ge 9/2\), so \(\beta < 9/2\).
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Exact secular functions]\label{lem:closed}
+For \(\lambda > \max(4, \beta)\) the functions \(\Phi\) of Lemma~\ref{lem:secular} are
+\[
+\begin{aligned}
+  f_S &= 3 - \lambda - 3 r^N_k, \qquad
+  f_{S^+} = 4 - \lambda - r^D_{k-2} - \tfrac{1}{1-\lambda}, \\
+  f_F &= 3 - \lambda - 2 r^N_k - r^c_k, \qquad r^c_k = t + \frac{U (t^2-1)(t^2+t-1)}{t\,[\,t^3(t^2-t-1) - U(t^2+t-1)\,]},\\
+  f_{F^+} &= 4 - \lambda - \tfrac{2}{1-\lambda} - 2t - E_k, \qquad
+  E_k = (\gamma_{k+1} - t) + (\gamma_{k-2} - t) + \frac{(\alpha_{k+1} + \alpha_{k-2})^2}{\Delta_k},
+\end{aligned}
+\]
+where \(\gamma_\ell = r^D_{\ell-1}\), \(\alpha_\ell = t^{\ell-1}(1-t^2)/(1 - t^{2\ell})\) and \(\Delta_k = 3 - \lambda - r^N_k - \gamma_{k+1} - \gamma_{k-2}\). \textbf{[P]}
+\end{lemma}
+
+\begin{proof}
+\(f_S\) and \(f_{S^+}\) follow from Lemma~\ref{lem:arms}. For \(r^c_k\), eliminate the two leaves at the fork vertex. Its equation becomes the interior equation with a virtual neighbour value \(\kappa x_f\), \(\kappa = (1+\lambda)/(1-\lambda)\); then solve \(x_j = P t^j + Q t^{-j}\) on the chain of length \(k-2\). For \(E_k\): on a chain of \(\ell\) edges from \(f\) (value \(1\)) to the hub (value \(h\)), the neighbour of \(f\) has value \(\gamma_\ell + h\alpha_\ell\) and the neighbour of the hub has value \(\alpha_\ell + h\gamma_\ell\). The chains through the arms \(a\) and \(c\) have \(\ell = k+1\) and \(\ell = k-2\). The hub equation gives \(h = (\alpha_{k+1} + \alpha_{k-2})/\Delta_k\), with \(\Delta_k \ne 0\) since \(\lambda > \lambda_{\max}(H_k)\).
+\end{proof}
+
+All four formulas were also checked as functions of \(\lambda\) against the Schur complement computed from the Laplacian (\(3 \le k \le 12\), random \(\lambda\), difference \(< 3\cdot 10^{-49}\)). Their roots agree with the Laplacian eigenvalues for \(3 \le k \le 40\) to \(1.2\cdot 10^{-49}\).
+
+\emph{Limits.} Each \(f_X = f^\infty_X - U g_X(t, U)\), with \(g_X\) rational and regular at \(U = 0\), and
+\[
+f^\infty_S = f^\infty_F = 3 - \lambda - 3t, \qquad f^\infty_{S^+} = 4 - \lambda - t + \tfrac{1}{\lambda - 1}, \qquad f^\infty_{F^+} = 4 - \lambda - 2t + \tfrac{2}{\lambda-1}.
+\]
+Each is strictly decreasing on \((4, \infty)\) with \(-(f^\infty_X)' \ge 1\), positive at \(4^+\), and tends to \(-\infty\). Eliminating \(t\) with \(t^2 + (\lambda - 2)t + 1 = 0\) gives the following.
+\(f^\infty_S = 0\) gives \(\lambda = 9/2\).
+\(f^\infty_{S^+} = 0\) gives \(t = -(\lambda^2 - 5\lambda + 3)/(\lambda - 1)\) and
+\((\lambda^2-5\lambda+3)^2 - (\lambda-2)(\lambda-1)(\lambda^2-5\lambda+3) + (\lambda-1)^2 = -(2\lambda^3 - 12\lambda^2 + 13\lambda - 4)\).
+\(f^\infty_{F^+} = 0\) gives \(t = -(\lambda^2-5\lambda+2)/(2(\lambda-1))\) and
+\((\lambda^2-5\lambda+2)^2 - 2(\lambda-2)(\lambda-1)(\lambda^2-5\lambda+2) + 4(\lambda-1)^2 = -\lambda(\lambda^3 - 6\lambda^2 + 5\lambda - 4)\).
+So the zeros are \(9/2, 9/2, \mu_{\mathrm{sym}}, \mu_{\mathrm{fork}}\). \textbf{[P]}
+
+\subsection{Elementary bounds (hand-checkable)}\label{app:hand}
+
+\begin{itemize}
+  \item \(S_k\): on \([4.4, 4.5]\), \(|t| \le 0.53668\), \(f^\infty_S(4.4) = 0.2100\) and \(3|t|^{2k} \le 0.0717\). Hence \(0 < 9/2 - \lambda_n(S_k) \le 3\cdot 0.2881^k\), using \(r^N_k > t\) for the sign.
+  \item \(S_k^+\): \(f_{S^+}(9/2) \ge 2/7 - 2^{3-2k} > 0\). So \(\lambda_{\max}(M_k) \in (9/2, \mu_{\mathrm{sym}})\), and \(\lambda_n(S_k^+) = \lambda_{\max}(M_k)\) by Lemma~\ref{lem:beta}(2). There \(|t| < 1/2\), so \(0 < \mu_{\mathrm{sym}} - \lambda_n(S_k^+) < 2^{3-2k}\).
+  \item \(F_k\): on \([4.4, 4.6]\), \(|t^2 + t - 1| \le 5/4\), \(1 - t^2 \le 0.7798\) and \(t^3(t^2 - t - 1) \ge 0.02707\), so \(|r^c_k - t| \le 76.8\,U\). Hence \(|f_F - f^\infty_F| \le 79 \cdot 0.2881^k < 0.192 \le \min(f^\infty_F(4.4), -f^\infty_F(4.6))\) for \(k \ge 5\). So \(|\lambda_n(F_k) - 9/2| \le 79 \cdot 0.2881^k\) for \(k \ge 5\).
+  \item \(F_k^+\): on \([5, 5.4]\), \(|t| \le 0.38197\). Moreover \(\Delta_k \le 3 - \lambda - 3t \le -0.854\), \(|\alpha_\ell| \le |t|^{\ell-1}\) and \(|\gamma_\ell - t| \le |t|^{2\ell-1}\). So \(|E_k| \le 1.69\cdot 0.1459^{k-3} \le 0.2463 < \min(f^\infty_{F^+}(5), -f^\infty_{F^+}(5.4))\) for \(k \ge 4\), and \(|\lambda_n(F_k^+) - \mu_{\mathrm{fork}}| \le 1.69 \cdot 0.146^{k-3}\).
+\end{itemize}
+Together with part (1), these bounds already give the three limits of part (3) with exponential rates for the top eigenvalues. \textbf{[P]}
+
+\subsection{Sharp constants for all \texorpdfstring{\(k \ge 3\)}{k >= 3}}
+
+\emph{Signs, all \(k\).} \(g_S = 3(1-t^2)/(1 + tU) > 0\) and \(g_{S^+} = (1-t^2)/(-t(t^2 - U)) > 0\), so \(\lambda_n(S_k) < 9/2\) and \(\lambda_n(S_k^+) < \mu_{\mathrm{sym}}\). Next, \(f_F(9/2) = U(117/2 - 90U)/((1 - U/2)(1 + 40U)) > 0\), so \(\lambda_n(F_k) > 9/2\). These three are \textbf{[P]}. Finally \(g_{F^+}(t(\mu_{\mathrm{fork}}), U) < 0\) for \(0 \le U \le t(\mu_{\mathrm{fork}})^6\), so \(\lambda_n(F_k^+) > \mu_{\mathrm{fork}}\) \textbf{[P-CA]}.
+
+\emph{Constants} \textbf{[P-CA]}. Let \(C\) be the constant and \(\rho = t(\mu)^2\).
+For \(3 \le k \le 39\), \(f_X\) is evaluated with interval arithmetic at a point within \(C\rho^k\) of \(\mu\), on the side where the root lies. Its sign forces the root to lie within \(C\rho^k\).
+For \(k \ge 40\), let \(J = [\mu - 10^{-6}, \mu + 10^{-6}]\) and set \(K = \sup |g_X|\) over \(t \in t(J)\), \(0 \le U \le |t(\min J)|^{80}\); \(D = \inf_J (-f^{\infty\prime}_X)\); \(\sigma = \sup_J |t'|/|t(\mu)|\). Then \(|f^\infty_X(\mu \mp \eta)| \ge D\eta\) and \(|U g_X| \le K\rho^k e^{2\sigma \cdot 40\, C\rho^{40}}\), because \(k\rho^k\) is decreasing. So \(C > (K/D)e^{80\sigma C\rho^{40}}\) suffices. The certified values of \(K/D\) are \(1.1250015\), \(7.1715632\), \(29.250042\) and \(115.06032\), against \(C = \tfrac54, \tfrac{33}{4}, 30, 116\). The tightest case is \(S_3^+\), where \(\rho_{\mathrm{sym}}^{-3}(\mu_{\mathrm{sym}} - \lambda_n(S_3^+)) = 8.0703\). An independent exact count of eigenvalues (Sylvester inertia over \(\mathbb{Q}\)) confirms all four bounds for \(3 \le k \le 23\).
+
+\subsection{The gains: proof of part (3)}
+
+By part (1), \(\Gamma_{\mathrm{sym}}(k) = \lambda_n(S_k^+)/\lambda_n(S_k) - 1\), and \(\Gamma_{\mathrm{fork}}(k) = \frac{\lambda_n(F_k^+)}{\lambda_n(F_k)} \cdot \frac{\theta_k}{\lambda_2(F_k^+)} - 1\) with \(1 - x_k \le \theta_k/\lambda_2(F_k^+) \le 1\), \(x_k = 50\pi^2/(2k+1)^3\). Write \(a = 9/2\). By part (2), the distances to the limits are at most
+\(d_1 = \tfrac{11}{6}\rho_{\mathrm{sym}}^k\), \(d_2 = \mu_{\mathrm{sym}}\tfrac54 4^{-k}/(a(a - \tfrac54 4^{-k})) \le 0.3\cdot 4^{-k}\),
+\(d_3 \le \tfrac{\mu_{\mathrm{fork}}}{a}(x_k + \tfrac{20}{3}4^{-k})\) and \(d_4 = \tfrac29 116\rho_{\mathrm{fork}}^k \le 1.153\cdot 7\cdot 4^{-k}\).
+With \(\mu_{\mathrm{fork}}/a < 1.153\) this gives the two gain estimates for every \(k \ge 4\). Then
+\(|R - R_\infty| \le |\Gamma_{\mathrm{fork}} - \Gamma^\infty_{\mathrm{fork}}|/\Gamma_{\mathrm{sym}} + \Gamma^\infty_{\mathrm{fork}}|\Gamma_{\mathrm{sym}} - \Gamma^\infty_{\mathrm{sym}}|/(\Gamma_{\mathrm{sym}}\Gamma^\infty_{\mathrm{sym}})\), with \(\Gamma_{\mathrm{sym}} \ge 0.0441\) for \(k \ge 4\).
+Evaluating with intervals gives \(k^3|R(k) - R_\infty| \le 1522\) for \(4 \le k \le 2000\). For \(k > 2000\), \(k^3 x_k < 61.69\) and \(\Gamma_{\mathrm{sym}} \ge 0.04669\) give \(k^3|R - R_\infty| < 1524\). Since \(1524 \le 1700\), the stated bound holds for all \(k \ge 4\). \qed
+
 
 \end{document}

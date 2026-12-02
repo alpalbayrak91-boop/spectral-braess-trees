@@ -1,0 +1,42 @@
+mu_sym = 4.71015054261934188848638684658
+mu_fork= 5.1843871714076613336131277465
+R_inf  = 3.25665193569036987599016907932
+k= 3 |root-eig| max= 2.02e-50 lnS-4.5= -0.0188057 lnF-4.5=   0.215937 lnGs-mus= -0.0590571 lnGf-muf=   0.162481 l2(Gf)/th-1=  0.06645 gain_s=3.79138% gain_f=6.3141409% R=1.665393838
+k= 4 |root-eig| max= 2.06e-50 lnS-4.5=-0.00449234 lnF-4.5=  0.0761506 lnGs-mus= -0.0105224 lnGf-muf=  0.0258552 l2(Gf)/th-1=  0.02927 gain_s=4.5405437% gain_f=10.618164% R=2.338522617
+k= 5 |root-eig| max= 3.11e-50 lnS-4.5=-0.00110623 lnF-4.5=  0.0241355 lnGs-mus=-0.00199454 lnGf-muf= 0.00343298 l2(Gf)/th-1=  0.01556 gain_s=4.6514151% gain_f=12.912439% R=2.776023699
+k= 6 |root-eig| max= 3.91e-50 lnS-4.5=-0.00027523 lnF-4.5= 0.00674541 lnGs-mus=-0.000384818 lnGf-muf=0.000432976 l2(Gf)/th-1= 0.009282 gain_s=4.6678623% gain_f=13.987712% R=2.996599183
+k= 7 |root-eig| max= 4.86e-50 lnS-4.5=-6.87065e-5 lnF-4.5= 0.00175475 lnGs-mus=-7.45955e-5 lnGf-muf= 5.41078e-5 l2(Gf)/th-1= 0.005987 gain_s=4.6699525% gain_f=14.479538% R=3.100575014
+k= 8 |root-eig| max= 4.88e-50 lnS-4.5=-1.71692e-5 lnF-4.5= 0.00044411 lnGs-mus=-1.44771e-5 lnGf-muf= 6.75203e-6 l2(Gf)/th-1= 0.004089 gain_s=4.6700897% gain_f=14.728312% R=3.153753559
+k= 9 |root-eig| max= 7.69e-50 lnS-4.5=-4.29175e-6 lnF-4.5=0.000111424 lnGs-mus=-2.81044e-6 lnGf-muf= 8.42394e-7 l2(Gf)/th-1= 0.002917 gain_s=4.6700494% gain_f=14.870685% R=3.184267184
+k=10 |root-eig| max= 6.31e-50 lnS-4.5= -1.0729e-6 lnF-4.5= 2.78842e-5 lnGs-mus=-5.45624e-7 lnGf-muf= 1.05095e-7 l2(Gf)/th-1= 0.002155 gain_s=4.6700249% gain_f=14.960209% R=3.203453837
+k=11 |root-eig| max= 3.12e-50 lnS-4.5=-2.68222e-7 lnF-4.5= 6.97301e-6 lnGs-mus= -1.0593e-7 lnGf-muf= 1.31114e-8 l2(Gf)/th-1= 0.001637 gain_s=4.6700159% gain_f=15.02018% R=3.216301584
+k=12 |root-eig| max= 6.02e-50 lnS-4.5=-6.70553e-8 lnF-4.5= 1.74339e-6 lnGs-mus=-2.05659e-8 lnGf-muf= 1.63575e-9 l2(Gf)/th-1= 0.001273 gain_s=4.6700132% gain_f=15.062141% R=3.225288762
+k=13 |root-eig| max= 5.61e-50 lnS-4.5=-1.67638e-8 lnF-4.5= 4.35856e-7 lnGs-mus=-3.99277e-9 lnGf-muf=2.04071e-10 l2(Gf)/th-1= 0.001009 gain_s=4.6700124% gain_f=15.092464% R=3.231782512
+k=14 |root-eig| max= 5.58e-50 lnS-4.5=-4.19095e-9 lnF-4.5= 1.08965e-7 lnGs-mus=-7.7518e-10 lnGf-muf=2.54594e-11 l2(Gf)/th-1=0.0008136 gain_s=4.6700121% gain_f=15.114946% R=3.236596813
+k=15 |root-eig| max= 4.72e-50 lnS-4.5=-1.04774e-9 lnF-4.5= 2.72412e-8 lnGs-mus=-1.50498e-10 lnGf-muf=3.17624e-12 l2(Gf)/th-1=0.0006656 gain_s=4.6700121% gain_f=15.131975% R=3.24024313
+k=16 |root-eig| max= 8.46e-50 lnS-4.5=-2.61934e-10 lnF-4.5=  6.8103e-9 lnGs-mus=-2.92185e-11 lnGf-muf=3.96259e-13 l2(Gf)/th-1=0.0005514 gain_s=4.6700121% gain_f=15.14511% R=3.243055827
+k=17 |root-eig| max= 3.77e-50 lnS-4.5=-6.54836e-11 lnF-4.5= 1.70257e-9 lnGs-mus=-5.67265e-12 lnGf-muf=4.94362e-14 l2(Gf)/th-1= 0.000462 gain_s=4.6700121% gain_f=15.155405% R=3.245260368
+k=18 |root-eig| max= 5.13e-50 lnS-4.5=-1.63709e-11 lnF-4.5=4.25644e-10 lnGs-mus=-1.10132e-12 lnGf-muf=6.16753e-15 l2(Gf)/th-1=0.0003909 gain_s=4.6700121% gain_f=15.163589% R=3.247012723
+k=19 |root-eig| max= 7.45e-50 lnS-4.5=-4.09273e-12 lnF-4.5=1.06411e-10 lnGs-mus=-2.13817e-13 lnGf-muf=7.69444e-16 l2(Gf)/th-1=0.0003337 gain_s=4.6700121% gain_f=15.170175% R=3.248423186
+k=20 |root-eig| max= 6.36e-50 lnS-4.5=-1.02318e-12 lnF-4.5=2.66027e-11 lnGs-mus=-4.15116e-14 lnGf-muf=9.59937e-17 l2(Gf)/th-1=0.0002871 gain_s=4.6700121% gain_f=15.175537% R=3.249571262
+k=21 |root-eig| max=  7.6e-50 lnS-4.5=-2.55795e-13 lnF-4.5=6.65068e-12 lnGs-mus=-8.0593e-15 lnGf-muf=1.19759e-17 l2(Gf)/th-1=0.0002488 gain_s=4.6700121% gain_f=15.179945% R=3.250515255
+k=22 |root-eig| max= 5.48e-50 lnS-4.5=-6.39488e-14 lnF-4.5=1.66267e-12 lnGs-mus=-1.56468e-15 lnGf-muf=1.49408e-18 l2(Gf)/th-1= 0.000217 gain_s=4.6700121% gain_f=15.183604% R=3.251298585
+k=23 |root-eig| max= 8.14e-50 lnS-4.5=-1.59872e-14 lnF-4.5=4.15668e-13 lnGs-mus=-3.03776e-16 lnGf-muf=1.86398e-19 l2(Gf)/th-1=0.0001905 gain_s=4.6700121% gain_f=15.186665% R=3.251954035
+k=24 |root-eig| max= 5.34e-50 lnS-4.5=-3.9968e-15 lnF-4.5=1.03917e-13 lnGs-mus=-5.89767e-17 lnGf-muf=2.32545e-20 l2(Gf)/th-1=0.0001681 gain_s=4.6700121% gain_f=15.189245% R=3.25250668
+k=25 |root-eig| max= 1.14e-49 lnS-4.5=-9.99201e-16 lnF-4.5=2.59792e-14 lnGs-mus=-1.14501e-17 lnGf-muf=2.90116e-21 l2(Gf)/th-1= 0.000149 gain_s=4.6700121% gain_f=15.191437% R=3.252975914
+k=26 |root-eig| max=  6.8e-50 lnS-4.5= -2.498e-16 lnF-4.5= 6.4948e-15 lnGs-mus=-2.22298e-18 lnGf-muf=3.61941e-22 l2(Gf)/th-1=0.0001328 gain_s=4.6700121% gain_f=15.193309% R=3.253376901
+k=27 |root-eig| max= 4.28e-50 lnS-4.5= -6.245e-17 lnF-4.5= 1.6237e-15 lnGs-mus=-4.31583e-19 lnGf-muf=4.51548e-23 l2(Gf)/th-1=0.0001188 gain_s=4.6700121% gain_f=15.194919% R=3.253721614
+k=28 |root-eig| max= 7.27e-50 lnS-4.5=-1.56125e-17 lnF-4.5=4.05925e-16 lnGs-mus=-8.37899e-20 lnGf-muf=5.63339e-24 l2(Gf)/th-1=0.0001067 gain_s=4.6700121% gain_f=15.196311% R=3.254019591
+k=29 |root-eig| max= 4.25e-50 lnS-4.5=-3.90313e-18 lnF-4.5=1.01481e-16 lnGs-mus=-1.62675e-20 lnGf-muf=7.02807e-25 l2(Gf)/th-1= 9.622e-5 gain_s=4.6700121% gain_f=15.19752% R=3.254278491
+k=30 |root-eig| max=  7.7e-50 lnS-4.5=-9.75782e-19 lnF-4.5=2.53703e-17 lnGs-mus=-3.15826e-21 lnGf-muf=8.76803e-26 l2(Gf)/th-1= 8.705e-5 gain_s=4.6700121% gain_f=15.198575% R=3.254504518
+k=31 |root-eig| max= 4.95e-50 lnS-4.5=-2.43945e-19 lnF-4.5=6.34258e-18 lnGs-mus=-6.13162e-22 lnGf-muf=1.09388e-26 l2(Gf)/th-1= 7.902e-5 gain_s=4.6700121% gain_f=15.199501% R=3.254702728
+k=32 |root-eig| max= 5.35e-50 lnS-4.5=-6.09864e-20 lnF-4.5=1.58565e-18 lnGs-mus=-1.19043e-22 lnGf-muf=1.36469e-27 l2(Gf)/th-1= 7.194e-5 gain_s=4.6700121% gain_f=15.200316% R=3.254877272
+k=33 |root-eig| max= 8.07e-50 lnS-4.5=-1.52466e-20 lnF-4.5=3.96411e-19 lnGs-mus=-2.31117e-23 lnGf-muf=1.70255e-28 l2(Gf)/th-1= 6.569e-5 gain_s=4.6700121% gain_f=15.201037% R=3.255031582
+k=34 |root-eig| max= 9.78e-50 lnS-4.5=-3.81165e-21 lnF-4.5=9.91029e-20 lnGs-mus=-4.48703e-24 lnGf-muf=2.12405e-29 l2(Gf)/th-1= 6.013e-5 gain_s=4.6700121% gain_f=15.201676% R=3.255168505
+k=35 |root-eig| max= 5.35e-50 lnS-4.5=-9.52912e-22 lnF-4.5=2.47757e-20 lnGs-mus=-8.71137e-25 lnGf-muf=2.64991e-30 l2(Gf)/th-1= 5.519e-5 gain_s=4.6700121% gain_f=15.202246% R=3.255290424
+k=36 |root-eig| max= 8.55e-50 lnS-4.5=-2.38228e-22 lnF-4.5=6.19393e-21 lnGs-mus=-1.69128e-25 lnGf-muf=3.30596e-31 l2(Gf)/th-1= 5.078e-5 gain_s=4.6700121% gain_f=15.202754% R=3.255399339
+k=37 |root-eig| max=  9.8e-50 lnS-4.5=-5.9557e-23 lnF-4.5=1.54848e-21 lnGs-mus=-3.28354e-26 lnGf-muf=4.12442e-32 l2(Gf)/th-1= 4.682e-5 gain_s=4.6700121% gain_f=15.20321% R=3.255496939
+k=38 |root-eig| max= 1.18e-49 lnS-4.5=-1.48893e-23 lnF-4.5=3.87121e-22 lnGs-mus=-6.37485e-27 lnGf-muf=5.14552e-33 l2(Gf)/th-1= 4.326e-5 gain_s=4.6700121% gain_f=15.20362% R=3.255584656
+k=39 |root-eig| max= 5.35e-50 lnS-4.5=-3.72231e-24 lnF-4.5=9.67801e-23 lnGs-mus=-1.23765e-27 lnGf-muf=6.41941e-34 l2(Gf)/th-1= 4.006e-5 gain_s=4.6700121% gain_f=15.203989% R=3.25566371
+k=40 |root-eig| max= 8.09e-50 lnS-4.5=-9.30578e-25 lnF-4.5= 2.4195e-23 lnGs-mus=-2.40285e-28 lnGf-muf=8.00868e-35 l2(Gf)/th-1= 3.716e-5 gain_s=4.6700121% gain_f=15.204322% R=3.255735144
+worst |closed-form root - Laplacian eigenvalue| = 1.176e-49

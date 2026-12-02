@@ -1,0 +1,11 @@
+h_inf (sym)  resultant in lambda: -2*lambda**3 + 12*lambda**2 - 13*lambda + 4
+Phi_inf (fork chord)  resultant in lambda: -lambda*(lambda**3 - 6*lambda**2 + 5*lambda - 4)
+phi_inf (hub)  resultant in lambda: -lambda*(2*lambda - 9)
+psi_inf (fork vertex, no chord)  resultant in lambda: -lambda*(lambda**2 - 4*lambda - 1)
+r_leaf - t = -T**2*(t - 1)*(t + 1)/(T**2*t + 1)
+t - r_sym = -T**2*(t - 1)*(t + 1)/(t*(-T + t)*(T + t))
+r_c - t = T**2*(t - 1)*(t + 1)*(t**2 + t - 1)/(t*(-T**2*t**2 - T**2*t + T**2 + t**5 - t**4 - t**3))
+E_k = x_{a_k}+x_{c_{k-3}}-2t = -T**2*(t - 1)*(t + 1)*(-2*T**4*t**3 - 4*T**4*t**2 + T**2*t**6 + 2*T**2*t**4 + 2*T**2*t**3 - 2*T**2*t + T**2 - t**6 + 2*t**3 + 2*t**2 - 1)/(t*(-T**6*t**3 - 2*T**6*t**2 + T**4*t**6 - T**4*t + T**4 - T**2*t**6 + T**2*t**5 - T**2 + 2*t**4 + t**3))
+decomposition == solved E_k : True
+r_c readable form OK          : True
+psi_inf(2+sqrt5)=0 : True  lambda(t)= 2 + sqrt(5)
