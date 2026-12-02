@@ -28,5 +28,11 @@ Requirements for the scripts: Python 3, `numpy`, `networkx`, `python-flint` (and
 Earlier exploratory files (not independently verified, not used in the paper) were moved to the
 branch `archive/unverified-agent-files-20261201`.
 
+## Second preprint: average-mixing Braess chords in trees
+`amb_chords/` holds the paper source, scripts and small summary files of *Average-mixing Braess chords in
+trees: a complete census up to order 15 and a twin-arm theorem* (Alp Albayrak),
+[doi:10.5281/zenodo.24736200](https://doi.org/10.5281/zenodo.24736200). The large CSV census files are in
+the Zenodo record only. See `amb_chords/README.md`.
+
 ## License
 Manuscript: CC BY 4.0. Code and Lean files: MIT (see `LICENSE`).

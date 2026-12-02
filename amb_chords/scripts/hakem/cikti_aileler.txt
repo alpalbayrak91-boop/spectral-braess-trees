@@ -1,0 +1,26 @@
+Onerme 1: P_n uc-uc -> C_n komsu
+ n= 3 A 3/8 -> 2/9   L 7/18 -> 2/9   formul_uyumu=True
+ n= 4 A 3/10 -> 1/8   L 5/16 -> 1/8   formul_uyumu=True
+ n= 5 A 1/4 -> 4/25   L 13/50 -> 4/25   formul_uyumu=True
+ n= 6 A 3/14 -> 1/9   L 2/9 -> 1/9   formul_uyumu=True
+ n= 7 A 3/16 -> 6/49   L 19/98 -> 6/49   formul_uyumu=True
+ n= 8 A 1/6 -> 3/32   L 11/64 -> 3/32   formul_uyumu=True
+ n= 9 A 3/20 -> 8/81   L 25/162 -> 8/81   formul_uyumu=True
+ n=10 A 3/22 -> 2/25   L 7/50 -> 2/25   formul_uyumu=True
+ n=11 A 1/8 -> 10/121   L 31/242 -> 10/121   formul_uyumu=True
+ n=12 A 3/26 -> 5/72   L 17/144 -> 5/72   formul_uyumu=True
+ n=13 A 3/28 -> 12/169   L 37/338 -> 12/169   formul_uyumu=True
+ n=14 A 1/10 -> 3/49   L 5/49 -> 3/49   formul_uyumu=True
+Onerme 2: K_{1,k} iki yaprak
+ k= 2 A 3/8 -> 2/9   L 7/18 -> 2/9   formul_uyumu=True
+ k= 3 A 1/6 -> 13/37   L 13/72 -> 25/72   formul_uyumu=True
+ k= 4 A 3/32 -> 55/158   L 21/200 -> 71/200   formul_uyumu=True
+ k= 5 A 3/50 -> 50/141   L 31/450 -> 83/225   formul_uyumu=True
+ k= 6 A 1/24 -> 167/458   L 43/882 -> 337/882   formul_uyumu=True
+ k= 7 A 3/98 -> 131/349   L 57/1568 -> 617/1568   formul_uyumu=True
+ k= 8 A 3/128 -> 391/1014   L 73/2592 -> 1045/2592   formul_uyumu=True
+ k= 9 A 1/54 -> 280/709   L 91/4050 -> 833/2025   formul_uyumu=True
+ k=10 A 3/200 -> 25/62   L 111/6050 -> 2531/6050   formul_uyumu=True
+ k=11 A 3/242 -> 521/1269   L 133/8712 -> 3697/8712   formul_uyumu=True
+ k=12 A 1/96 -> 1367/3278   L 157/12168 -> 5227/12168   formul_uyumu=True
+HEPSI_TAMAM

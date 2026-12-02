@@ -1,0 +1,23 @@
+{
+ "8": {
+  "n": 8,
+  "graphs": 4830,
+  "chords": 68787,
+  "A": {
+   "braess": 24440,
+   "tie": 0,
+   "graphs_with": 4673
+  },
+  "L": {
+   "braess": 27650,
+   "tie": 1575,
+   "graphs_with": 4677
+  },
+  "exact_chords": 1575,
+  "band_chords": 1575,
+  "elapsed_s": 266.8,
+  "cluster_min_gap": 0.0027368748839895485,
+  "cluster_max_spread": 1.1546319456101628e-14,
+  "exact_upto": 0
+ }
+}

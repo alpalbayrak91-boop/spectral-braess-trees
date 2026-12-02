@@ -1,0 +1,27 @@
+path 3 3/8 7/18 2/9 2/9 True
+path 4 3/10 5/16 1/8 1/8 True
+path 5 1/4 13/50 4/25 4/25 True
+path 6 3/14 2/9 1/9 1/9 True
+path 7 3/16 19/98 6/49 6/49 True
+path 8 1/6 11/64 3/32 3/32 True
+path 9 3/20 25/162 8/81 8/81 True
+path 10 3/22 7/50 2/25 2/25 True
+path 11 1/8 31/242 10/121 10/121 True
+path 12 3/26 17/144 5/72 5/72 True
+path 13 3/28 37/338 12/169 12/169 True
+path 14 1/10 5/49 3/49 3/49 True
+path 15 3/32 43/450 14/225 14/225 True
+path 16 3/34 23/256 7/128 7/128 True
+star 2 dL -1/6 exp 0 A0 3/8 exp 3/8 A1 2/9 >=1/3 False closedform False
+star 3 dL 1/6 exp 1/6 A0 1/6 exp 1/6 A1 13/37 >=1/3 True closedform True
+star 4 dL 1/4 exp 1/4 A0 3/32 exp 3/32 A1 55/158 >=1/3 True closedform True
+star 5 dL 3/10 exp 3/10 A0 3/50 exp 3/50 A1 50/141 >=1/3 True closedform True
+star 6 dL 1/3 exp 1/3 A0 1/24 exp 1/24 A1 167/458 >=1/3 True closedform True
+star 7 dL 5/14 exp 5/14 A0 3/98 exp 3/98 A1 131/349 >=1/3 True closedform True
+star 8 dL 3/8 exp 3/8 A0 3/128 exp 3/128 A1 391/1014 >=1/3 True closedform True
+star 9 dL 7/18 exp 7/18 A0 1/54 exp 1/54 A1 280/709 >=1/3 True closedform True
+star 10 dL 2/5 exp 2/5 A0 3/200 exp 3/200 A1 25/62 >=1/3 True closedform True
+star 11 dL 9/22 exp 9/22 A0 3/242 exp 3/242 A1 521/1269 >=1/3 True closedform True
+star 12 dL 5/12 exp 5/12 A0 1/96 exp 1/96 A1 1367/3278 >=1/3 True closedform True
+star 13 dL 11/26 exp 11/26 A0 3/338 exp 3/338 A1 878/2077 >=1/3 True closedform True
+star 14 dL 3/7 exp 3/7 A0 3/392 exp 3/392 A1 2215/5178 >=1/3 True closedform True

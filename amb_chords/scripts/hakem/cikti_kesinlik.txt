@@ -1,0 +1,16 @@
+n=10 H=A: kume_sayisi_uyumsuzlugu=0 min_bosluk=2.075e-02 maks_yayilma=4.0e-15 maks_sinir(p=n)=1.25e-12 bant_disi=3815 en_kucuk_bant_disi|D|=4.236e-05 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 60 bant disi kiris (en kucuk 60): uyumsuz=0
+n=10 H=L: kume_sayisi_uyumsuzlugu=0 min_bosluk=6.678e-03 maks_yayilma=3.6e-15 maks_sinir(p=n)=7.47e-12 bant_disi=3734 en_kucuk_bant_disi|D|=5.151e-06 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 60 bant disi kiris (en kucuk 60): uyumsuz=0
+n=11 H=A: kume_sayisi_uyumsuzlugu=0 min_bosluk=9.249e-03 maks_yayilma=3.6e-15 maks_sinir(p=n)=2.73e-12 bant_disi=10575 en_kucuk_bant_disi|D|=4.563e-06 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 260 bant disi kiris (en kucuk 60 + rastgele 200): uyumsuz=0
+n=11 H=L: kume_sayisi_uyumsuzlugu=0 min_bosluk=4.788e-03 maks_yayilma=5.8e-15 maks_sinir(p=n)=1.72e-11 bant_disi=10364 en_kucuk_bant_disi|D|=8.459e-06 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 260 bant disi kiris (en kucuk 60 + rastgele 200): uyumsuz=0
+n=12 H=A: kume_sayisi_uyumsuzlugu=0 min_bosluk=8.127e-03 maks_yayilma=5.6e-15 maks_sinir(p=n)=3.18e-12 bant_disi=30304 en_kucuk_bant_disi|D|=9.419e-06 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 60 bant disi kiris (en kucuk 60): uyumsuz=0
+n=12 H=L: kume_sayisi_uyumsuzlugu=0 min_bosluk=1.687e-03 maks_yayilma=6.7e-15 maks_sinir(p=n)=4.63e-11 bant_disi=29913 en_kucuk_bant_disi|D|=2.061e-07 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 60 bant disi kiris (en kucuk 60): uyumsuz=0
+n=13 H=A: kume_sayisi_uyumsuzlugu=0 min_bosluk=2.284e-03 maks_yayilma=5.1e-15 maks_sinir(p=n)=1.19e-11 bant_disi=85866 en_kucuk_bant_disi|D|=5.596e-08 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 60 bant disi kiris (en kucuk 60): uyumsuz=0
+n=13 H=L: kume_sayisi_uyumsuzlugu=0 min_bosluk=6.614e-04 maks_yayilma=6.2e-15 maks_sinir(p=n)=9.50e-11 bant_disi=84549 en_kucuk_bant_disi|D|=3.169e-06 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan 60 bant disi kiris (en kucuk 60): uyumsuz=0

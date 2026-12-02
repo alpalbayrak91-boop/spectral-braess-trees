@@ -1,0 +1,1 @@
+9 {'chords': 1316, 'bA': 165, 'bL': 217, 'tA': 0, 'tL': 21, 'bAL': 128, 'mismA': 0, 'mismL': 0, 'valerr': 2.4147350785597155e-15, 'twinleaf': 160, 'twinleaf_ok': 160, 'twinleaf_amb': 16, 'arm': 179, 'arm_ok': 179, 'arm_amb': 17, 'ties_L_nonarm': 0, 'thmviol': 0, 'tieA_dist': [], 'trees': 47, 't_A': 38, 't_L': 38}

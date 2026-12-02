@@ -1,0 +1,1 @@
+{"n": 13, "graphs": 1301, "chords": 85866, "A": {"braess": 8475, "tie": 0, "graphs_with": 1236}, "L": {"braess": 8135, "tie": 1317, "graphs_with": 1226}, "exact_chords": 1317, "band_chords": 1317, "elapsed_s": 664.4, "cluster_min_gap": 0.0006614235695105997, "cluster_max_spread": 7.105427357601002e-15, "exact_upto": 0}

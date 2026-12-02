@@ -1,0 +1,4 @@
+11 ties with all s(lambda_k)=0: 211  ties by cancellation (some s>0): 0
+12 ties with all s(lambda_k)=0: 392  ties by cancellation (some s>0): 0
+13 ties with all s(lambda_k)=0: 1317  ties by cancellation (some s>0): 0
+15 ties with all s(lambda_k)=0: 7549  ties by cancellation (some s>0): 0
