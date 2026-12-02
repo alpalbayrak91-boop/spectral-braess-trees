@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, census data, or Lean 4 formalization, please cite it using the metadata below."
+title: "spectral-braess-trees: Exhaustive Verification of the Spectral and Quantum Average-Mixing Braess Paradox Across Trees"
+type: software
+authors:
+  - family-names: Albayrak
+    given-names: Alp
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+version: "1.1.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/alpalbayrak91-boop/spectral-braess-trees"
+url: "https://doi.org/10.5281/zenodo.24728792"
+doi: "10.5281/zenodo.24728792"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24728792"
+    description: "Zenodo preprint DOI for Spectral Braess on trees (n <= 17)."
+  - type: doi
+    value: "10.5281/zenodo.24736200"
+    description: "Zenodo preprint DOI for Average-mixing (Quantum) Braess chords in trees (n <= 15)."
+keywords:
+  - spectral-graph-theory
+  - braess-paradox
+  - continuous-time-quantum-walk
+  - algebraic-connectivity
+  - trees
+  - lean4
+references:
+  - type: article
+    title: "A Computational Census of the Spectral Braess Paradox on Unweighted Trees up to Order 17"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24728792"
+    year: 2026
+  - type: article
+    title: "Average-mixing Braess chords in trees: a complete census up to order 15 and a twin-arm theorem"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24736200"
+    year: 2026
