@@ -11,7 +11,10 @@ Census up to Order 17 and Alkane Carbon Skeletons* (Alp Albayrak).
   classified by floating point.
 - `scripts/alkane_census.py`: normalized-Laplacian census on trees of maximum degree 4 (Table 3).
 - `scripts/check_paper_claims.py`: exact / numerical checks of the individual theorems,
-  propositions, observations and of the cubic facts behind the conjecture.
+  propositions, observations and of the cubic facts behind Theorem 4.3.
+- `proofs/theorem_4_3/`: scripts and outputs behind the proof of Theorem 4.3 (Appendix A of the
+  paper): interval-arithmetic certificate of the constants, exact checks for small k, and
+  lemma-by-lemma counterexample searches; see the README there.
 - `data/census_summary.json`, `data/alkane_census.json`: per-order results.
 - `verify_spectral_braess.py` (copy in `anc/`): standard-library floating-point cross-check for
   `3 <= n <= 12` (threshold `1e-8`, not an exact certification).
@@ -19,10 +22,14 @@ Census up to Order 17 and Alkane Carbon Skeletons* (Alp Albayrak).
   `anc/StarChordNormalizedLaplacian.lean`: Lean 4.36.0 (`Init` only, no `sorry`) checks of finite
   algebraic certificates. They do not formalize the analytic steps and do not verify the census;
   see Section 6 of the paper for exactly what each file checks.
-- `arxiv_submission_spectral_braess.tar.gz`, `README_ARXIV.txt`: arXiv source bundle.
+- `arxiv_submission_spectral_braess.tar.gz`, `README_ARXIV.txt`: arXiv source bundle of version 1.0.
 
 Requirements for the scripts: Python 3, `numpy`, `networkx`, `python-flint` (and `sympy` for
 `check_paper_claims.py`).
+
+## Version 1.1 (December 2, 2026)
+Conjecture 4.3 of version 1.0 (asymptotic forked-spider amplification) is now Theorem 4.3, with a
+complete proof in Appendix A; see the "Version 1.1" paragraph on the first page of the paper.
 
 ## Note
 Earlier exploratory files (not independently verified, not used in the paper) were moved to the

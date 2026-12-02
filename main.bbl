@@ -1,4 +1,4 @@
-\begin{thebibliography}{27}
+\begin{thebibliography}{33}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,6 +11,23 @@ Mauricio Barahona and Louis~M. Pecora.
 \newblock \emph{Physical Review Letters}, 89\penalty0 (5):\penalty0 054101,
   2002.
 \newblock \doi{10.1103/PhysRevLett.89.054101}.
+
+\bibitem[Belardo et~al.(2022)Belardo, Brunetti, Trevisan, and
+  Wang]{BelardoBrunettiTrevisanWang2022}
+Francesco Belardo, Maurizio Brunetti, Vilmar Trevisan, and Jianfeng Wang.
+\newblock On quipus whose signless {L}aplacian index does not exceed 4.5.
+\newblock \emph{Journal of Algebraic Combinatorics}, 55:\penalty0 1199--1223,
+  2022.
+\newblock \doi{10.1007/s10801-021-01090-2}.
+
+\bibitem[Belardo et~al.(2024)Belardo, Oliveira, and
+  Trevisan]{BelardoOliveiraTrevisan2024}
+Francesco Belardo, Elismar~R. Oliveira, and Vilmar Trevisan.
+\newblock Limit points of (signless) {L}aplacian spectral radii of linear
+  trees.
+\newblock \emph{Applied Mathematics and Computation}, 477:\penalty0 128819,
+  2024.
+\newblock \doi{10.1016/j.amc.2024.128819}.
 
 \bibitem[Braess(1968)]{Braess1968}
 Dietrich Braess.
@@ -82,11 +99,26 @@ Gene~H. Golub.
 \newblock \emph{SIAM Review}, 15\penalty0 (2):\penalty0 318--334, 1973.
 \newblock \doi{10.1137/1015032}.
 
+\bibitem[Guo(2008)]{Guo2008}
+Ji-Ming Guo.
+\newblock On limit points of {L}aplacian spectral radii of graphs.
+\newblock \emph{Linear Algebra and its Applications}, 429:\penalty0 1705--1718,
+  2008.
+\newblock \doi{10.1016/j.laa.2008.05.008}.
+
 \bibitem[Hagberg and Schult(2008)]{HagbergSchult2008}
 Aric Hagberg and Daniel~A. Schult.
 \newblock Rewiring networks for synchronization.
 \newblock \emph{Chaos}, 18\penalty0 (3):\penalty0 037105, 2008.
 \newblock \doi{10.1063/1.2975842}.
+
+\bibitem[Hoffman(1972)]{Hoffman1972}
+Alan~J. Hoffman.
+\newblock On limit points of spectral radii of non-negative symmetric integral
+  matrices.
+\newblock In \emph{Graph Theory and Applications}, Lecture Notes in
+  Mathematics, pages 165--172. Springer, 1972.
+\newblock \doi{10.1007/BFb0067367}.
 
 \bibitem[Jang et~al.(2024)Jang, Kempton, Kim, Knudson, Madras, and
   Song]{JangEtAl2024}
@@ -170,6 +202,21 @@ Paul Schultz, Thomas Peron, Deniz Eroglu, Thomas Stemler, Gonzalo
 \newblock Tweaking synchronization by connectivity modifications.
 \newblock \emph{Physical Review E}, 93\penalty0 (6):\penalty0 062211, 2016.
 \newblock \doi{10.1103/PhysRevE.93.062211}.
+
+\bibitem[Shearer(1989)]{Shearer1989}
+James~B. Shearer.
+\newblock On the distribution of the maximum eigenvalue of graphs.
+\newblock \emph{Linear Algebra and its Applications}, 114--115:\penalty0
+  17--20, 1989.
+\newblock \doi{10.1016/0024-3795(89)90449-7}.
+
+\bibitem[Wang et~al.(2009)Wang, Huang, Belardo, and
+  Li~Marzi]{WangHuangBelardoLiMarzi2009}
+Jianfeng Wang, Qiongxiang Huang, Francesco Belardo, and Enzo~M. Li~Marzi.
+\newblock On graphs whose signless {L}aplacian index does not exceed 4.5.
+\newblock \emph{Linear Algebra and its Applications}, 431\penalty0
+  (1--2):\penalty0 162--178, 2009.
+\newblock \doi{10.1016/j.laa.2009.02.017}.
 
 \bibitem[Wang et~al.(2010)Wang, Wu, Dong, and Chen]{WangWuDongChen2010}
 Sheng-Jun Wang, Zhi-Xi Wu, Hai-Rong Dong, and Guanrong Chen.
