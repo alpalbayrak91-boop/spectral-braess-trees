@@ -1,0 +1,1454 @@
+{
+ "3": {
+  "chords": 1,
+  "cnt": {
+   "L|ord": {
+    "drop": 2
+   },
+   "L|ord|QBA": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "L|ord|QBA_notie": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "L|ord|QBL": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "L|ord|QBL_notie": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "L|either": {
+    "drop": 1
+   },
+   "L|either|QBA": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|either|QBA_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|either|QBL": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|either|QBL_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|both": {
+    "drop": 1
+   },
+   "L|both|QBA": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|both|QBA_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|both|QBL": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "L|both|QBL_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|ord": {
+    "drop": 2
+   },
+   "A|ord|QBA": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "A|ord|QBA_notie": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "A|ord|QBL": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "A|ord|QBL_notie": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "A|either": {
+    "drop": 1
+   },
+   "A|either|QBA": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|either|QBA_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|either|QBL": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|either|QBL_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|both": {
+    "drop": 1
+   },
+   "A|both|QBA": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|both|QBA_notie": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|both|QBL": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "A|both|QBL_notie": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "maxdiff": 5.551115123125783e-16
+ },
+ "4": {
+  "chords": 6,
+  "cnt": {
+   "L|ord": {
+    "tie_positive": 2,
+    "nodrop": 8,
+    "tie": 2,
+    "drop": 4
+   },
+   "L|ord|QBA": [
+    4,
+    0,
+    2,
+    6
+   ],
+   "L|ord|QBL": [
+    4,
+    0,
+    2,
+    6
+   ],
+   "L|ord|QBA_notie": [
+    4,
+    0,
+    0,
+    6
+   ],
+   "L|ord|QBL_notie": [
+    4,
+    0,
+    0,
+    6
+   ],
+   "L|either": {
+    "drop": 3,
+    "nodrop": 3
+   },
+   "L|either|QBA": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "L|either|QBA_notie": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "L|either|QBL": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "L|either|QBL_notie": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "L|both": {
+    "nodrop": 5,
+    "tie": 2,
+    "drop": 1
+   },
+   "L|both|QBA": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "L|both|QBL": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "A|ord": {
+    "tie_positive": 2,
+    "nodrop": 8,
+    "tie": 2,
+    "drop": 4
+   },
+   "A|ord|QBA": [
+    4,
+    0,
+    2,
+    6
+   ],
+   "A|ord|QBL": [
+    4,
+    0,
+    2,
+    6
+   ],
+   "A|ord|QBA_notie": [
+    4,
+    0,
+    0,
+    6
+   ],
+   "A|ord|QBL_notie": [
+    4,
+    0,
+    0,
+    6
+   ],
+   "A|either": {
+    "drop": 3,
+    "nodrop": 3
+   },
+   "A|either|QBA": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "A|either|QBA_notie": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "A|either|QBL": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "A|either|QBL_notie": [
+    3,
+    0,
+    0,
+    3
+   ],
+   "A|both": {
+    "nodrop": 5,
+    "tie": 2,
+    "drop": 1
+   },
+   "A|both|QBA": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "A|both|QBL": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "L|both|QBA_notie": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "L|both|QBL_notie": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "A|both|QBA_notie": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "A|both|QBL_notie": [
+    1,
+    0,
+    0,
+    3
+   ]
+  },
+  "maxdiff": 1.1102230246251565e-15
+ },
+ "5": {
+  "chords": 18,
+  "cnt": {
+   "L|ord": {
+    "drop": 7,
+    "nodrop": 29,
+    "tie_positive": 15,
+    "tie": 15
+   },
+   "L|ord|QBA": [
+    4,
+    3,
+    10,
+    19
+   ],
+   "L|ord|QBA_notie": [
+    4,
+    3,
+    0,
+    14
+   ],
+   "L|ord|QBL": [
+    5,
+    2,
+    11,
+    18
+   ],
+   "L|ord|QBL_notie": [
+    5,
+    2,
+    0,
+    14
+   ],
+   "L|either": {
+    "drop": 6,
+    "nodrop": 12,
+    "tie": 6
+   },
+   "L|either|QBA": [
+    3,
+    3,
+    4,
+    8
+   ],
+   "L|either|QBA_notie": [
+    3,
+    3,
+    0,
+    6
+   ],
+   "L|either|QBL": [
+    4,
+    2,
+    4,
+    8
+   ],
+   "L|either|QBL_notie": [
+    4,
+    2,
+    0,
+    6
+   ],
+   "L|both": {
+    "nodrop": 17,
+    "tie": 9,
+    "drop": 1
+   },
+   "L|both|QBA": [
+    1,
+    0,
+    6,
+    11
+   ],
+   "L|both|QBA_notie": [
+    1,
+    0,
+    0,
+    8
+   ],
+   "L|both|QBL": [
+    1,
+    0,
+    7,
+    10
+   ],
+   "L|both|QBL_notie": [
+    1,
+    0,
+    0,
+    8
+   ],
+   "A|ord": {
+    "drop": 9,
+    "nodrop": 27,
+    "tie_positive": 13,
+    "tie": 13
+   },
+   "A|ord|QBA": [
+    6,
+    3,
+    8,
+    19
+   ],
+   "A|ord|QBA_notie": [
+    6,
+    3,
+    0,
+    14
+   ],
+   "A|ord|QBL": [
+    7,
+    2,
+    9,
+    18
+   ],
+   "A|ord|QBL_notie": [
+    7,
+    2,
+    0,
+    14
+   ],
+   "A|either": {
+    "drop": 8,
+    "nodrop": 10,
+    "tie": 4
+   },
+   "A|either|QBA": [
+    5,
+    3,
+    2,
+    8
+   ],
+   "A|either|QBA_notie": [
+    5,
+    3,
+    0,
+    6
+   ],
+   "A|either|QBL": [
+    6,
+    2,
+    2,
+    8
+   ],
+   "A|either|QBL_notie": [
+    6,
+    2,
+    0,
+    6
+   ],
+   "A|both": {
+    "nodrop": 17,
+    "tie": 9,
+    "drop": 1
+   },
+   "A|both|QBA": [
+    1,
+    0,
+    6,
+    11
+   ],
+   "A|both|QBA_notie": [
+    1,
+    0,
+    0,
+    8
+   ],
+   "A|both|QBL": [
+    1,
+    0,
+    7,
+    10
+   ],
+   "A|both|QBL_notie": [
+    1,
+    0,
+    0,
+    8
+   ]
+  },
+  "maxdiff": 1.4432899320127035e-15
+ },
+ "6": {
+  "chords": 60,
+  "cnt": {
+   "L|ord": {
+    "tie_positive": 34,
+    "nodrop": 88,
+    "tie": 34,
+    "drop": 32
+   },
+   "L|ord|QBA": [
+    20,
+    12,
+    14,
+    74
+   ],
+   "L|ord|QBA_notie": [
+    20,
+    12,
+    6,
+    48
+   ],
+   "L|ord|QBL": [
+    29,
+    3,
+    17,
+    71
+   ],
+   "L|ord|QBL_notie": [
+    29,
+    3,
+    6,
+    48
+   ],
+   "L|either": {
+    "nodrop": 38,
+    "tie": 21,
+    "drop": 22
+   },
+   "L|either|QBA": [
+    13,
+    9,
+    4,
+    34
+   ],
+   "L|either|QBL": [
+    19,
+    3,
+    4,
+    34
+   ],
+   "L|both": {
+    "nodrop": 50,
+    "tie": 31,
+    "drop": 10
+   },
+   "L|both|QBA": [
+    7,
+    3,
+    10,
+    40
+   ],
+   "L|both|QBA_notie": [
+    7,
+    3,
+    6,
+    31
+   ],
+   "L|both|QBL": [
+    10,
+    0,
+    13,
+    37
+   ],
+   "L|both|QBL_notie": [
+    10,
+    0,
+    6,
+    31
+   ],
+   "A|ord": {
+    "tie_positive": 37,
+    "nodrop": 95,
+    "tie": 37,
+    "drop": 25
+   },
+   "A|ord|QBA": [
+    19,
+    6,
+    15,
+    80
+   ],
+   "A|ord|QBL": [
+    20,
+    5,
+    26,
+    69
+   ],
+   "A|either": {
+    "nodrop": 43,
+    "tie": 21,
+    "drop": 17
+   },
+   "A|either|QBA": [
+    11,
+    6,
+    6,
+    37
+   ],
+   "A|either|QBL": [
+    14,
+    3,
+    9,
+    34
+   ],
+   "A|both": {
+    "nodrop": 52,
+    "tie": 28,
+    "drop": 8
+   },
+   "A|both|QBA": [
+    8,
+    0,
+    9,
+    43
+   ],
+   "A|both|QBL": [
+    6,
+    2,
+    17,
+    35
+   ],
+   "L|either|QBA_notie": [
+    13,
+    9,
+    0,
+    17
+   ],
+   "L|either|QBL_notie": [
+    19,
+    3,
+    0,
+    17
+   ],
+   "A|ord|QBA_notie": [
+    19,
+    6,
+    6,
+    52
+   ],
+   "A|ord|QBL_notie": [
+    20,
+    5,
+    8,
+    50
+   ],
+   "A|either|QBA_notie": [
+    11,
+    6,
+    0,
+    22
+   ],
+   "A|either|QBL_notie": [
+    14,
+    3,
+    1,
+    21
+   ],
+   "A|both|QBA_notie": [
+    8,
+    0,
+    6,
+    30
+   ],
+   "A|both|QBL_notie": [
+    6,
+    2,
+    7,
+    29
+   ]
+  },
+  "maxdiff": 1.5543122344752192e-15
+ },
+ "7": {
+  "chords": 165,
+  "cnt": {
+   "L|ord": {
+    "tie_positive": 116,
+    "nodrop": 276,
+    "tie": 116,
+    "drop": 54
+   },
+   "L|ord|QBA": [
+    25,
+    29,
+    31,
+    245
+   ],
+   "L|ord|QBA_notie": [
+    25,
+    29,
+    2,
+    158
+   ],
+   "L|ord|QBL": [
+    24,
+    30,
+    34,
+    242
+   ],
+   "L|ord|QBL_notie": [
+    24,
+    30,
+    5,
+    155
+   ],
+   "L|either": {
+    "nodrop": 118,
+    "tie": 62,
+    "drop": 47
+   },
+   "L|either|QBA": [
+    22,
+    25,
+    6,
+    112
+   ],
+   "L|either|QBL": [
+    20,
+    27,
+    9,
+    109
+   ],
+   "L|both": {
+    "nodrop": 158,
+    "tie": 91,
+    "drop": 7
+   },
+   "L|both|QBA": [
+    3,
+    4,
+    25,
+    133
+   ],
+   "L|both|QBA_notie": [
+    3,
+    4,
+    2,
+    102
+   ],
+   "L|both|QBL": [
+    4,
+    3,
+    25,
+    133
+   ],
+   "L|both|QBL_notie": [
+    4,
+    3,
+    5,
+    99
+   ],
+   "A|ord": {
+    "tie_positive": 110,
+    "nodrop": 275,
+    "tie": 110,
+    "drop": 55
+   },
+   "A|ord|QBA": [
+    31,
+    24,
+    25,
+    250
+   ],
+   "A|ord|QBL": [
+    29,
+    26,
+    29,
+    246
+   ],
+   "A|either": {
+    "nodrop": 118,
+    "tie": 53,
+    "drop": 47
+   },
+   "A|either|QBA": [
+    24,
+    23,
+    4,
+    114
+   ],
+   "A|either|QBL": [
+    23,
+    24,
+    6,
+    112
+   ],
+   "A|both": {
+    "nodrop": 157,
+    "tie": 83,
+    "drop": 8
+   },
+   "A|both|QBA": [
+    7,
+    1,
+    21,
+    136
+   ],
+   "A|both|QBL": [
+    6,
+    2,
+    23,
+    134
+   ],
+   "L|either|QBA_notie": [
+    22,
+    25,
+    0,
+    56
+   ],
+   "L|either|QBL_notie": [
+    20,
+    27,
+    0,
+    56
+   ],
+   "A|ord|QBA_notie": [
+    31,
+    24,
+    3,
+    162
+   ],
+   "A|ord|QBL_notie": [
+    29,
+    26,
+    4,
+    161
+   ],
+   "A|either|QBA_notie": [
+    24,
+    23,
+    0,
+    65
+   ],
+   "A|either|QBL_notie": [
+    23,
+    24,
+    0,
+    65
+   ],
+   "A|both|QBA_notie": [
+    7,
+    1,
+    3,
+    97
+   ],
+   "A|both|QBL_notie": [
+    6,
+    2,
+    4,
+    96
+   ]
+  },
+  "maxdiff": 1.942890293094024e-15
+ },
+ "8": {
+  "chords": 483,
+  "cnt": {
+   "L|ord": {
+    "tie_positive": 396,
+    "drop": 128,
+    "nodrop": 838,
+    "tie": 396
+   },
+   "L|ord|QBA": [
+    62,
+    66,
+    82,
+    756
+   ],
+   "L|ord|QBA_notie": [
+    62,
+    66,
+    9,
+    433
+   ],
+   "L|ord|QBL": [
+    61,
+    67,
+    89,
+    749
+   ],
+   "L|ord|QBL_notie": [
+    61,
+    67,
+    10,
+    432
+   ],
+   "L|either": {
+    "drop": 110,
+    "nodrop": 373,
+    "tie": 234
+   },
+   "L|either|QBA": [
+    52,
+    58,
+    20,
+    353
+   ],
+   "L|either|QBA_notie": [
+    52,
+    58,
+    0,
+    139
+   ],
+   "L|either|QBL": [
+    49,
+    61,
+    26,
+    347
+   ],
+   "L|either|QBL_notie": [
+    49,
+    61,
+    0,
+    139
+   ],
+   "L|both": {
+    "nodrop": 465,
+    "tie": 303,
+    "drop": 18
+   },
+   "L|both|QBA": [
+    10,
+    8,
+    62,
+    403
+   ],
+   "L|both|QBL": [
+    12,
+    6,
+    63,
+    402
+   ],
+   "A|ord": {
+    "tie_positive": 352,
+    "nodrop": 827,
+    "tie": 352,
+    "drop": 139
+   },
+   "A|ord|QBA": [
+    78,
+    61,
+    66,
+    761
+   ],
+   "A|ord|QBL": [
+    69,
+    70,
+    81,
+    746
+   ],
+   "A|either": {
+    "nodrop": 372,
+    "tie": 201,
+    "drop": 111
+   },
+   "A|either|QBA": [
+    55,
+    56,
+    17,
+    355
+   ],
+   "A|either|QBL": [
+    52,
+    59,
+    23,
+    349
+   ],
+   "A|both": {
+    "nodrop": 455,
+    "tie": 258,
+    "drop": 28
+   },
+   "A|both|QBA": [
+    23,
+    5,
+    49,
+    406
+   ],
+   "A|both|QBL": [
+    17,
+    11,
+    58,
+    397
+   ],
+   "A|ord|QBA_notie": [
+    78,
+    61,
+    7,
+    468
+   ],
+   "A|ord|QBL_notie": [
+    69,
+    70,
+    11,
+    464
+   ],
+   "A|either|QBA_notie": [
+    55,
+    56,
+    0,
+    171
+   ],
+   "A|either|QBL_notie": [
+    52,
+    59,
+    0,
+    171
+   ],
+   "L|both|QBA_notie": [
+    10,
+    8,
+    9,
+    294
+   ],
+   "L|both|QBL_notie": [
+    12,
+    6,
+    10,
+    293
+   ],
+   "A|both|QBA_notie": [
+    23,
+    5,
+    7,
+    297
+   ],
+   "A|both|QBL_notie": [
+    17,
+    11,
+    11,
+    293
+   ]
+  },
+  "maxdiff": 9.658940314238862e-15
+ },
+ "9": {
+  "chords": 1316,
+  "cnt": {
+   "L|ord": {
+    "drop": 356,
+    "tie_positive": 1056,
+    "nodrop": 2276,
+    "tie": 1056
+   },
+   "L|ord|QBA": [
+    136,
+    220,
+    194,
+    2082
+   ],
+   "L|ord|QBA_notie": [
+    136,
+    220,
+    27,
+    1193
+   ],
+   "L|ord|QBL": [
+    191,
+    165,
+    243,
+    2033
+   ],
+   "L|ord|QBL_notie": [
+    191,
+    165,
+    32,
+    1188
+   ],
+   "L|either": {
+    "drop": 304,
+    "nodrop": 1012,
+    "tie": 653
+   },
+   "L|either|QBA": [
+    110,
+    194,
+    55,
+    957
+   ],
+   "L|either|QBA_notie": [
+    110,
+    194,
+    0,
+    359
+   ],
+   "L|either|QBL": [
+    145,
+    159,
+    72,
+    940
+   ],
+   "L|either|QBL_notie": [
+    145,
+    159,
+    0,
+    359
+   ],
+   "L|both": {
+    "drop": 52,
+    "nodrop": 1264,
+    "tie": 845
+   },
+   "L|both|QBA": [
+    26,
+    26,
+    139,
+    1125
+   ],
+   "L|both|QBA_notie": [
+    26,
+    26,
+    27,
+    834
+   ],
+   "L|both|QBL": [
+    46,
+    6,
+    171,
+    1093
+   ],
+   "L|both|QBL_notie": [
+    46,
+    6,
+    32,
+    829
+   ],
+   "A|ord": {
+    "tie_positive": 958,
+    "drop": 339,
+    "nodrop": 2293,
+    "tie": 958
+   },
+   "A|ord|QBA": [
+    144,
+    195,
+    186,
+    2107
+   ],
+   "A|ord|QBA_notie": [
+    144,
+    195,
+    28,
+    1307
+   ],
+   "A|ord|QBL": [
+    172,
+    167,
+    262,
+    2031
+   ],
+   "A|ord|QBL_notie": [
+    172,
+    167,
+    62,
+    1273
+   ],
+   "A|either": {
+    "drop": 297,
+    "nodrop": 1019,
+    "tie": 577
+   },
+   "A|either|QBA": [
+    112,
+    185,
+    53,
+    966
+   ],
+   "A|either|QBA_notie": [
+    112,
+    185,
+    0,
+    442
+   ],
+   "A|either|QBL": [
+    138,
+    159,
+    79,
+    940
+   ],
+   "A|either|QBL_notie": [
+    138,
+    159,
+    13,
+    429
+   ],
+   "A|both": {
+    "nodrop": 1274,
+    "tie": 752,
+    "drop": 42
+   },
+   "A|both|QBA": [
+    32,
+    10,
+    133,
+    1141
+   ],
+   "A|both|QBL": [
+    34,
+    8,
+    183,
+    1091
+   ],
+   "A|both|QBA_notie": [
+    32,
+    10,
+    28,
+    865
+   ],
+   "A|both|QBL_notie": [
+    34,
+    8,
+    49,
+    844
+   ]
+  },
+  "maxdiff": 5.6066262743570405e-15
+ },
+ "10": {
+  "chords": 3816,
+  "cnt": {
+   "L|ord": {
+    "tie_positive": 3223,
+    "nodrop": 6762,
+    "tie": 3223,
+    "drop": 870
+   },
+   "L|ord|QBA": [
+    311,
+    559,
+    581,
+    6181
+   ],
+   "L|ord|QBL": [
+    354,
+    516,
+    602,
+    6160
+   ],
+   "L|ord|QBA_notie": [
+    311,
+    559,
+    77,
+    3462
+   ],
+   "L|ord|QBL_notie": [
+    354,
+    516,
+    70,
+    3469
+   ],
+   "L|either": {
+    "drop": 796,
+    "nodrop": 3020,
+    "tie": 1991
+   },
+   "L|either|QBA": [
+    267,
+    529,
+    179,
+    2841
+   ],
+   "L|either|QBA_notie": [
+    267,
+    529,
+    2,
+    1027
+   ],
+   "L|either|QBL": [
+    309,
+    487,
+    169,
+    2851
+   ],
+   "L|either|QBL_notie": [
+    309,
+    487,
+    2,
+    1027
+   ],
+   "L|both": {
+    "nodrop": 3742,
+    "tie": 2562,
+    "drop": 74
+   },
+   "L|both|QBA": [
+    44,
+    30,
+    402,
+    3340
+   ],
+   "L|both|QBL": [
+    45,
+    29,
+    433,
+    3309
+   ],
+   "A|ord": {
+    "tie_positive": 2675,
+    "nodrop": 6641,
+    "tie": 2675,
+    "drop": 991
+   },
+   "A|ord|QBA": [
+    376,
+    615,
+    516,
+    6125
+   ],
+   "A|ord|QBL": [
+    383,
+    608,
+    573,
+    6068
+   ],
+   "A|ord|QBA_notie": [
+    376,
+    615,
+    98,
+    3868
+   ],
+   "A|ord|QBL_notie": [
+    383,
+    608,
+    130,
+    3836
+   ],
+   "A|either": {
+    "drop": 828,
+    "nodrop": 2988,
+    "tie": 1628
+   },
+   "A|either|QBA": [
+    280,
+    548,
+    166,
+    2822
+   ],
+   "A|either|QBA_notie": [
+    280,
+    548,
+    10,
+    1350
+   ],
+   "A|either|QBL": [
+    302,
+    526,
+    176,
+    2812
+   ],
+   "A|either|QBL_notie": [
+    302,
+    526,
+    26,
+    1334
+   ],
+   "A|both": {
+    "nodrop": 3653,
+    "tie": 2052,
+    "drop": 163
+   },
+   "A|both|QBA": [
+    96,
+    67,
+    350,
+    3303
+   ],
+   "A|both|QBL": [
+    81,
+    82,
+    397,
+    3256
+   ],
+   "L|both|QBA_notie": [
+    44,
+    30,
+    75,
+    2435
+   ],
+   "L|both|QBL_notie": [
+    45,
+    29,
+    68,
+    2442
+   ],
+   "A|both|QBA_notie": [
+    96,
+    67,
+    88,
+    2518
+   ],
+   "A|both|QBL_notie": [
+    81,
+    82,
+    104,
+    2502
+   ]
+  },
+  "maxdiff": 1.3822276656583199e-14
+ },
+ "maxdiff_krylov_vs_idempotent": 1.3822276656583199e-14,
+ "maxdiff_by_n": {
+  "3": 5.551115123125783e-16,
+  "4": 1.1102230246251565e-15,
+  "5": 1.4432899320127035e-15,
+  "6": 1.5543122344752192e-15,
+  "7": 1.942890293094024e-15,
+  "8": 9.658940314238862e-15,
+  "9": 5.6066262743570405e-15,
+  "10": 1.3822276656583199e-14
+ },
+ "rules": "ord: 2 ordered pairs per chord pooled; either: drop in >= 1 direction; both: drop in both; ties (|d eta| <= 1e-9) count as no drop; 'tie' = tied ordered pairs, or no-drop chords with a tied direction; second method run for all n"
+}

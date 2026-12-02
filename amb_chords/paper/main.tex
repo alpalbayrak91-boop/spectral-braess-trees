@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{18,62,115}
+\hypersetup{
+  colorlinks=true, linkcolor=primary, citecolor=primary, urlcolor=primary,
+  pdftitle={Average-mixing Braess chords in trees: a complete census up to order 15 and a twin-arm theorem},
+  pdfauthor={Alp Albayrak}
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Mh}{\widehat{M}}
+\newcommand{\spec}{\operatorname{spec}}
+\input{sayilar.tex}
+
+\title{\textbf{Average-mixing Braess chords in trees:\\
+a complete census up to order 15 and a twin-arm theorem}}
+\author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. ORCID 0009-0008-9737-4477.}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+For a continuous-time quantum walk with Hamiltonian $H \in \{A, L\}$ on a connected graph $G$, the average mixing matrix $\Mh_G = \sum_r E_r \circ E_r$ of Godsil gives the long-time average probability of transfer between two vertices. We call a non-edge $uv$ an \emph{average-mixing Braess chord} (AMB chord) for $H$ if adding it strictly lowers $\Mh(u,v)$, the average transfer between its own endpoints. We enumerate all chords of all \TotTrees{} unlabeled trees with $3 \le n \le 15$ vertices (\TotTreeChords{} chords) and of all \TotGraphs{} connected graphs with $n \le 8$ that are not complete (\TotGraphChords{} chords). All ties are decided in exact rational arithmetic; signs away from ties are decided in exact arithmetic for $n \le 9$ (trees) and $n \le 6$ (graphs), and otherwise in floating point, supported for trees with $10 \le n \le 15$ by a first-order error bound per chord, an exact count of distinct eigenvalues and an exact random sample (for graphs with $n = 7, 8$ without these checks). At $n = 15$ about $9\%$ of tree chords are AMB chords for $A$ and $8\%$ for $L$, while about $98\%$ (for $A$) and $97\%$ (for $L$) of trees have at least one. For the Laplacian, the classical twin mechanism ($e_a - e_b$ is an eigenvector and adding $ab$ moves only its eigenvalue, by $2$) gives closed criteria: if $a, b$ are non-adjacent twins of degree $d$, then $\Delta = (E_d(a,a) - \tfrac12) - E_{d+2}(a,a)$; in a tree on $n$ vertices with $3 \nmid n$, joining two leaves with a common neighbour therefore never lowers their average mixing, with equality exactly when $E_1(a,a) = \tfrac12$. More generally, for the ends of two equal pendant paths of length $m$ at a common vertex (twin arms), the change is an explicit weighted sum over the eigenvalues $2 - 2\cos(k\pi/(2m+1))$, obtained from a reflection $\theta \mapsto 4 - \theta$ of the antisymmetric sector; every Laplacian tie in the tree census with $n \le 15$ is a twin-arm chord at which all terms of this sum vanish (checked exactly). Paths and stars are treated as examples. Finally we compare the AMB label with the synchronizability Braess label, with a Kemeny-constant Braess label and with the trapped transport efficiency of Razzoli, Paris and Bordone.
+\end{abstract}
+
+\noindent\textbf{Keywords:} continuous-time quantum walk, average mixing matrix, Laplacian spectrum, twin vertices, trees, edge addition, exact enumeration.\\
+\textbf{MSC 2020:} 05C50, 81P68, 05C05, 05C30.
+
+\section{Introduction}
+
+Let $G$ be a connected simple graph on $n$ vertices and $H$ its adjacency matrix $A$ or its combinatorial Laplacian $L = D - A$. Write $H = \sum_r \theta_r E_r$ with distinct eigenvalues $\theta_r$ and orthogonal idempotents $E_r$. The continuous-time quantum walk $U(t) = e^{-itH}$ started at $u$ reaches $v$ at time $t$ with probability $\lvert U(t)_{vu}\rvert^2$, and its time average is
+\begin{equation}\label{eq:mbar}
+  \lim_{T\to\infty} \frac1T \int_0^T \lvert U(t)_{vu} \rvert^2\, dt = \Mh_G(u,v), \qquad \Mh_G = \sum_r E_r \circ E_r ,
+\end{equation}
+the \emph{average mixing matrix} of Godsil \citep{Godsil2013}, who showed that $\Mh_G$ is doubly stochastic, positive semidefinite and rational, and computed it for paths and cycles. Coutinho, Godsil, Guo and Zhan identified $\Mh_G$ with the orthogonal projection onto the commutant of $H$ restricted to diagonal matrices \citep{CoutinhoGodsilGuoZhan2018}, Godsil, Guo and Sinkovic studied it on trees \citep{GodsilGuoSinkovic2018}, and Mohan, Tamon, Xu and Zhan recently studied its trace for the Laplacian walk \citep{MohanTamonXuZhan2026}. Other recent work concerns averages under other time distributions \citep{BaptistaCoutinhoMarques2024}, open problems on rank and positivity \citep{CoutinhoGuo2024}, upper bounds for the diagonal entries that settle the connected form of the trace conjecture of Godsil, Guo and Sobchuk \citep{Kang2026,GodsilGuoSobchuk2023}, ranks on integral circulant graphs \citep{YangKu2026}, and, in a repository record, strongly regular graphs \citep{ErikssonSRG2026}; as far as we have read them, none of these studies how an entry of $\Mh$ changes when an edge is added.
+
+\begin{definition}\label{def:amb}
+Let $u, v$ be non-adjacent vertices of a connected graph $G$ and $H \in \{A, L\}$. Put $\Delta_H(G; uv) = \Mh_{G+uv}(u,v) - \Mh_G(u,v)$. The non-edge $uv$ is an \emph{average-mixing Braess chord} (AMB chord) for $H$ if $\Delta_H < 0$, and an $H$-\emph{tie} if $\Delta_H = 0$. Since $\Mh$ is rational, ties are meaningful and are decided exactly.
+\end{definition}
+
+That adding links can hinder coherent transport is known in the physics literature. Mülken, Pernice and Blumen observed that adding random bonds to a ring speeds up transport on average but leaves a high return probability \citep{MulkenPerniceBlumen2007,MulkenBlumen2011}; Novo et al.\ found that removing a few links raises the trapped transport efficiency on several symmetric graphs \citep{NovoEtAl2015}; Razzoli, Paris and Bordone note that connectivity is a poor indicator of transport efficiency \citep{RazzoliParisBordone2021}, and perturbing one or two edges can raise it to one \citep{CavazzoniEtAl2022}; and Cirino and de Oliveira report an ensemble-level penalty for overconnectivity in a long-time averaged transport probability on hierarchical small-world networks \citep{CirinoDeOliveira2026}. The word ``Braess'' is also used in quantum settings with different meanings: for conductance of mesoscopic networks and quantum dots \citep{PalaEtAl2012,SousaEtAl2013,BarbosaBazeiaRamos2014,LobanovLobanovaPupasov2022}, for transmission through quantum graphs \citep{DrinkoAndradeBazeia2019}, for congestion of one- and two-particle quantum walks on a graph of Braess type \citep{LobanovaLobanovPupasov2021}, for entanglement distribution networks \citep{BanerjeeBej2021}, and, in a recent repository record, for the first non-zero eigenvalue of the Laplacian of a metric graph when an edge of positive length is attached \citep{ErikssonBraess2026}. These works concern transmission, conductance, transport efficiency or a spectral gap of a scattering or metric model. Here the graph is discrete, the quantity is the long-time average transfer probability $\Mh(u,v)$ of the continuous-time quantum walk between the two ends of the added edge, and every chord of every graph in a class is enumerated; our qualifier ``average-mixing'' is meant to keep these apart. Classical spectral Braess phenomena concern the spectral gap \citep{EldanRaczSchramm2017}, Kemeny's constant \citep{KirklandZeng2016,Ciardo2020,JangEtAl2025,BreenDeBlieckVanderMeulen2026,BodirskyCiardoKang2026} and the synchronizability ratio $\lambda_n(L)/\lambda_2(L)$ of Nishikawa et al.\ \citep{NishikawaEtAl2003}, for which single-edge Braess chords in trees were enumerated in \citep{AlbayrakSync2026}.
+
+\paragraph{Contribution.} The phenomenon itself is therefore not new in spirit; what we add is the following, for the single quantity $\Delta_H(G;uv)$.
+\begin{enumerate}
+  \item A complete census of AMB chords over all trees with $n \le 15$ and all connected graphs with $n \le 8$, with ties decided exactly and the precision of the remaining signs stated (Section~\ref{sec:census}). To our knowledge no complete enumeration of this quantity has been published.\footnote{Our literature scan (December 2026; arXiv/alphaXiv, Tavily, Consensus and web search) did not reach the full texts of Kirkland--Monterde--Plosker \citep{KirklandMonterdePlosker2023} or of the cited works on trapped efficiency, nor the citation lists of \citep{Godsil2013,GodsilGuoSinkovic2018}; Zenodo and similar repositories were searched only weakly; the two recent Zenodo records cited in this section were pointed out by a referee and read by us at the level of their abstracts. See Section~\ref{sec:limits}.}
+  \item A closed formula for the Laplacian average-mixing change at twins (Proposition~\ref{prop:twins}), with the consequence for twin leaves in trees (Corollary~\ref{cor:twinleaves}: never an AMB chord when $3 \nmid n$), and a twin-arm theorem (Theorem~\ref{thm:arms}). For $n \le 15$ every $L$-tie in a tree is a twin-arm chord, and in each of them $s(\lambda_k) = 0$ for all $k$ (checked exactly), so the tie criterion of Theorem~\ref{thm:arms} explains every tie in the census. Paths (Example~\ref{ex:paths}, a direct consequence of Godsil's formulas) and stars (Proposition~\ref{prop:star}) are treated as examples.
+  \item A comparison of the AMB label with the synchronizability Braess label, with a Kemeny-constant Braess label and with the trapped transport efficiency on the same chords (Section~\ref{sec:compare}).
+\end{enumerate}
+The mechanism behind the twin results is classical: for twins $a, b$ the vector $e_a - e_b$ is a Laplacian eigenvector and adding (or reweighting) $ab$ moves only its eigenvalue, by $2$ for a unit edge; it was combined with the matrix-tree theorem by Coutinho and Liu \citep{CoutinhoLiu2015} to rule out Laplacian perfect state transfer in trees, and used for edge perturbations by Pal \citep{Pal2022}; see also \citep{KirklandMonterdePlosker2023,Monterde2022,Monterde2026local}. More generally, for a graph with an involution the Laplacian splits into a symmetric and an antisymmetric block (and, as one reads off from the block formulas, adding an edge between a vertex and its image changes only the antisymmetric block); this splitting is used for pair and plus state transfer by Ojha, Monterde and Pal \citep[Lemmas~1--2, Theorem~2]{OjhaMonterdePal2027} (and for the adjacency matrix by Kempton, Lippner and Yau \citep{KemptonLippnerYau2017}), including the addition of edges to paths, cycles and complete bipartite graphs. Our twin-arm theorem uses exactly this decomposition; its new part is the reflection of the path block and the resulting formula for the average mixing entry, not the mechanism. The divisibility $\lambda \mid n\,\tau(G)$ for a positive integer Laplacian eigenvalue is Proposition~6 of \citep{GroneMerris1994}; we include its two-line proof. What we have not found in the literature, and regard as our contribution, is the resulting formula for $\Delta_L$ (Proposition~\ref{prop:twins}), the twin-arm theorem (Theorem~\ref{thm:arms}) and the census. For Kemeny's constant the analogous question for pendent twins was settled by Ciardo \citep{Ciardo2020}; see \citep{KirklandZeng2016,JangEtAl2025} for Braess edges in trees, the latter with an enumeration.
+
+\section{Census method}\label{sec:method}
+
+Trees were generated with \texttt{gentreeg} and connected graphs with \texttt{geng} from nauty \citep{McKayPiperno2014}; for each unlabeled graph every non-edge of one labeled representative is a chord. For $H = A$ and $H = L$ we compute $\Mh_G(u,v)$ and $\Mh_{G+uv}(u,v)$.
+
+\emph{Floating point.} Eigenvalues from LAPACK (\texttt{numpy.linalg.eigh}) are clustered with absolute tolerance $10^{-7}$, and $\Mh = \sum_{j,k} C_{jk} (v_j v_j^\top) \circ (v_k v_k^\top)$ with $C_{jk} = 1$ exactly when $\theta_j, \theta_k$ lie in the same cluster, so that repeated eigenvalues are handled through their projections. The smallest gap between clusters over all matrices is $6.6 \times 10^{-4}$ at $n = 13$, $4.2 \times 10^{-4}$ at $n = 14$ and $8.2 \times 10^{-5}$ at $n = 15$ (trees), and at least $2.7 \times 10^{-3}$ for graphs with $n \le 8$; the largest spread inside a cluster is about $10^{-14}$.
+
+\emph{Exact arithmetic.} With python-flint, $\Mh$ is computed over $\mathbb{Q}$ as the projection of the diagonal matrices onto the (symmetric) commutant $\{X = X^\top : XH = HX\}$ \citep{CoutinhoGodsilGuoZhan2018}. Every chord with $\lvert \Delta_H \rvert \le 10^{-9}$ in floating point is classified exactly for that $H$. For trees with $n \le 9$ and graphs with $n \le 6$ every chord is classified exactly for both $H$ and agrees with floating point in sign and in value to $10^{-9}$.
+
+\emph{Precision checks for trees with $10 \le n \le 15$.} Three checks were run on the chords outside the band (Table~\ref{tab:cert}). (a) For every $G$ and $G + e$ and both $H$, the exact number of distinct eigenvalues, $\deg \chi - \deg \gcd(\chi, \chi')$, was compared with the number of floating-point clusters. (b) Assuming a backward error $\lVert \delta H \rVert \le p(n)\,\varepsilon\,\lVert H \rVert_2$, the Davis--Kahan bound \citep{DavisKahan1970} for cluster projections and $\sum_k \lvert E_k(u,v) \rvert \le \sum_k \sqrt{E_k(u,u) E_k(v,v)} \le 1$ (Cauchy--Schwarz) give, to first order, $\lvert \delta \Mh(u,v) \rvert \le 4 p(n)\,\varepsilon\,\lVert H\rVert_2 / \mathrm{gap}$ for each of $\Mh_G$ and $\Mh_{G+e}$; each chord was compared with the sum of its own two bounds, with $p(n) = n$ and with $p(n) = n^2$ (the bound is linear in $p(n)$, so the second is $n$ times the first; at $n = 15$, $H = L$ the largest per-matrix bound is \CertBoundFifteenLtwo{} with $p(n) = n$ and about \CertBoundFifteenLsq{} with $p(n) = n^2$). (c) A sample of chords outside the band (those with the smallest $\lvert\Delta\rvert$, and random ones) was recomputed exactly, \CertExactTotal{} chord--Hamiltonian pairs in all (for $n = 10, 12, 13$ only the $60$ chords with smallest $\lvert\Delta\rvert$ per $H$; for $n = 11, 14, 15$ also random ones). In addition, for $n = 14, 15$ every chord inside the band was recomputed exactly; all of them are $L$-ties ($\Delta = 0$). No check failed: no cluster-count mismatch, no chord with $\lvert \Delta \rvert$ below its bound, no disagreement in the sample, and the counts of Table~\ref{tab:trees} are unchanged.
+
+\begin{table}[!htbp]
+\centering
+\caption{Precision checks for trees, $10 \le n \le 15$. (a): cluster-count mismatches; min.\ gap: smallest gap between eigenvalue clusters; max.\ bound: largest per-matrix first-order bound with $p(n) = n$ (multiply by $n$ for $p(n) = n^2$); uncert.: chords outside the band whose $\lvert\Delta\rvert$ does not exceed their bound ($p = n$ and $p = n^2$ added); (c) exact: chords outside the band recomputed exactly (smallest $\lvert\Delta\rvert$ only for $n = 10, 12, 13$; smallest and random for $n = 11, 14, 15$); mism.: disagreements. Generated from \texttt{scripts/hakem/cikti\_kesinlik.txt} and \texttt{cikti\_kesinlik\_n14\_15.txt}.}
+\label{tab:cert}
+\small
+\resizebox{\linewidth}{!}{\input{tab_cert.tex}}
+\end{table}
+
+This support is not a rigorous proof: the backward-error constant $p(n)$ is assumed rather than proved, the perturbation bound is first order, and the exact sample does not cover all chords. The margin narrows with $n$: for $n = 15$ and $H = L$ the smallest cluster gap is \CertGapFifteenL{}, the largest bound about \CertBoundFifteenL{}, and the smallest $\lvert\Delta\rvert$ outside the band \CertMinDFifteenL{}; for $n \ge 16$ exact arithmetic outside the band would be needed. At $n = 15$, $H = L$, the largest bound (\CertBoundFifteenLtwo{}) slightly exceeds the width $10^{-9}$ of the tie band; since each chord is compared with its own bound, a genuine tie with floating-point $\lvert\Delta\rvert > 10^{-9}$ would have been counted as uncertain, and there is none, also with $p(n) = n^2$, although then the largest per-matrix bound (about \CertBoundFifteenLsq{}) comes close to the smallest $\lvert\Delta\rvert$ outside the band. In summary: \emph{$n \le 9$: exact; $10 \le n \le 15$: floating point supported by checks (a)--(c).}
+For graphs with $n = 7, 8$ the signs outside the band rest on floating point only; the checks (a)--(c) were not run for graphs.
+
+\emph{Classical labels on the same chord.} \emph{sync}: $\Delta Q > 0$ for $Q = \lambda_n(L)/\lambda_2(L)$ \citep{NishikawaEtAl2003}, decided with the exact routine of \citep{AlbayrakSync2026}; our counts coincide with that census for $3 \le n \le 15$. \emph{Kem}: $\Delta K > 0$ for Kemeny's constant $K = \sum_{i \ge 2} (1 - \mu_i)^{-1}$ of the simple random walk (eigenvalues $\mu_i$ of its transition matrix), near ties ($\lvert \Delta K \rvert \le 10^{-9}$) decided exactly. Ties count as ``not AMB'' in all contingency tables, and likewise a change of the trapped efficiency $\eta$ (Section~\ref{sec:compare}) of absolute value at most $10^{-9}$ counts as ``no drop''.
+
+\section{Census results}\label{sec:census}
+
+\begin{table}[!htbp]
+\centering
+\caption{Trees, $3 \le n \le 15$. $c$: chords; $b_H$: AMB chords for $H$; $t_H$: fraction of trees with at least one AMB chord for $H$; $b_{A \wedge L}$: chords that are AMB for both; ties: exact ties; sync: synchronizability Braess chords. Generated by \texttt{scripts/makale\_tablolar.py} from \texttt{data/tables\_trees.json}.}
+\label{tab:trees}
+\small
+\resizebox{\linewidth}{!}{\input{tab_trees.tex}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Connected graphs with at least one non-edge, $3 \le n \le 8$; $g_H$ is the fraction of graphs with at least one AMB chord for $H$; other columns as in Table~\ref{tab:trees}.}
+\label{tab:graphs}
+\small
+\resizebox{\linewidth}{!}{\input{tab_graphs.tex}}
+\end{table}
+
+Tables~\ref{tab:trees} and~\ref{tab:graphs} summarize the census. The smallest example is $P_3$: joining its ends lowers $\Mh(u,v)$ from $3/8$ to $2/9$ for $A$ and from $7/18$ to $2/9$ for $L$. In trees the fraction of AMB chords decreases slowly with $n$ (for $A$: $\FracAthirteen$ at $n = 13$, $\FracAfifteen$ at $n = 15$), while the fraction of trees with at least one AMB chord increases ($\TreeFracAfifteen$ for $A$ and $\TreeFracLfifteen$ for $L$ at $n = 15$). In graphs the fraction of AMB chords is between \GraphFracSevenEightMin{} and \GraphFracSevenEightMax{} at $n = 7, 8$, which carry \GraphShareSevenEight\% of the graph chords (overall \GraphFracA{} for $A$ and \GraphFracL{} for $L$); for $n \le 6$ it varies more (Table~\ref{tab:graphs}). Table~\ref{tab:distance} splits the tree chords by the tree distance of their ends: short chords ($d = 2, 3$) are AMB chords most often, intermediate distances least often.
+
+\begin{table}[!htbp]
+\centering
+\caption{Trees: fraction of AMB chords by distance $d_T(u,v)$ of the chord ends.}
+\label{tab:distance}
+\small
+\input{tab_distance.tex}
+\end{table}
+
+\begin{observation}[ties]\label{obs:ties}
+For $A$ there are exactly five ties in trees with $n \le 15$: three at $n = 6$, one at $n = 10$, one at $n = 12$; all join vertices at odd distance ($3$ or $5$). For $L$ the number of ties grows quickly ($\TiesLfourteen$ at $n = 14$, $\TiesLfifteen$ at $n = 15$). For $n \le 15$ every $L$-tie in a tree ($\TiesLtotal$ ties) is a twin-arm chord in the sense of Theorem~\ref{thm:arms}, and in each of them $s(\lambda_k) = 0$ for all $k$; the latter was checked exactly as $\langle e^+, P e^+\rangle = 0$, with $e^+ = (e_u + e_v)/2$ and $P$ the orthogonal projections onto $\ker \chi_B(L)$ and $\ker \chi_{B'}(L)$ (notation of Theorem~\ref{thm:arms}). Thus no tie arises from cancellation between non-zero terms, and the tie criterion of Theorem~\ref{thm:arms} explains every tie in the census.
+\end{observation}
+
+\section{Exact results}\label{sec:exact}
+
+Throughout, $E_\theta$ denotes the orthogonal projection onto the $\theta$-eigenspace of $H$ ($E_\theta = 0$ if $\theta$ is not an eigenvalue) and $\Delta = \Delta_H(G; uv)$.
+
+\subsection{Paths and stars}
+
+\begin{example}[closing a path]\label{ex:paths}
+For $n \ge 3$ the chord joining the ends of $P_n$ is an AMB chord for $A$ and for $L$. Indeed, Godsil \citep{Godsil2013} shows that $\Mh_A(P_n) = \frac{1}{2n+2}(2J + I + T)$ (Lemma~4.3 in the arXiv version) and $\Mh_L(P_n) = \frac{1}{n^2}\big((n-1)J + \frac n2 (I + T)\big)$ (Theorem~5.3), where $T$ reverses the path, so the end-to-end entries are $\frac{3}{2(n+1)}$ and $\frac{3n-2}{2n^2}$. The cycle $C_n$ is $2$-regular, so $A$ and $L$ have the same idempotents, and by Godsil's Lemma~6.1, $\Mh(C_n) = \frac{n-1}{n^2}J + \frac1n I$ for odd $n$ and $\frac{n-2}{n^2}J + \frac1n(I + P^{n/2})$ for even $n$, where $P$ is the cyclic shift, so for adjacent vertices $\Mh(C_n)(u,v) = \frac{n-2}{n^2}$ ($n$ even) or $\frac{n-1}{n^2}$ ($n$ odd). The inequalities $\frac{3}{2(n+1)} > \frac{n-1}{n^2}$ and $\frac{3n-2}{2n^2} > \frac{n-1}{n^2}$ reduce to $n^2 + 2 > 0$ and $n > 0$. For $L$ the decrease is exactly $\frac{1}{2n}$ for odd $n$ and $\frac{n+2}{2n^2}$ for even $n$. These values were checked in exact arithmetic for $3 \le n \le 14$.
+\end{example}
+
+\begin{proposition}[stars]\label{prop:star}
+Let $a, b$ be leaves of the star $K_{1,k}$ with $k \ge 3$. Then $ab$ is not an AMB chord, neither for $A$ nor for $L$. More precisely $\Delta_L = \frac12 - \frac1k$, $\Mh_A(K_{1,k})(a,b) = \frac{3}{2k^2}$ and $\Mh_A(K_{1,k} + ab)(a,b) \ge \frac13$. For $k = 2$ (the path $P_3$) the chord is an AMB chord for both.
+\end{proposition}
+
+\begin{proof}
+\emph{Laplacian.} $\spec L(K_{1,k}) = \{0, 1, k+1\}$, and $a, b$ are twins of degree $1$ with $E_1(a,a) = 1 - \frac1k$ ($E_1$ is $I - J/k$ on the leaves and $0$ at the centre). Since $3 \notin \spec L$ for $k \ge 3$, Proposition~\ref{prop:twins} below gives $\Delta_L = E_1(a,a) - \frac12 = \frac12 - \frac1k > 0$.
+
+\emph{Adjacency, before.} $\spec A(K_{1,k}) = \{\pm\sqrt k, 0\}$; the $\pm\sqrt k$ eigenvectors $(\pm\sqrt k\, e_c + \sum_{\text{leaves}} e_x)/\sqrt{2k}$ give $E_{\pm\sqrt k}(a,b) = \frac1{2k}$ and $E_0(a,b) = -\frac1k$, so $\Mh(a,b) = 2 \cdot \frac{1}{4k^2} + \frac{1}{k^2} = \frac{3}{2k^2} \le \frac16$.
+
+\emph{Adjacency, after.} Let $G' = K_{1,k} + ab$, $A' = A(G')$, $f = (e_a - e_b)/\sqrt2$ and $O$ the set of the other $k - 2$ leaves. Then $A' f = -f$. Vectors supported on $O$ with coordinate sum zero are $0$-eigenvectors vanishing at $a, b$ (a space of dimension $k - 3$, trivial for $k = 3$). The remaining invariant subspace has orthonormal basis $e_c$, $(e_a + e_b)/\sqrt2$, $\mathbf 1_O/\sqrt{k-2}$, on which $A'$ acts by
+\[
+  B = \begin{pmatrix} 0 & \sqrt2 & \sqrt{k-2} \\ \sqrt2 & 1 & 0 \\ \sqrt{k-2} & 0 & 0 \end{pmatrix}, \qquad \chi_B(x) = x^3 - x^2 - kx + (k - 2).
+\]
+$B$ is tridiagonal with non-zero off-diagonal entries (order $(e_a+e_b)/\sqrt2,\ e_c,\ \mathbf 1_O/\sqrt{k-2}$), so its three eigenvalues are simple; $\chi_B(-1) = 2k - 4 \ne 0$ and $\chi_B(0) = k - 2 \ne 0$ for $k \ge 3$, so none of them coincides with $-1$ or $0$. Hence $E'_{-1} = f f^\top$, contributing $(-\frac12)^2 = \frac14$, the $0$-eigenvectors contribute nothing, and an eigenvector $y$ of $B$ lifts to a vector with $a$- and $b$-entries $y_2/\sqrt2$, where $y_2$ is its coordinate on $(e_a + e_b)/\sqrt2$, contributing $(y_2^2/2)^2$. The three values $y_2^2$ sum to $1$, so by Cauchy--Schwarz $\sum y_2^4 \ge \frac13$ and $\Mh_{G'}(a,b) = \frac14 + \frac14 \sum y_2^4 \ge \frac13$. For $k = 2$ see Example~\ref{ex:paths}.
+\end{proof}
+
+\begin{remark}
+The eigenvector of $B$ for the eigenvalue $\theta$ is proportional to $(\theta(\theta - 1), \sqrt2\,\theta, \sqrt{k-2}\,(\theta - 1))$ in the basis $e_c$, $(e_a+e_b)/\sqrt2$, $\mathbf 1_O/\sqrt{k-2}$ (note $\chi_B(0), \chi_B(1) \ne 0$), so $y_2^2 = 2\theta^2/q(\theta)$ with $q(x) = x^2(x-1)^2 + 2x^2 + (k-2)(x-1)^2$, and $\Mh_{G'}(a,b) = \frac14 + \frac14 \sum_\theta \big(2\theta^2/q(\theta)\big)^2$, the sum running over the roots of $\chi_B$. Evaluating this symmetric function in $\mathbb{Q}(k)[x]/(\chi_B)$ by computer algebra (\texttt{scripts/yildiz\_kapali\_form.py}) gives $\Mh_{G'}(a,b) = \frac{k^3 - 4k^2 + 20k - 25}{2(k^3 - 2k^2 + 19k - 29)}$, which tends to $\frac12$; the closed form was also checked exactly for $3 \le k \le 80$ (e.g.\ $\frac{13}{37}$ at $k = 3$). For $k = 2$ the set $O$ is empty and $B$ is not defined; the formula does not apply there.
+\end{remark}
+
+\subsection{Twins and twin leaves (Laplacian)}
+
+Vertices $a \ne b$ are (non-adjacent) \emph{twins} if they are non-adjacent and $N(a) = N(b)$; let $d$ be their common degree and $f = (e_a - e_b)/\sqrt2$.
+
+\begin{lemma}[known; see \citep{CoutinhoLiu2015,Pal2022}]\label{lem:twins}
+(i) $L f = d f$. (ii) $L' := L(G + ab) = L + 2 f f^\top$, and $L, L'$ have a common orthonormal eigenbasis containing $f$, in which only the eigenvalue of $f$ changes, from $d$ to $d + 2$. (iii) Every eigenvector $y$ of $L$ orthogonal to $f$ has $y_a = y_b$.
+\end{lemma}
+
+\begin{proof}
+(i) The rows $a$ and $b$ of $L$ differ only in the diagonal entries. (ii) $L'  - L = (e_a - e_b)(e_a - e_b)^\top = 2ff^\top$, and $L$ commutes with $ff^\top$ by (i). (iii) $\langle y, f\rangle = (y_a - y_b)/\sqrt2$. (Eigenvectors for eigenvalues $\theta \ne d$ are orthogonal to $f$ by (i).)
+\end{proof}
+
+\begin{proposition}[twins]\label{prop:twins}
+With the notation above, $\Delta_L = \big(E_d(a,a) - \tfrac12\big) - E_{d+2}(a,a)$, where both terms $E_d(a,a) - \tfrac12$ and $E_{d+2}(a,a)$ are non-negative. Part (c) is \citep[Prop.~6]{GroneMerris1994}. Consequently: (a) if $d + 2 \notin \spec L(G)$, then $\Delta_L \ge 0$, with equality if and only if $E_d(a,a) = \frac12$; (b) $ab$ is an AMB chord if and only if $E_{d+2}(a,a) > E_d(a,a) - \frac12$; (c) if $d+2$ does not divide $n\,\tau(G)$, where $\tau(G)$ is the number of spanning trees, then $d + 2 \notin \spec L(G)$ and (a) applies.
+\end{proposition}
+
+\begin{proof}
+Put $R = E_d - f f^\top$. By Lemma~\ref{lem:twins}, $E'_d = R$, $E'_{d+2} = E_{d+2} + f f^\top$ and all other idempotents are unchanged. Since every eigenvector orthogonal to $f$ has equal $a$- and $b$-entries (Lemma~\ref{lem:twins}(iii)), $R(a,b) = R(a,a) =: r = E_d(a,a) - \frac12$ and $E_{d+2}(a,b) = E_{d+2}(a,a) =: e \ge 0$; moreover $r \ge 0$ because $f f^\top \le E_d$, so $E_d(a,a) \ge f_a^2 = \frac12$; while $ff^\top(a,b) = -\frac12$. Only the terms of $\theta = d, d+2$ in $\sum_\theta E_\theta(a,b)^2$ change: before they are $(r - \frac12)^2 + e^2$, after $r^2 + (e - \frac12)^2$, and the difference is $r - e$. For (c), write $\chi_{L}(x) = x\, q(x)$ with $q$ monic with integer coefficients; $\lvert q(0) \rvert$ is the product of the non-zero eigenvalues, which equals $n\,\tau(G)$ by the matrix-tree theorem. An integer root of a monic integer polynomial divides its constant term, so a positive integer eigenvalue of $L$ divides $n\,\tau(G)$.
+\end{proof}
+
+\begin{corollary}[twin leaves in trees]\label{cor:twinleaves}
+Let $a, b$ be leaves of a tree $T$ on $n$ vertices with a common neighbour. Then $\Delta_L = (E_1(a,a) - \frac12) - E_3(a,a)$. If $3 \nmid n$, then $ab$ is never an AMB chord for $L$, and it is a tie if and only if $E_1(a,a) = \frac12$. If $3 \mid n$, then $ab$ is an AMB chord if and only if $E_3(a,a) > E_1(a,a) - \frac12$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:twins} with $d = 1$ and $\tau(T) = 1$: if $3 \nmid n$ then $3 \notin \spec L(T)$.
+\end{proof}
+
+\begin{remark}
+Grone, Merris and Sunder \citep[Thm.~2.1]{GroneMerrisSunder1990} prove more for trees: if $\lambda > 1$ is an integer Laplacian eigenvalue of a tree on $n$ vertices with eigenvector $z$, then $\lambda \mid n$, $\lambda$ is simple, and no coordinate of $z$ is zero. Hence, if $3 \in \spec L(T)$, then $E_3(a,a) = z_a^2 / \lVert z \rVert^2 > 0$ for every twin leaf $a$, and the leaf equation gives $z_w = -2 z_a$ at the common neighbour $w$. The criterion of Corollary~\ref{cor:twinleaves} does not depend on these facts, and ``$3 \in \spec L(T)$'' alone does not force an AMB chord: at $n = 12$, $131$ of the $157$ twin-leaf chords in trees with $3 \in \spec L(T)$ are AMB chords.
+\end{remark}
+
+In the census (exact recomputation of all twin-leaf chords with Corollary~\ref{cor:twinleaves}), the $L$-AMB twin-leaf chords occur only for $n \in \{3, 6, 9, 12\}$ ($1$, $3$, $16$, $131$ chords) among $3 \le n \le 14$ ($8{,}908$ twin-leaf chords for $4 \le n \le 13$ and $13{,}285$ at $n = 14$), in agreement with the floating-point census. Proposition~\ref{prop:twins} was also checked exactly on all $6{,}258$ twin chords of connected graphs with $n \le 8$. Table~\ref{tab:examples} lists small exact cases; $S(\ell_1, \dots, \ell_k)$ denotes the spider with legs of lengths $\ell_i$.
+
+\begin{table}[!htbp]
+\centering
+\caption{Small exact examples for $H = L$: twin arms of length $m$ at a common vertex ($m = 1$: twin leaves), chord joining their ends. Generated from \texttt{makale/ornekler.json} (\texttt{scripts/makale\_ornekler.py}) and \texttt{data/families\_exact.json}.}
+\label{tab:examples}
+\small
+\input{tab_examples.tex}
+\end{table}
+
+\subsection{Twin arms}
+
+Let $w$ be a vertex of a connected graph $G$ and $m \ge 1$. Suppose that $G$ contains two paths $w\,x_m \cdots x_1$ and $w\,y_m \cdots y_1$, disjoint except at $w$, such that $u = x_1$ and $v = y_1$ are leaves and $x_i, y_i$ have degree $2$ for $2 \le i \le m$. We call $u, v$ the ends of \emph{twin arms} of length $m$; for $m = 1$ they are twin leaves. Let $N = 2m + 1$ and $\lambda_k = 2 - 2\cos(k\pi/N)$ for $1 \le k \le 2m$ (the non-zero Laplacian eigenvalues of $P_N$). The involution $\sigma$ exchanging $x_i$ and $y_i$ ($1 \le i \le m$) and fixing all other vertices is an automorphism of $G$ and of $G + uv$. For a real $\theta$ let $E^+_\theta$ be the projection onto the $\sigma$-symmetric vectors of the $\theta$-eigenspace of $L(G)$, and $s(\theta) = E^+_\theta(u,u) = \frac12\big(E_\theta(u,u) + E_\theta(u,v)\big)$.
+
+\begin{theorem}[twin arms]\label{thm:arms}
+In this situation
+\[
+  \Delta_L(G; uv) = \frac4N \Big( \sum_{k \text{ odd}} s(\lambda_k) \cos^2\frac{k\pi}{2N} - \sum_{k \text{ even}} s(\lambda_k) \sin^2\frac{k\pi}{2N} \Big), \qquad 1 \le k \le 2m .
+\]
+In particular, a sufficient condition for $uv$ to be an $L$-tie is that $s(\lambda_k) = 0$ for all $1 \le k \le 2m$.
+\end{theorem}
+
+\begin{proof}
+The splitting below is the symmetric/antisymmetric block decomposition of \citep[Lemmas~1--2, Theorem~2]{OjhaMonterdePal2027} for the involution $\sigma$. Let $V^\pm$ be the $\sigma$-even and $\sigma$-odd vectors. Both $L = L(G)$ and $L' = L(G + uv) = L + 2 f_1 f_1^\top$, $f_1 = (e_u - e_v)/\sqrt2$, preserve $V^+$ and $V^-$, and they coincide on $V^+$. The space $V^-$ has orthonormal basis $f_i = (e_{x_i} - e_{y_i})/\sqrt2$, $1 \le i \le m$, since $\sigma$-odd vectors vanish at fixed vertices. In this basis $L|_{V^-} = B := 2I - A_m - E_{11}$ and $L'|_{V^-} = B' := 2I - A_m + E_{11}$, where $A_m$ is the adjacency matrix of the path on $m$ vertices and $E_{11}$ the matrix unit (the vertex $w$ does not contribute because odd vectors vanish there). With $D = \mathrm{diag}(1, -1, 1, \dots)$ we have $D A_m D = -A_m$ and $D E_{11} D = E_{11}$, hence $D B' D = 4I - B$, and $D f_1 = f_1$. So the eigenvalues of $B'$ are $4 - \theta$ for the eigenvalues $\theta$ of $B$, with the same weights $\langle f_1, P f_1\rangle$ on the corresponding spectral projections $P$.
+
+The matrix $B$ is also the restriction of $L(P_N)$ to the vectors that are odd under the reversal of $P_N$ (take $w$ as the middle vertex). The eigenvectors $\psi_k(x) = \sqrt{2/N}\cos(\pi k (x - \frac12)/N)$ of $L(P_N)$ with $k$ odd vanish at the middle vertex and are odd, so $\spec B = \{\lambda_k : k \text{ odd}\}$ (simple) and the weight of $f_1$ on $\lambda_k$ is $2\psi_k(1)^2 = \frac4N \cos^2\frac{k\pi}{2N}$ (here $f_1$ corresponds to $(e_1 - e_N)/\sqrt2$ in $P_N$, so $\langle f_1, \psi_k\rangle = \sqrt2\,\psi_k(1)$). Since $4 - \lambda_k = 2 + 2\cos(k\pi/N) = \lambda_{N-k}$ and $N - k$ is even, $\spec B' = \{\lambda_j : j \text{ even}\}$ with weight $\frac4N\cos^2\frac{(N-j)\pi}{2N} = \frac4N \sin^2\frac{j\pi}{2N}$ on $\lambda_j$.
+
+For every $\theta$, $E_\theta = E^+_\theta + E^-_\theta$. Vectors in $V^+$ have equal $u$- and $v$-entries, vectors in $V^-$ opposite ones, and the $V^-$-component of $e_u$ is $f_1/\sqrt2$. Hence $E_\theta(u,v) = s(\theta) - t(\theta)$ with $t(\theta) = E^-_\theta(u,u) = \frac12 \langle f_1, E^-_\theta f_1\rangle$, and likewise after the addition with the same $s$ and $t'(\theta) = \frac12\langle f_1, E'^-_\theta f_1\rangle$. Thus $\Mh_G(u,v) = \sum_\theta (s - t)^2$ and $\Mh_{G+uv}(u,v) = \sum_\theta (s - t')^2$. The multisets of non-zero values of $t$ and $t'$ coincide, so $\sum t^2 = \sum t'^2$ and $\Delta = 2 \sum_\theta s(\theta)\big(t(\theta) - t'(\theta)\big)$. Since $\spec B \cap \spec B' = \emptyset$ (odd versus even $k$), for each $\theta$ at most one of $t(\theta)$, $t'(\theta)$ is non-zero; with $t(\lambda_k) = \frac2N\cos^2\frac{k\pi}{2N}$ for odd $k$ and $t'(\lambda_j) = \frac2N\sin^2\frac{j\pi}{2N}$ for even $j$ this is the stated formula.
+\end{proof}
+
+\begin{corollary}\label{cor:arms}
+(i) For $m = 1$, Theorem~\ref{thm:arms} reads $\Delta_L = s(1) - s(3) = (E_1(u,u) - \frac12) - E_3(u,u)$, i.e.\ Corollary~\ref{cor:twinleaves}. (ii) For $G = P_{2m+1}$ with $w$ its middle vertex, $s(\lambda_j) = \frac2N \cos^2\frac{j\pi}{2N}$ for even $j$ and $0$ for odd $j$, and $\Delta_L = -\frac2{N^2}\sum_{i=1}^m \sin^2\frac{2\pi i}{N} = -\frac1{2N}$, in agreement with Example~\ref{ex:paths}.
+\end{corollary}
+
+\begin{proof}
+(i) Here $N = 3$, $\lambda_1 = 1$, $\lambda_2 = 3$, both weights equal $1$, $E^-_1 = f_1 f_1^\top$ so $s(1) = E_1(u,u) - \frac12$, and $V^-$ carries no eigenvalue $3$, so $s(3) = E_3(u,u)$. (ii) The symmetric eigenvectors of $P_N$ are the $\psi_j$ with even $j$, and $\lambda_0 = 0$ is not among $\lambda_1, \dots, \lambda_{2m}$; use $2\cos y \sin y = \sin 2y$ and $\sum_{i=1}^m \sin^2(2\pi i/N) = N/4$ for odd $N$.
+\end{proof}
+
+The theorem's formula agrees with the floating-point census on all twin-arm chords of trees with $n \le 14$ to within $6.1 \times 10^{-15}$. A sufficient exact test for the hypothesis of the tie criterion is $\gcd(\chi_{\mathrm{sym}}, \chi_B\, \chi_{4I - B}) = 1$, where $\chi_{\mathrm{sym}} = \chi_{L(G)}/\chi_B$; as a consistency check, every twin-arm chord of a tree with $n \le 14$ that passes this test is a tie in the census. Many ties fail the test (e.g.\ $865$ of the $1{,}317$ ties at $n = 13$), so it is not necessary; for those, $s(\lambda_k) = 0$ holds because the relevant eigenvectors vanish at $u$, as the exact check of Observation~\ref{obs:ties} shows. Besides the end chord of $P_{2m+1}$ for every odd $n$ (Corollary~\ref{cor:arms}(ii)), twin-arm chords with $m \ge 2$ are AMB chords in the following cases for $n \le 14$: four with $m = 2$ at $n = 10$, two with $m = 4$ at $n = 12$, six with $m = 3$ at $n = 14$; by the theorem this requires $s(\lambda_k) > 0$ for some even $k$.
+
+\subsection{The adjacency matrix}
+
+For $H = A$ there is no analogue of Lemma~\ref{lem:twins}: $A(G + ab) = A + g g^\top - f f^\top$ with $g = (e_a + e_b)/\sqrt2$; $f$ remains an eigenvector (eigenvalue $0 \to -1$ for non-adjacent twins), but $g$ is in general not an eigenvector of $A$, and the whole $\sigma$-symmetric sector changes. Accordingly twin-leaf chords can be AMB chords for $A$ in trees with $3 \nmid n$ (none for $n \in \{4, 5\}$, two at $n = 7$, three at $n = 8$, by exact computation, \texttt{scripts/ikiz\_yaprak\_A.py}; at $n = 3$ the chord of $P_3$ is one for both $A$ and $L$), and the five $A$-ties of Observation~\ref{obs:ties} are not explained by any mechanism we know.
+
+\section{Comparison with other labels}\label{sec:compare}
+
+\paragraph{Classical Braess labels.} Table~\ref{tab:assoc} gives the $\varphi$ coefficients of the $2 \times 2$ tables between labels on the same chords. The $A$- and $L$-AMB labels are strongly but not completely aligned ($\varphi = \PhiALpooled$ pooled over $3 \le n \le 15$); the association with the synchronizability label ($\PhiAsyncpooled$ for $A$, $\PhiLsyncpooled$ for $L$) and with the Kemeny label ($\PhiAKempooled$, $\PhiLKempooled$) is weak and positive in trees, and the Kemeny association is slightly negative in graphs with $n \le 8$. The AMB label starts at $n = 3$, the synchronizability label in trees at $n = 7$ (Table~\ref{tab:trees}).
+
+\begin{table}[!htbp]
+\centering
+\caption{$\varphi$ coefficients between labels on tree chords ($n = 10, \dots, 15$ and pooled), pooled odds ratios (OR), and pooled $\varphi$ for graphs with $n \le 8$. ``A'', ``L'': AMB label for $H = A, L$.}
+\label{tab:assoc}
+\small
+\input{tab_assoc.tex}
+\end{table}
+
+\paragraph{Trapped transport efficiency.} In the model of Razzoli, Paris and Bordone \citep{RazzoliParisBordone2021}, a trap at $w$ is added through $H_0 - i\kappa\lvert w\rangle\langle w\rvert$ with $H_0 = L$, and the efficiency is $\eta = 2\kappa \int_0^\infty \langle w \vert \rho(t) \vert w\rangle\,dt$. In the ideal case $\eta$ equals the squared norm of the projection of the initial state onto the cyclic subspace generated by $\lvert w\rangle$ \citep{RazzoliParisBordone2021}, so it does not depend on $\kappa > 0$, and $\eta(u \to w) = \sum_{k : E_k(w,w) > 0} E_k(u,w)^2 / E_k(w,w)$. We computed $\eta$ before and after each chord in trees with $n \le 10$ (\EtaChords{} chords) for both choices of start and trap among the ends of the chord, in floating point only, by two methods (the formula above and an explicit orthonormal basis of the cyclic subspace), which agree to within \EtaMaxDiff{} for all $n \le 10$. Since $\eta$ is not symmetric in start and trap, but which end of a chord is called $u$ depends only on the vertex numbering of the generator, we do not distinguish the two directions: Table~\ref{tab:eta} counts all \EtaPairs{} ordered pairs (start, trap) in one pool, and the two symmetric combinations ``$\eta$ drops in at least one direction'' and ``$\eta$ drops in both directions''. A change of absolute value at most $10^{-9}$ counts as ``no drop'', as for the AMB label; such ties are frequent (\EtaTiesOrdL{} of the \EtaPairs{} ordered pairs for $H_0 = L$) and are not decided exactly. We also report the same construction with $H_0 = A$, which is not part of \citep{RazzoliParisBordone2021}. The association with the AMB labels is weak to moderate: $\varphi$ lies between \EtaPhiMin{} and \EtaPhiMax{} with ties counted as no drop, and between \EtaPhiMinNT{} and \EtaPhiMaxNT{} if the pairs or chords whose label depends on a tie are left out ($\varphi^*$). All these values exceed the pooled $\varphi$ with the classical labels in Table~\ref{tab:assoc} (at most \PhiLKempooled{}, pooled over a larger range of $n$), but the labels are far from identical: at $n = 10$, of the \EtaTenEither{} chords at which $\eta$ drops in at least one direction for $H_0 = L$, \EtaTenEitherA{} are $A$-AMB and \EtaTenEitherL{} are $L$-AMB chords.
+
+\begin{table}[!htbp]
+\centering
+\caption{Trees with $3 \le n \le 10$: trapped efficiency $\eta$ and the AMB labels. ``ordered pairs'': both choices of (start, trap) for every chord, pooled; ``$\ge 1$ direction'' / ``both directions'': chords at which $\eta$ drops in at least one / in both directions. ``$\eta$ drops'': decrease by more than $10^{-9}$; ``no drop'' includes the ties; (ties): ordered pairs, resp.\ no-drop chords with a tied direction, whose change is at most $10^{-9}$ in absolute value. $\varphi$: ties counted as no drop; $\varphi^*$: pairs or chords whose label would change if a tie were resolved either way are left out. Generated by \texttt{scripts/makale\_tablolar.py} from \texttt{data/eta\_counts.json} (\texttt{scripts/eta\_trap.py}).}
+\label{tab:eta}
+\small
+\resizebox{\linewidth}{!}{\input{tab_eta.tex}}
+\end{table}
+
+\section{Limitations and open questions}\label{sec:limits}
+
+\emph{Precision.} Signs outside the tie band rest on floating point supported by non-rigorous checks for trees with $10 \le n \le 15$ (Section~\ref{sec:method}); for graphs with $n = 7, 8$ they are floating-point results without these checks. The efficiency $\eta$ is computed in floating point only, and its ties ($\lvert\Delta\eta\rvert \le 10^{-9}$) are not decided exactly.
+
+\emph{Literature.} The scan behind our ``to our knowledge'' statement was limited (footnote in Section~1). Splitting into $\sigma$-symmetric and $\sigma$-antisymmetric parts under an involution is a standard tool in the state-transfer literature (see e.g.\ \citep{CoutinhoLiu2015,KemptonLippnerYau2017,Monterde2022}); in particular, the block decomposition in the proof of Theorem~\ref{thm:arms} is that of Ojha, Monterde and Pal \citep{OjhaMonterdePal2027}, who use it, together with added edges, for (pair) perfect state transfer, not for $\Mh$. The reflection $\theta \mapsto 4 - \theta$ in Theorem~\ref{thm:arms} is the usual sign change for a bipartite block applied to the path block. We have not found the resulting twin-arm formula for $\Mh$ in the literature, but the technique itself is known. State transfer in particular families of trees is well studied (e.g.\ double subdivided stars \citep{MohapatraPal2025}); we found no work there on the average mixing entry after an edge addition. The open problems on $\Mh$ collected by Coutinho and Guo \citep{CoutinhoGuo2024} concern rank, positivity and other time averages, not edge additions. Two unrefereed records posted one day before this preprint \citep{HePath2026,HeDoubleStar2026} give counterexamples to extremal statements about the trace of the Laplacian average mixing matrix (the path as minimiser, a question raised in \citep{MohanTamonXuZhan2026}, and the most unbalanced double star as maximiser); they compare different graphs of the same order and do not consider the effect of adding an edge.
+
+\emph{Monotonicity.} Write $M \succeq M'$ if $M - M'$ is positive semidefinite. Godsil, Guo and Sobchuk show that if every spectral idempotent of $L(Y)$ is a sum of spectral idempotents of $L(X)$, then $\Mh_L(Y) \succeq \Mh_L(X)$ \citep[Lemma~4.1]{GodsilGuoSobchuk2023}: merging idempotents makes $\Mh$ larger, because $(E + F)^{\circ 2} = E^{\circ 2} + F^{\circ 2} + 2\,E \circ F$ and $E \circ F \succeq 0$ by the Schur product theorem. A Loewner inequality controls the diagonal entries and the quadratic forms of $\Mh$; it constrains an off-diagonal entry only through the $2 \times 2$ principal minors and does not determine the sign of its change, so it says nothing directly about the sign of $\Delta$. For example, the idempotents of $L(K_3)$ are $E_0$ and $E_1 + E_3$, where $E_0, E_1, E_3$ are those of $L(P_3)$; the lemma gives $\Mh_L(K_3) \succeq \Mh_L(P_3)$, and indeed $\Mh_L(K_3) - \Mh_L(P_3) = 2\,E_1 \circ E_3 = \frac16 (e_u - e_v)(e_u - e_v)^\top$ for the ends $u, v$ of $P_3$, yet $\Mh_L(u,v)$ drops from $\frac{7}{18}$ to $\frac29$, so the closing chord is an AMB chord. Conversely, for non-adjacent twins with $d + 2 \notin \spec L(G)$ every idempotent of $L(G)$ is a sum of idempotents of $L(G + ab)$ ($E_d = E'_d + E'_{d+2}$ in the proof of Proposition~\ref{prop:twins}), so $\Mh_L(G + ab) \preceq \Mh_L(G)$, while $\Delta_L = E_d(a,a) - \frac12 \ge 0$; for two leaves of $K_{1,3}$, $\Mh_L(G) - \Mh_L(G + ab) = \frac16 (e_a - e_b)(e_a - e_b)^\top$ and $\Delta_L = \frac16$ (both examples checked exactly, \texttt{scripts/hakem/ggs\_lemma41\_ornek.py}). Thus Lemma~4.1 yields no conclusion about AMB chords.
+
+\emph{Physical meaning.} $\Mh$ is an infinite-time (uniform Ces\`aro) average; finite time windows and other time distributions \citep{BaptistaCoutinhoMarques2024} are not considered. The Braess-type effects in conductance, scattering and metric quantum graphs cited in Section~1 concern different quantities, and we make no claim about them.
+
+\begin{question}
+What is the mechanism of the five $A$-ties of Observation~\ref{obs:ties}? All of them join vertices at odd distance, so the chord closes an even cycle and the graph stays bipartite.
+\end{question}
+
+\begin{question}
+Does the fraction of AMB chords among all tree chords tend to $0$ or to a positive limit as $n \to \infty$? (For $A$ it is $0.0987$, $0.0929$, $0.0880$ at $n = 13, 14, 15$.)
+\end{question}
+
+\begin{question}
+Is it true that the fraction of trees on $n$ vertices with at least one AMB chord tends to $1$, for $A$ and for $L$? The data ($0.950$, $0.967$, $0.978$ for $A$ at $n = 13, 14, 15$) are consistent with this, but we have no argument.
+\end{question}
+
+\section*{Data and code}
+\begingroup\sloppy
+
+All files are in the directory \texttt{amb\_chords/} of the code-and-data archive: \texttt{scripts/qbraess.py} (census; one CSV row per chord in \texttt{data/trees\_nXX.csv.gz}, \texttt{data/graphs\_nXX.csv.gz}), \texttt{scripts/analyze.py} (aggregation into \texttt{data/tables\_*.json}), \texttt{scripts/eta\_trap.py} (trapped efficiency, both methods for all $n \le 10$, \texttt{data/eta\_counts.json}), \texttt{scripts/hakem/} (exact checks of Example~\ref{ex:paths}, Propositions~\ref{prop:star}, \ref{prop:twins}, Theorem~\ref{thm:arms}, and the certificate of Section~\ref{sec:method}), \texttt{scripts/hakem/kesinlik\_n14\_15.py} (checks of Table~\ref{tab:cert} for $n = 14, 15$), \texttt{scripts/hakem/ggs\_lemma41\_ornek.py} (the two examples of the Monotonicity paragraph), \texttt{scripts/esitlik\_ikizkol\_n15.py} (twin-arm classification of the $L$-ties at $n = 15$), \texttt{scripts/ikiz\_yaprak\_A.py}, \texttt{scripts/yildiz\_kapali\_form.py}, \texttt{makale/hakem\_makale\_betikleri/tie\_mech.py} (exact tie mechanism, Observation~\ref{obs:ties}), \texttt{scripts/makale\_ornekler.py} (Table~\ref{tab:examples}) and \texttt{scripts/makale\_tablolar.py}, which writes every table of this paper from the data files. Dependencies: nauty, numpy, networkx, python-flint. The trees with $n = 14, 15$ and their precision checks were computed on a cloud CPU instance with the same scripts. Data and code are archived with this preprint on Zenodo (\href{https://doi.org/10.5281/zenodo.24736200}{doi:10.5281/zenodo.24736200}).\par\endgroup
+
+\section*{Author's role and use of AI systems}
+
+The author initiated and directed this project, set its goals, built and supervises the workflow of AI systems in which it was carried out (Claude), and is responsible for the content and for the decision to release it. Within that workflow the AI systems contributed substantially to the search for statements and arguments, to writing and running the programs, and to drafting the text.
+
+\paragraph{Scope of verification.}
+\begin{itemize}
+  \item Example~\ref{ex:paths}: path and cycle values taken from Godsil \citep{Godsil2013} (Lemma~4.3, Theorem~5.3, Lemma~6.1 of the arXiv version, read by us); all four closed values recomputed exactly for $3 \le n \le 14$, and by an independent referee pass for $3 \le n \le 16$.
+  \item Proposition~\ref{prop:star}: proof checked by two independent AI referee passes; values checked exactly for $2 \le k \le 14$. The closed form in the subsequent remark rests on a computer-algebra evaluation over $\mathbb{Q}(k)$ and was checked exactly for $3 \le k \le 80$.
+  \item Lemma~\ref{lem:twins}, Proposition~\ref{prop:twins}, Corollary~\ref{cor:twinleaves}: the mechanism is known \citep{CoutinhoLiu2015,Pal2022,GroneMerris1994}; proofs checked by the referee passes; exact verification on all twin chords of graphs with $n \le 8$, all twin-leaf chords of trees with $n \le 14$, and (independently) all twin-leaf chords of trees with $n \le 9$.
+  \item Theorem~\ref{thm:arms}: proof checked by the referee passes; the formula holds with exact equality on all $327$ twin-arm chords of trees with $n \le 9$ (independent referee script) and agrees numerically ($\le 6.1 \times 10^{-15}$) with the census on all twin-arm chords of trees with $n \le 14$.
+  \item Observation~\ref{obs:ties}: the structural twin-arm classification and the exact check $s(\lambda_k) = 0$ for all $k$ cover all $\TiesLtotal$ $L$-ties of trees with $n \le 15$.
+  \item Census counts: recounted independently from the per-chord files by a referee script; the synchronizability counts coincide with an independent earlier census \citep{AlbayrakSync2026}; tree numbers agree with OEIS A000055. Ties are exact. For $n \le 9$ every sign is exact (and was recomputed exactly by the referee); for $10 \le n \le 15$ (trees) the classification is floating point supported by a per-chord first-order error bound, an exact count of distinct eigenvalues and an exact sample (Table~\ref{tab:cert}). This is not fully rigorous: the LAPACK backward-error constant and the first-order perturbation bound are assumed, and the sample is not exhaustive. The margin narrows at $n = 15$ for $L$ (smallest eigenvalue gap \CertGapFifteenL{}); $n = 16$ would need exact arithmetic outside the band as well.
+  \item Not verified: the precision checks for graphs with $n = 7, 8$; any exact version of the $\eta$ computation (floating point only, two methods agreeing to within \EtaMaxDiff{} for all $n \le 10$; the $\eta$ ties are not decided exactly; not recomputed by the referee). No result is formally verified (no proof assistant), and no human expert other than the author has reviewed the paper.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

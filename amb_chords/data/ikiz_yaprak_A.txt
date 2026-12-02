@@ -1,0 +1,5 @@
+n=4 twin-leaf chords=3 AMB_A=0 tie_A=0 up_A=3
+n=5 twin-leaf chords=7 AMB_A=0 tie_A=0 up_A=7
+n=6 twin-leaf chords=16 AMB_A=0 tie_A=0 up_A=16
+n=7 twin-leaf chords=33 AMB_A=2 tie_A=0 up_A=31
+n=8 twin-leaf chords=74 AMB_A=3 tie_A=0 up_A=71

@@ -1,0 +1,14 @@
+n=14: parca 48/48, agac=3159
+n=14 H=A: kume_sayisi_uyumsuzlugu=0 min_bosluk=1.932e-03 maks_yayilma=6.0e-15 maks_sinir(p=n)=1.67e-11 kiris=246402 bant_disi=246402 en_kucuk_bant_disi|D|=8.556e-07 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan bant disi kiris: en_kucuk(parca basina 60)=2880 uyumsuz=0; rastgele=1920 uyumsuz=0; sertifikasiz(p=n^2)=0 uyumsuz=0
+   bant ici (|D|<=1e-9) kiris=0: kesin D == 0 olan=0, kesin D != 0 olan=0, tabloda isareti 0 olmayan=0
+n=14 H=L: kume_sayisi_uyumsuzlugu=0 min_bosluk=4.152e-04 maks_yayilma=8.9e-15 maks_sinir(p=n)=1.91e-10 kiris=246402 bant_disi=243001 en_kucuk_bant_disi|D|=2.846e-07 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan bant disi kiris: en_kucuk(parca basina 60)=2880 uyumsuz=0; rastgele=1920 uyumsuz=0; sertifikasiz(p=n^2)=0 uyumsuz=0
+   bant ici (|D|<=1e-9) kiris=3401: kesin D == 0 olan=3401, kesin D != 0 olan=0, tabloda isareti 0 olmayan=0
+n=15: parca 96/96, agac=7741
+n=15 H=A: kume_sayisi_uyumsuzlugu=0 min_bosluk=6.386e-04 maks_yayilma=6.6e-15 maks_sinir(p=n)=4.77e-11 kiris=704431 bant_disi=704431 en_kucuk_bant_disi|D|=1.716e-07 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan bant disi kiris: en_kucuk(parca basina 60)=5760 uyumsuz=0; rastgele=3840 uyumsuz=0; sertifikasiz(p=n^2)=0 uyumsuz=0
+   bant ici (|D|<=1e-9) kiris=0: kesin D == 0 olan=0, kesin D != 0 olan=0, tabloda isareti 0 olmayan=0
+n=15 H=L: kume_sayisi_uyumsuzlugu=0 min_bosluk=8.226e-05 maks_yayilma=9.8e-15 maks_sinir(p=n)=1.02e-09 kiris=704431 bant_disi=696882 en_kucuk_bant_disi|D|=1.873e-08 sertifikasiz(p=n)=0 sertifikasiz(p=n^2)=0
+   kesin sinanan bant disi kiris: en_kucuk(parca basina 60)=5760 uyumsuz=0; rastgele=3840 uyumsuz=0; sertifikasiz(p=n^2)=0 uyumsuz=0
+   bant ici (|D|<=1e-9) kiris=7549: kesin D == 0 olan=7549, kesin D != 0 olan=0, tabloda isareti 0 olmayan=0

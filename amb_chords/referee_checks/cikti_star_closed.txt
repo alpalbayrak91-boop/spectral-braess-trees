@@ -1,0 +1,1 @@
+closed form fails for k in [] ; val(3)= 13/37 val(14)= 2215/5178

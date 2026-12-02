@@ -1,0 +1,149 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libcliquer1 libnauty-2.8.8
+Suggested packages:
+  nauty-doc
+The following NEW packages will be installed:
+  libcliquer1 libnauty-2.8.8 nauty
+0 upgraded, 3 newly installed, 0 to remove and 0 not upgraded.
+Need to get 1,591 kB of archives.
+After this operation, 7,732 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 libcliquer1 amd64 1.21-3build1 [32.7 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble/universe amd64 libnauty-2.8.8 amd64 2.8.8+ds-5 [785 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 nauty amd64 2.8.8+ds-5 [774 kB]
+Fetched 1,591 kB in 0s (17.1 MB/s)
+Selecting previously unselected package libcliquer1.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 122813 files and directories currently installed.)
+Preparing to unpack .../libcliquer1_1.21-3build1_amd64.deb ...
+Unpacking libcliquer1 (1.21-3build1) ...
+Selecting previously unselected package libnauty-2.8.8:amd64.
+Preparing to unpack .../libnauty-2.8.8_2.8.8+ds-5_amd64.deb ...
+Unpacking libnauty-2.8.8:amd64 (2.8.8+ds-5) ...
+Selecting previously unselected package nauty.
+Preparing to unpack .../nauty_2.8.8+ds-5_amd64.deb ...
+Unpacking nauty (2.8.8+ds-5) ...
+Setting up libcliquer1 (1.21-3build1) ...
+Setting up libnauty-2.8.8:amd64 (2.8.8+ds-5) ...
+Setting up nauty (2.8.8+ds-5) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link
+
+/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link
+
+00:21:50 cpu=2 NMIN=14 NMAX=15 parts={14: 24, 15: 64}
+00:21:59 PARCA n=14 0/24 tamam kiris=5460 QB_A=532 QB_L=508 band=48 sure=9s [1/88] gecen=9s
+00:22:04 PARCA n=14 1/24 tamam kiris=9360 QB_A=1032 QB_L=936 band=200 sure=13s [2/88] gecen=13s
+00:22:08 PARCA n=14 2/24 tamam kiris=7800 QB_A=882 QB_L=803 band=105 sure=9s [3/88] gecen=18s
+00:22:14 PARCA n=14 3/24 tamam kiris=8502 QB_A=962 QB_L=906 band=163 sure=11s [4/88] gecen=24s
+00:22:18 PARCA n=14 4/24 tamam kiris=9906 QB_A=829 QB_L=712 band=158 sure=10s [5/88] gecen=28s
+00:22:30 PARCA n=14 5/24 tamam kiris=14742 QB_A=1452 QB_L=1258 band=188 sure=15s [6/88] gecen=40s
+00:22:30 PARCA n=14 6/24 tamam kiris=10530 QB_A=1216 QB_L=1055 band=133 sure=12s [7/88] gecen=40s
+00:22:40 PARCA n=14 7/24 tamam kiris=9360 QB_A=1029 QB_L=895 band=93 sure=10s [8/88] gecen=50s
+00:22:43 PARCA n=14 8/24 tamam kiris=11778 QB_A=1192 QB_L=1081 band=149 sure=13s [9/88] gecen=52s
+00:22:52 PARCA n=14 9/24 tamam kiris=10218 QB_A=898 QB_L=892 band=152 sure=12s [10/88] gecen=61s
+00:22:56 PARCA n=14 10/24 tamam kiris=12870 QB_A=1245 QB_L=1300 band=162 sure=14s [11/88] gecen=66s
+00:23:01 PARCA n=14 11/24 tamam kiris=9984 QB_A=835 QB_L=713 band=128 sure=10s [12/88] gecen=71s
+00:23:09 PARCA n=14 12/24 tamam kiris=12792 QB_A=1055 QB_L=1021 band=106 sure=12s [13/88] gecen=78s
+00:23:12 PARCA n=14 13/24 tamam kiris=9516 QB_A=862 QB_L=769 band=165 sure=11s [14/88] gecen=82s
+00:23:19 PARCA n=14 14/24 tamam kiris=8970 QB_A=710 QB_L=681 band=127 sure=10s [15/88] gecen=89s
+00:23:28 PARCA n=14 15/24 tamam kiris=14196 QB_A=1347 QB_L=1283 band=203 sure=16s [16/88] gecen=97s
+00:23:28 PARCA n=14 16/24 tamam kiris=8190 QB_A=709 QB_L=672 band=102 sure=8s [17/88] gecen=97s
+00:23:41 PARCA n=14 17/24 tamam kiris=12090 QB_A=842 QB_L=829 band=202 sure=14s [18/88] gecen=111s
+00:23:41 PARCA n=14 18/24 tamam kiris=7332 QB_A=542 QB_L=606 band=86 sure=9s [19/88] gecen=111s
+00:23:48 PARCA n=14 19/24 tamam kiris=10218 QB_A=793 QB_L=816 band=143 sure=12s [20/88] gecen=118s
+00:23:52 PARCA n=14 20/24 tamam kiris=9126 QB_A=790 QB_L=810 band=121 sure=11s [21/88] gecen=121s
+00:23:58 PARCA n=14 21/24 tamam kiris=8970 QB_A=869 QB_L=859 band=133 sure=10s [22/88] gecen=128s
+00:24:04 PARCA n=14 22/24 tamam kiris=11622 QB_A=1122 QB_L=996 band=155 sure=13s [23/88] gecen=134s
+00:24:13 PARCA n=14 23/24 tamam kiris=12870 QB_A=1147 QB_L=1045 band=179 sure=15s [24/88] gecen=142s
+00:24:18 PARCA n=15 0/64 tamam kiris=12012 QB_A=1090 QB_L=1218 band=110 sure=14s [25/88] gecen=148s
+00:24:32 PARCA n=15 1/64 tamam kiris=18018 QB_A=1308 QB_L=1177 band=138 sure=20s [26/88] gecen=162s
+00:24:40 PARCA n=15 2/64 tamam kiris=19292 QB_A=1418 QB_L=1433 band=185 sure=22s [27/88] gecen=170s
+00:24:47 PARCA n=15 3/64 tamam kiris=11739 QB_A=885 QB_L=854 band=132 sure=14s [28/88] gecen=176s
+00:24:51 PARCA n=15 4/64 tamam kiris=9555 QB_A=875 QB_L=786 band=111 sure=11s [29/88] gecen=181s
+00:25:04 PARCA n=15 5/64 tamam kiris=14651 QB_A=1149 QB_L=998 band=151 sure=17s [30/88] gecen=193s
+00:25:04 PARCA n=15 6/64 tamam kiris=8099 QB_A=512 QB_L=505 band=88 sure=10s [31/88] gecen=193s
+00:25:13 PARCA n=15 7/64 tamam kiris=9100 QB_A=626 QB_L=600 band=87 sure=11s [32/88] gecen=203s
+00:25:13 PARCA n=15 8/64 tamam kiris=6643 QB_A=570 QB_L=645 band=82 sure=9s [33/88] gecen=203s
+00:25:26 PARCA n=15 9/64 tamam kiris=11375 QB_A=874 QB_L=773 band=132 sure=14s [34/88] gecen=216s
+00:25:26 PARCA n=15 10/64 tamam kiris=9464 QB_A=793 QB_L=856 band=103 sure=12s [35/88] gecen=216s
+00:25:42 PARCA n=15 11/64 tamam kiris=14651 QB_A=1171 QB_L=967 band=186 sure=18s [36/88] gecen=232s
+00:25:52 PARCA n=15 12/64 tamam kiris=22113 QB_A=1933 QB_L=1678 band=217 sure=25s [37/88] gecen=241s
+00:25:55 PARCA n=15 13/64 tamam kiris=10738 QB_A=959 QB_L=836 band=92 sure=12s [38/88] gecen=245s
+00:25:59 PARCA n=15 14/64 tamam kiris=7826 QB_A=701 QB_L=608 band=30 sure=7s [39/88] gecen=249s
+00:26:08 PARCA n=15 15/64 tamam kiris=10920 QB_A=956 QB_L=691 band=131 sure=13s [40/88] gecen=258s
+00:26:12 PARCA n=15 16/64 tamam kiris=10192 QB_A=1059 QB_L=946 band=138 sure=13s [41/88] gecen=262s
+00:26:14 PARCA n=15 17/64 tamam kiris=4914 QB_A=520 QB_L=491 band=52 sure=6s [42/88] gecen=264s
+00:26:23 PARCA n=15 18/64 tamam kiris=8463 QB_A=647 QB_L=604 band=93 sure=11s [43/88] gecen=273s
+00:26:25 PARCA n=15 19/64 tamam kiris=8190 QB_A=902 QB_L=939 band=106 sure=11s [44/88] gecen=274s
+00:26:41 PARCA n=15 20/64 tamam kiris=15470 QB_A=1197 QB_L=1048 band=178 sure=18s [45/88] gecen=290s
+00:26:41 PARCA n=15 21/64 tamam kiris=4550 QB_A=460 QB_L=470 band=45 sure=5s [46/88] gecen=290s
+00:26:43 PARCA n=15 22/64 tamam kiris=9464 QB_A=934 QB_L=821 band=174 sure=13s [47/88] gecen=292s
+00:26:52 PARCA n=15 23/64 tamam kiris=8008 QB_A=801 QB_L=835 band=140 sure=11s [48/88] gecen=302s
+00:26:52 PARCA n=15 24/64 tamam kiris=4277 QB_A=450 QB_L=410 band=55 sure=7s [49/88] gecen=302s
+00:27:02 PARCA n=15 25/64 tamam kiris=10283 QB_A=881 QB_L=678 band=144 sure=13s [50/88] gecen=312s
+00:27:04 PARCA n=15 26/64 tamam kiris=10556 QB_A=1078 QB_L=818 band=108 sure=12s [51/88] gecen=314s
+00:27:09 PARCA n=15 27/64 tamam kiris=5824 QB_A=654 QB_L=523 band=69 sure=7s [52/88] gecen=319s
+00:27:09 PARCA n=15 28/64 tamam kiris=2548 QB_A=233 QB_L=208 band=17 sure=3s [53/88] gecen=319s
+00:27:22 PARCA n=15 29/64 tamam kiris=11193 QB_A=1205 QB_L=1282 band=164 sure=14s [54/88] gecen=332s
+00:27:22 PARCA n=15 30/64 tamam kiris=7553 QB_A=875 QB_L=644 band=62 sure=10s [55/88] gecen=332s
+00:27:31 PARCA n=15 31/64 tamam kiris=10283 QB_A=936 QB_L=835 band=101 sure=13s [56/88] gecen=341s
+00:27:31 PARCA n=15 32/64 tamam kiris=7462 QB_A=649 QB_L=610 band=74 sure=10s [57/88] gecen=341s
+00:27:39 PARCA n=15 33/64 tamam kiris=7462 QB_A=622 QB_L=664 band=62 sure=8s [58/88] gecen=349s
+00:27:42 PARCA n=15 34/64 tamam kiris=8372 QB_A=628 QB_L=663 band=146 sure=11s [59/88] gecen=352s
+00:27:58 PARCA n=15 35/64 tamam kiris=17654 QB_A=1664 QB_L=1471 band=84 sure=19s [60/88] gecen=367s
+00:28:12 PARCA n=15 36/64 tamam kiris=25935 QB_A=2528 QB_L=2258 band=282 sure=30s [61/88] gecen=382s
+00:28:14 PARCA n=15 37/64 tamam kiris=14287 QB_A=1396 QB_L=1190 band=106 sure=16s [62/88] gecen=383s
+00:28:36 PARCA n=15 38/64 tamam kiris=19747 QB_A=1487 QB_L=1365 band=290 sure=23s [63/88] gecen=406s
+00:28:36 PARCA n=15 39/64 tamam kiris=7098 QB_A=477 QB_L=580 band=52 sure=7s [64/88] gecen=406s
+00:28:41 PARCA n=15 40/64 tamam kiris=18109 QB_A=1562 QB_L=1451 band=124 sure=20s [65/88] gecen=411s
+00:28:52 PARCA n=15 41/64 tamam kiris=12831 QB_A=1001 QB_L=1058 band=142 sure=16s [66/88] gecen=421s
+00:28:55 PARCA n=15 42/64 tamam kiris=12194 QB_A=1111 QB_L=1136 band=97 sure=14s [67/88] gecen=425s
+00:29:06 PARCA n=15 43/64 tamam kiris=11284 QB_A=1009 QB_L=1050 band=131 sure=14s [68/88] gecen=435s
+00:29:06 PARCA n=15 44/64 tamam kiris=8099 QB_A=662 QB_L=694 band=99 sure=9s [69/88] gecen=435s
+00:29:24 PARCA n=15 45/64 tamam kiris=17290 QB_A=1667 QB_L=1566 band=110 sure=19s [70/88] gecen=453s
+00:29:24 PARCA n=15 46/64 tamam kiris=10556 QB_A=815 QB_L=794 band=139 sure=13s [71/88] gecen=453s
+00:29:30 PARCA n=15 47/64 tamam kiris=9464 QB_A=790 QB_L=828 band=74 sure=11s [72/88] gecen=460s
+00:29:36 PARCA n=15 48/64 tamam kiris=10010 QB_A=872 QB_L=827 band=121 sure=12s [73/88] gecen=465s
+00:29:41 PARCA n=15 49/64 tamam kiris=9464 QB_A=676 QB_L=703 band=67 sure=11s [74/88] gecen=471s
+00:29:48 PARCA n=15 50/64 tamam kiris=11921 QB_A=865 QB_L=744 band=78 sure=12s [75/88] gecen=477s
+00:29:57 PARCA n=15 51/64 tamam kiris=14924 QB_A=1411 QB_L=1351 band=161 sure=17s [76/88] gecen=487s
+00:30:09 PARCA n=15 52/64 tamam kiris=16926 QB_A=1777 QB_L=1458 band=252 sure=21s [77/88] gecen=499s
+00:30:13 PARCA n=15 53/64 tamam kiris=13468 QB_A=1490 QB_L=1530 band=153 sure=16s [78/88] gecen=503s
+00:30:22 PARCA n=15 54/64 tamam kiris=10920 QB_A=1230 QB_L=1213 band=106 sure=13s [79/88] gecen=512s
+00:30:25 PARCA n=15 55/64 tamam kiris=8827 QB_A=796 QB_L=768 band=105 sure=11s [80/88] gecen=515s
+00:30:36 PARCA n=15 56/64 tamam kiris=11375 QB_A=803 QB_L=622 band=134 sure=14s [81/88] gecen=526s
+00:30:37 PARCA n=15 57/64 tamam kiris=9737 QB_A=812 QB_L=861 band=136 sure=13s [82/88] gecen=527s
+00:30:47 PARCA n=15 58/64 tamam kiris=9191 QB_A=835 QB_L=716 band=69 sure=11s [83/88] gecen=537s
+00:30:48 PARCA n=15 59/64 tamam kiris=7280 QB_A=646 QB_L=570 band=106 sure=10s [84/88] gecen=537s
+00:31:04 PARCA n=15 60/64 tamam kiris=13741 QB_A=1217 QB_L=1235 band=185 sure=17s [85/88] gecen=554s
+00:31:04 PARCA n=15 61/64 tamam kiris=6097 QB_A=440 QB_L=390 band=90 sure=7s [86/88] gecen=554s
+00:31:04 PARCA n=15 62/64 tamam kiris=6552 QB_A=504 QB_L=575 band=89 sure=9s [87/88] gecen=554s
+00:31:09 PARCA n=15 63/64 tamam kiris=8190 QB_A=929 QB_L=961 band=64 sure=5s [88/88] gecen=559s
+00:31:09 BITTI eksik_parca=0
