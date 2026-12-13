@@ -1,0 +1,86 @@
+# spectral-braess-trees
+
+> Companion repository for Alp Albayrak's preprints on the synchronizability Braess paradox on trees up to order 17 (including alkane carbon skeletons, Theorem 4.3 interval-arithmetic proofs, and Lean 4.36.0 algebraic certificates) and average-mixing Braess chords in trees up to order 15.
+
+Code and Lean 4 files are licensed under the MIT License (`LICENSE`); manuscripts are licensed under CC BY 4.0.
+
+## Key Files
+
+### Primary Preprint & Census (Order n <= 17)
+- [README.md](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/README.md): Repository overview, software requirements, version 1.1 notes, and license summary.
+- [main.tex](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/main.tex): LaTeX source of *Synchronizability Braess Paradox on Trees: A Computational Census up to Order 17 and Alkane Carbon Skeletons* (v1.1, with compiled [main.pdf](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/main.pdf) and [references.bib](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/references.bib)).
+- [scripts/certify_census.py](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/scripts/certify_census.py): Tree census combining LAPACK floating-point evaluation with exact `python-flint` certification for every chord with `|dQ/Q| <= 1e-6` (or every chord via `--exact-all`).
+- [scripts/alkane_census.py](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/scripts/alkane_census.py): Normalized-Laplacian census on trees of maximum degree 4 (Table 3).
+- [scripts/check_paper_claims.py](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/scripts/check_paper_claims.py): Exact and numerical checks of individual theorems, propositions, observations, and cubic facts behind Theorem 4.3.
+- [verify_spectral_braess.py](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/verify_spectral_braess.py): Standard-library floating-point cross-check for `3 <= n <= 12` (threshold `1e-8`).
+- [data/census_summary.json](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/data/census_summary.json): Per-order synchronizability census results.
+- [data/alkane_census.json](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/data/alkane_census.json): Per-order alkane carbon skeleton census results.
+- [data/PROVENANCE.md](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/data/PROVENANCE.md): Data provenance documentation.
+
+### Theorem 4.3 Proof Artifacts & Lean 4.36.0 Certificates
+- [proofs/theorem_4_3/README.md](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/proofs/theorem_4_3/README.md): Guide to interval-arithmetic (`mpmath.iv`), symbolic (`sympy`), and counterexample-search scripts behind Appendix A (Theorem 4.3).
+- [anc/S222Witness.lean](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/anc/S222Witness.lean): Lean 4.36.0 (`Init` only, no `sorry`) finite algebraic witness certificate.
+- [anc/S321Witness.lean](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/anc/S321Witness.lean): Lean 4.36.0 (`Init` only, no `sorry`) finite algebraic witness certificate.
+- [anc/ForkedSpiderCubics.lean](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/anc/ForkedSpiderCubics.lean): Lean 4.36.0 (`Init` only, no `sorry`) algebraic certificate for forked-spider cubics.
+- [anc/StarChordNormalizedLaplacian.lean](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/anc/StarChordNormalizedLaplacian.lean): Lean 4.36.0 (`Init` only, no `sorry`) normalized-Laplacian star-chord certificate.
+
+### Second Preprint: Average-Mixing Braess Chords (Order n <= 15)
+- [amb_chords/README.md](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/amb_chords/README.md): Paper source (`amb_chords/paper/`), scripts (`amb_chords/scripts/`), referee checks (`amb_chords/referee_checks/`), and summary files (`amb_chords/data/`) for *Average-mixing Braess chords in trees: a complete census up to order 15 and a twin-arm theorem*. Row-level compressed CSV census files are hosted on Zenodo.
+
+### Tests, CI & Metadata
+- [tests/test_spectral_braess_ci.py](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/tests/test_spectral_braess_ci.py): Unittest suite checking OEIS A000055 tree counts and exact Braess counts (`n = 3..9`), Weyl-Jensen certificate bounds (`n = 7, 8`), and zero-`sorry`/zero-`admit` hygiene across all 4 `.lean` files.
+- [tests/test_community_health_files.py](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/tests/test_community_health_files.py): Unittest check for required repository metadata and community health files.
+- [.github/workflows/proofgate-ci.yml](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/.github/workflows/proofgate-ci.yml): GitHub Actions workflow running Python 3.12 unittests and Lean 4.36.0 kernel verification (`--trust=0` and `leanchecker`) with SARIF v2.1.0 output.
+- [CITATION.cff](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/CITATION.cff): Machine-readable citation metadata (CFF 1.2.0).
+
+## How to Verify
+
+Run the CI unittest suite (Python 3.12, standard library only):
+
+```bash
+python -W error::DeprecationWarning -m unittest discover -s tests -v
+```
+
+Run the standalone floating-point cross-check (`3 <= n <= 12`, standard library only):
+
+```bash
+python3 verify_spectral_braess.py
+```
+
+Verify the 4 Lean 4.36.0 algebraic certificates (`leanprover/lean4:v4.36.0`, `Init` only):
+
+```bash
+lean anc/S222Witness.lean
+lean anc/S321Witness.lean
+lean anc/ForkedSpiderCubics.lean
+lean anc/StarChordNormalizedLaplacian.lean
+```
+
+Run the full census and paper-claim scripts (requires `numpy`, `networkx`, `python-flint`, and `sympy`):
+
+```bash
+python3 scripts/certify_census.py
+python3 scripts/alkane_census.py
+python3 scripts/check_paper_claims.py
+```
+
+Run the Theorem 4.3 interval-arithmetic and lemma checks from `proofs/theorem_4_3/` (requires `mpmath`, `sympy`, `numpy`):
+
+```bash
+cd proofs/theorem_4_3
+python3 certify_bounds.py
+python3 hand_bounds_check.py
+python3 assemble_R.py
+python3 exact_small_k.py
+python3 lemma_tests.py 200 mpmath
+python3 lemma_tests.py 200 numpy
+```
+
+## Citation and DOIs
+
+- **Author:** Alp Albayrak (ORCID: `0009-0008-9737-4477`)
+- **Repository:** https://github.com/alpalbayrak91-boop/spectral-braess-trees
+- **Citation file:** [CITATION.cff](https://github.com/alpalbayrak91-boop/spectral-braess-trees/blob/main/CITATION.cff)
+- **Synchronizability Braess Paradox on Trees (v1.1):** https://doi.org/10.5281/zenodo.24741215
+- **Synchronizability Braess Paradox on Trees (concept DOI, latest version):** https://doi.org/10.5281/zenodo.24728791
+- **Average-mixing Braess Chords in Trees (v1.0):** https://doi.org/10.5281/zenodo.24736200
