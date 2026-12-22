@@ -11,13 +11,11 @@ import pathlib
 import sys
 import unittest
 
-HERE = pathlib.Path(__file__).resolve().parent
-TOOLS_DIR = HERE.parent / "tools"
-for candidate_dir in (HERE, TOOLS_DIR):
-    if candidate_dir.is_dir() and str(candidate_dir) not in sys.path:
-        sys.path.insert(0, str(candidate_dir))
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import konu12_blg_1bba2187_exact_spectral_surprise_20261222 as mod
+from tools import konu12_blg_1bba2187_exact_spectral_surprise_20261222 as mod
 
 
 class TestBlg1bba2187ExactSpectralSurprise(unittest.TestCase):
