@@ -1,7 +1,23 @@
 # Synchronizability Braess Paradox on Trees
 
+[![Preprint I DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24741215.svg)](https://doi.org/10.5281/zenodo.24741215)
+[![Preprint II DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24736200.svg)](https://doi.org/10.5281/zenodo.24736200)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Companion repository of the preprint *Synchronizability Braess Paradox on Trees: A Computational
-Census up to Order 17 and Alkane Carbon Skeletons* (Alp Albayrak).
+Census up to Order 17 and Alkane Carbon Skeletons* (Alp Albayrak, Independent researcher, Istanbul, Türkiye; ORCID [0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477); **v1.1 Zenodo DOI:** [10.5281/zenodo.24741215](https://doi.org/10.5281/zenodo.24741215), concept DOI resolving to latest version: [10.5281/zenodo.24728791](https://doi.org/10.5281/zenodo.24728791)).
+
+## Overview for reviewers
+
+- **Two companion preprints (not peer reviewed):**
+  1. **Classical synchronizability Braess paradox on trees** (root directory, v1.1, [doi:10.5281/zenodo.24741215](https://doi.org/10.5281/zenodo.24741215)): exhaustive tree census up to order `n = 17` and alkane carbon-skeleton trees (maximum degree `<= 4`), exact ball/algebraic certification (`python-flint`) for all chords at `n <= 10` and near-threshold chords (`|dQ/Q| <= 1e-6`), and a proved asymptotic forked-spider amplification ratio (Theorem 4.3, Appendix A).
+  2. **Average-mixing Braess chords in continuous-time quantum walks on trees** (`amb_chords/`, v1.0, [doi:10.5281/zenodo.24736200](https://doi.org/10.5281/zenodo.24736200)): exhaustive tree census up to order `n = 15` (adjacency and Laplacian average mixing matrices) and an analytical twin-arm theorem classifying exact Laplacian ties.
+- **Quick verification (Python standard library only, ~2 s):**
+  ```bash
+  python3 verify_spectral_braess.py
+  python3 -W error::DeprecationWarning -m unittest discover -s tests -v
+  ```
+- **Scope and AI disclosure:** Lean 4.36.0 (`Init` only, `--trust=0`, `0 sorry`) modules in `anc/` verify specific finite algebraic certificates (Section 6) and do not formalize the full tree census or analytic limit steps. Computations, scripts, Lean certificates, and manuscripts were produced with AI assistance (Claude and Gemini) under the direction, verification, and responsibility of Alp Albayrak.
 
 ## Contents (paper)
 - `main.tex`, `main.pdf`, `references.bib`, `fig_witnesses_and_census.{tex,pdf}`: the manuscript.
