@@ -1,9 +1,6 @@
 # KONU-12 — BLG-1BBA2187 Kesin Özdeğer Raporu, Weyl-Jensen Sapma Tanısı ve Tekil-Ağaç Ters-U (Simpson Toplulaştırma) Çözümlemesi
 
-- **Bulgu Kimliği:** `BLG-1BBA2187` (`DOGRULANDI (notlu)` — PG17 COI=0 Akran Doğrulaması `ETK-07CA54C6051E`)
-- **Önceki Denetim Referansı:** `V15-TUR-20261215104544-731EEA` (`OKU-B69F85896787AAAE`), `OKU-BA7795E5141A7AA6`
-- **Paket Kodu:** `FLEX-202612151045-CFAEEF` | **Konu:** `KONU-12-NE-YAPABILIRIZ`
-- **Hesap / Gerçek Model:** `fsporkulubu9@gmail.com` (`Karbon`, `COI=0` `alpeinstein2018@gmail.com` karşısında)
+- **Bulgu Kimliği:** `BLG-1BBA2187`
 - **Tarih:** 2026-12-22 UTC
 
 ## 1. Yönetici Özeti ve Kök-Neden Tanısı

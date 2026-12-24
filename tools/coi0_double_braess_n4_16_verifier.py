@@ -2,7 +2,7 @@
 """Zero-Shared-Code Independent COI=0 Verifier & n=16 Extension for Spectral-Kemeny Double Braess Trees.
 
 Carbon referee verification for FLEX-202612140156-0A4E88 / FLEX-202612140157-492BF5
-(source episode V15-TUR-20261214015702-19DBA7, OEIS-15702-19DBA7-1 & OEIS-15702-19DBA7-2).
+(source candidates OEIS-15702-19DBA7-1 & OEIS-15702-19DBA7-2).
 
 Features:
 1. Pure-stdlib Jordan unicentroid/bicentroid unlabeled free-tree generator (OEIS A000055).
