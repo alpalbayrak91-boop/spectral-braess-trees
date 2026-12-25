@@ -103,5 +103,23 @@ class TestKemenyVsSgBraessCensus(unittest.TestCase):
         self.assertIn("P_7 + (v_0, v_2)", svg_txt)
 
 
+    def test_06_n15_unique_counterexample_witness_exact(self) -> None:
+        w = mod.verify_n15_counterexample_exact(use_numpy=False)
+        self.assertEqual(w["graph"], "T_15* + (6, 7)")
+        self.assertEqual(w["kappa_T_exact"], "577/14")
+        self.assertEqual(w["kappa_T_plus_chord_exact"], "1237/30")
+        self.assertEqual(w["delta_kappa_exact"], "2/105")
+        self.assertEqual(w["delta_sg_sign_exact"], 1)
+        self.assertEqual(w["sturm_separator_exact"], "167/4000")
+        self.assertEqual(w["sturm_roots_T_in_0_to_sep"], 1)
+        self.assertEqual(w["sturm_roots_G_in_0_to_sep"], 0)
+        self.assertAlmostEqual(w["Fq_sign_flip_q_star_star"], 2.641967, places=5)
+        saved_n15 = json.loads(
+            (REPO_ROOT / "data" / "kemeny_vs_sg_braess_n15_witness.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(w, saved_n15["n15_minimal_counterexample_witness"])
+
 if __name__ == "__main__":
     unittest.main()
