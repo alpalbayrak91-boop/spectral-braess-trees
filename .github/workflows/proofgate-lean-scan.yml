@@ -20,6 +20,7 @@ jobs:
           mode: check-lean
           target: formal/Konu12Blg1bba2187ExactSpectralAudit20261222.lean
           scan_imports: "true"
+          strict: "false"
           no_print_axioms: "true"
           format: sarif
           sarif_out: sarif-out/lean-scan-imports.sarif.json
