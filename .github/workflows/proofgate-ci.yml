@@ -25,8 +25,8 @@ jobs:
           ~/.elan/bin/elan default leanprover/lean4:v4.36.0
       - name: Run Spectral Braess Unittest Suite
         run: python -W error::DeprecationWarning -m unittest discover -s tests -v
-      - name: Run ProofGate v2.7.2 Composite Action (Lean 4.36.0 --trust=0 + leanchecker + SARIF v2.1.0)
-        uses: alpalbayrak91-boop/proofgate@28e453ced2d4054084bc632c16b8de8f9e63e767
+      - name: Run ProofGate v2.14.2 Composite Action (Lean 4.36.0 --trust=0 + leanchecker + SARIF v2.1.0)
+        uses: alpalbayrak91-boop/proofgate@d560b6e34e86cb733b17c9ba11c11aad486a7024 # v2.14.2
         with:
           mode: check-repo-ci
           target: .
