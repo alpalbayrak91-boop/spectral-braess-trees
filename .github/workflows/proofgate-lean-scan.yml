@@ -12,10 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v4
       - name: Run proofgate-lean (zero-Lean runner, pinned SHA)
-        uses: alpalbayrak91-boop/proofgate-lean@72bf59b5e791daaae30e8cf38b322a559575a9af # v0.1.0
+        uses: alpalbayrak91-boop/proofgate-lean@2bfacb9b5dc0086c90f9514e5d2a435093e1404e
         with:
           file: formal/Konu12Blg1bba2187ExactSpectralAudit20261222.lean
           strict: "true"
@@ -23,4 +24,24 @@ jobs:
           scan-imports: "true"
           sarif-out: sarif-out/lean-scan-imports.sarif.json
       - name: Verify SARIF v2.1.0 output
-        run: python3 -c 'import json, pathlib; d=json.loads(pathlib.Path("sarif-out/lean-scan-imports.sarif.json").read_text()); r=d.get("runs", [{}])[0]; print("SARIF_VERSION=", d.get("version"), "RUNS=", len(d.get("runs", [])), "RESULTS=", len(r.get("results", [])))'
+        if: always()
+        run: |
+          python3 - << 'PY'
+          import json, pathlib
+          p = pathlib.Path("sarif-out/lean-scan-imports.sarif.json")
+          assert p.is_file(), f"Missing SARIF file: {p}"
+          d = json.loads(p.read_text(encoding="utf-8"))
+          r = d.get("runs", [{}])[0]
+          results = r.get("results", [])
+          print("SARIF_VERSION=", d.get("version"), "RUNS=", len(d.get("runs", [])), "RESULTS=", len(results))
+          for item in results:
+              loc = (item.get("locations") or [{}])[0].get("physicalLocation", {})
+              uri = loc.get("artifactLocation", {}).get("uri", "")
+              line = loc.get("region", {}).get("startLine", "")
+              print(f"FINDING ruleId={item.get('ruleId')} uri={uri} startLine={line}")
+          PY
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('sarif-out/lean-scan-imports.sarif.json') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: sarif-out/lean-scan-imports.sarif.json
