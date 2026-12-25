@@ -14,14 +14,13 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Run ProofGate check-lean --scan-imports (zero-Lean runner, pinned SHA)
-        uses: alpalbayrak91-boop/proofgate@5c5ee21fb4673cc4c4552cb5524e666bebbf188c # v2.14.1
+      - name: Run proofgate-lean (zero-Lean runner, pinned SHA)
+        uses: alpalbayrak91-boop/proofgate-lean@72bf59b5e791daaae30e8cf38b322a559575a9af # v0.1.0
         with:
-          mode: check-lean
-          target: formal/Konu12Blg1bba2187ExactSpectralAudit20261222.lean
-          scan_imports: "true"
-          no_print_axioms: "true"
-          format: sarif
-          sarif_out: sarif-out/lean-scan-imports.sarif.json
+          file: formal/Konu12Blg1bba2187ExactSpectralAudit20261222.lean
+          strict: "true"
+          no-print-axioms: "true"
+          scan-imports: "true"
+          sarif-out: sarif-out/lean-scan-imports.sarif.json
       - name: Verify SARIF v2.1.0 output
-        run: python3 -c 'import json, pathlib; d=json.loads(pathlib.Path("sarif-out/lean-scan-imports.sarif.json").read_text()); print("SARIF_VERSION=", d.get("version"), "RUNS=", len(d.get("runs", [])))'
+        run: python3 -c 'import json, pathlib; d=json.loads(pathlib.Path("sarif-out/lean-scan-imports.sarif.json").read_text()); r=d.get("runs", [{}])[0]; print("SARIF_VERSION=", d.get("version"), "RUNS=", len(d.get("runs", [])), "RESULTS=", len(r.get("results", [])))'
