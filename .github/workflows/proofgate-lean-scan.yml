@@ -1,0 +1,28 @@
+name: ProofGate Lean Transitive Import Scan
+
+on:
+  push:
+    branches: [main, "ci/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  proofgate-lean-scan-imports:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ProofGate check-lean --scan-imports (zero-Lean runner, pinned SHA)
+        uses: alpalbayrak91-boop/proofgate@03cfaa86cc9d197b40b7a2970fc4c57db72f56c3
+        with:
+          mode: check-lean
+          target: formal/Konu12Blg1bba2187ExactSpectralAudit20261222.lean
+          scan_imports: "true"
+          strict: "false"
+          no_print_axioms: "true"
+          format: sarif
+          sarif_out: sarif-out/lean-scan-imports.sarif.json
+      - name: Verify SARIF v2.1.0 output
+        run: python3 -c 'import json, pathlib; d=json.loads(pathlib.Path("sarif-out/lean-scan-imports.sarif.json").read_text()); print("SARIF_VERSION=", d.get("version"), "RUNS=", len(d.get("runs", [])))'
