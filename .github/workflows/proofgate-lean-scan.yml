@@ -15,12 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run ProofGate check-lean --scan-imports (zero-Lean runner, pinned SHA)
-        uses: alpalbayrak91-boop/proofgate@4920d3d0904a5f4fe7e4cc39643c7113253a4759
+        uses: alpalbayrak91-boop/proofgate@5c5ee21fb4673cc4c4552cb5524e666bebbf188c # v2.14.1
         with:
           mode: check-lean
           target: formal/Konu12Blg1bba2187ExactSpectralAudit20261222.lean
           scan_imports: "true"
-          strict: "false"
           no_print_axioms: "true"
           format: sarif
           sarif_out: sarif-out/lean-scan-imports.sarif.json
