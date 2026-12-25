@@ -1,0 +1,102 @@
+{
+  "schema": "kemeny_vs_sg_braess_n15_witness_v1",
+  "scope": "Exhaustive check of all 7,741 non-isomorphic trees on n = 15 vertices (704,431 labeled nonedges) plus exact Q/Sturm certification of the unique minimal opposite-direction counterexample.",
+  "n15_exhaustive_summary": {
+    "n": 15,
+    "trees": 7741,
+    "labeled_nonedges": 704431,
+    "kappa_braess_with_strict_sg_increase": 1,
+    "unique_counterexample": "T_15* + (6, 7)",
+    "aut_order": 120,
+    "chord_fixed_under_aut": true
+  },
+  "p7_minimal_sg_only_witness": {
+    "graph": "P_7 + (v_0, v_2)",
+    "kappa_P7_exact": "73/6",
+    "kappa_P7_plus_v0v2_exact": "254/21",
+    "delta_kappa_exact": "-1/14",
+    "sg_P7_exact_formula": "1 - sqrt(3)/2",
+    "sg_P7_float": 0.133974596,
+    "sg_P7_plus_v0v2_float": 0.128281393,
+    "delta_sg_sign_exact": -1,
+    "Fq_sign_flip_q_star": 1.134657
+  },
+  "n15_minimal_counterexample_witness": {
+    "graph": "T_15* + (6, 7)",
+    "n": 15,
+    "tree_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        14
+      ]
+    ],
+    "chord": [
+      6,
+      7
+    ],
+    "aut_order": 120,
+    "chord_fixed_under_aut": true,
+    "kappa_T_exact": "577/14",
+    "kappa_T_plus_chord_exact": "1237/30",
+    "delta_kappa_exact": "2/105",
+    "sg_T_float": 0.041719874,
+    "sg_T_plus_chord_float": 0.041771125,
+    "delta_sg_sign_exact": 1,
+    "sturm_separator_exact": "167/4000",
+    "sturm_roots_T_in_0_to_sep": 1,
+    "sturm_roots_G_in_0_to_sep": 0,
+    "Fq_sign_flip_q_star_star": 2.641967
+  }
+}

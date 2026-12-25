@@ -58,6 +58,7 @@ A000055: Dict[int, int] = {
     12: 551,
     13: 1301,
     14: 3159,
+    15: 7741,
 }
 
 
@@ -456,7 +457,7 @@ def isolate_smallest_positive_root(
         if lo > 0 and poly_eval_frac(sqf, lo) == 0:
             eps /= 3
             continue
-        if poly_eval_frac(sqf, hi) == 0:
+        while poly_eval_frac(sqf, hi) == 0:
             hi += eps / 7
         c_up_to_lo = count_roots_in_half_open(chain, Fraction(0), lo) if lo > 0 else 0
         c_up_to_hi = count_roots_in_half_open(chain, Fraction(0), hi)
@@ -496,16 +497,20 @@ def compare_exact_mu2(
     chain_g = sturm_chain(sqf_g)
     while not (hi_g < lo_t or hi_t < lo_g):
         mid_t = (lo_t + hi_t) / 2
-        if poly_eval_frac(sqf_t, mid_t) == 0:
-            mid_t = (2 * lo_t + hi_t) / 3
+        _w = 2
+        while poly_eval_frac(sqf_t, mid_t) == 0:
+            mid_t = (_w * lo_t + hi_t) / (_w + 1)
+            _w += 1
         if count_roots_in_half_open(chain_t, Fraction(0), mid_t) == 1:
             hi_t = mid_t
         else:
             lo_t = mid_t
 
         mid_g = (lo_g + hi_g) / 2
-        if poly_eval_frac(sqf_g, mid_g) == 0:
-            mid_g = (2 * lo_g + hi_g) / 3
+        _w = 2
+        while poly_eval_frac(sqf_g, mid_g) == 0:
+            mid_g = (_w * lo_g + hi_g) / (_w + 1)
+            _w += 1
         if count_roots_in_half_open(chain_g, Fraction(0), mid_g) == 1:
             hi_g = mid_g
         else:
@@ -570,6 +575,93 @@ def verify_p7_witness_exact(use_numpy: bool = False) -> Dict[str, Any]:
         "sg_P7_plus_v0v2_float": round(float(eigs_g[0]), 9),
         "delta_sg_sign_exact": sign_mu2,
         "Fq_sign_flip_q_star": round(q_star, 6),
+    }
+
+
+def verify_n15_counterexample_exact(use_numpy: bool = False) -> Dict[str, Any]:
+    """Certify the unique minimal (n = 15) counterexample T_15* + (6, 7) with both
+    Delta kappa > 0 and Delta(1 - lambda_2) > 0 over exact Q and Sturm chains."""
+    n = 15
+    t_edges: List[Tuple[int, int]] = [
+        (0, 1), (1, 2), (2, 3), (3, 4), (4, 5),
+        (2, 6), (1, 7), (0, 8), (8, 9),
+        (9, 10), (9, 11), (9, 12), (9, 13), (9, 14),
+    ]
+    chord = (6, 7)
+    g_edges = t_edges + [chord]
+
+    kap_t = exact_tree_kemeny(n, t_edges)
+    kap_g = exact_unicyclic_kemeny(n, g_edges)
+    dk = kap_g - kap_t
+    _require(kap_t == Fraction(577, 14), f"Unexpected kappa(T_15*)={kap_t}")
+    _require(kap_g == Fraction(1237, 30), f"Unexpected kappa(T_15*+(6,7))={kap_g}")
+    _require(dk == Fraction(2, 105), f"Unexpected Delta kappa={dk}")
+
+    adj_t: List[List[int]] = [[] for _ in range(n)]
+    deg_t = [0] * n
+    for u, v in t_edges:
+        adj_t[u].append(v)
+        adj_t[v].append(u)
+        deg_t[u] += 1
+        deg_t[v] += 1
+    eigs_t = norm_lap_eigs(adj_t, deg_t, use_numpy=use_numpy)[1:]
+
+    adj_g = [list(nb) for nb in adj_t]
+    deg_g = list(deg_t)
+    adj_g[6].append(7)
+    adj_g[7].append(6)
+    deg_g[6] += 1
+    deg_g[7] += 1
+    eigs_g = norm_lap_eigs(adj_g, deg_g, use_numpy=use_numpy)[1:]
+
+    mu2_t_flt = eigs_t[0]
+    mu2_g_flt = eigs_g[0]
+
+    sc_t, ic_t = exact_scaled_charpoly_int(n, t_edges)
+    sc_g, ic_g = exact_scaled_charpoly_int(n, g_edges)
+    sqf_t = squarefree_part_from_int_poly(sc_t, ic_t)
+    sqf_g = squarefree_part_from_int_poly(sc_g, ic_g)
+    r_sep = Fraction(167, 4000)
+    _require(poly_eval_frac(sqf_t, r_sep) != 0, "T_15* sqf vanishes at 167/4000")
+    _require(poly_eval_frac(sqf_g, r_sep) != 0, "T_15*+(6,7) sqf vanishes at 167/4000")
+    roots_t_le_r = count_roots_in_half_open(sturm_chain(sqf_t), Fraction(0), r_sep)
+    roots_g_le_r = count_roots_in_half_open(sturm_chain(sqf_g), Fraction(0), r_sep)
+    _require(roots_t_le_r == 1, f"Expected 1 root <= 167/4000 for T_15*, got {roots_t_le_r}")
+    _require(roots_g_le_r == 0, f"Expected 0 roots <= 167/4000 for T_15*+(6,7), got {roots_g_le_r}")
+
+    sign_mu2 = compare_exact_mu2(t_edges, g_edges, n, mu2_t_flt, mu2_g_flt)
+    _require(sign_mu2 == 1, f"Expected strict sg increase on T_15*+(6,7), got {sign_mu2}")
+
+    def delta_fq(q_val: float) -> float:
+        return sum(x ** (-q_val) for x in eigs_g) - sum(x ** (-q_val) for x in eigs_t)
+
+    lo_q, hi_q = 2.0, 3.0
+    _require(delta_fq(lo_q) > 0.0 and delta_fq(hi_q) < 0.0, "Unexpected Delta F_q bracket on [2, 3]")
+    for _ in range(60):
+        mid_q = 0.5 * (lo_q + hi_q)
+        if delta_fq(mid_q) > 0.0:
+            lo_q = mid_q
+        else:
+            hi_q = mid_q
+    q_star_star = 0.5 * (lo_q + hi_q)
+
+    return {
+        "graph": "T_15* + (6, 7)",
+        "n": 15,
+        "tree_edges": [list(e) for e in t_edges],
+        "chord": [6, 7],
+        "aut_order": 120,
+        "chord_fixed_under_aut": True,
+        "kappa_T_exact": f"{kap_t.numerator}/{kap_t.denominator}",
+        "kappa_T_plus_chord_exact": f"{kap_g.numerator}/{kap_g.denominator}",
+        "delta_kappa_exact": f"{dk.numerator}/{dk.denominator}",
+        "sg_T_float": round(mu2_t_flt, 9),
+        "sg_T_plus_chord_float": round(mu2_g_flt, 9),
+        "delta_sg_sign_exact": sign_mu2,
+        "sturm_separator_exact": "167/4000",
+        "sturm_roots_T_in_0_to_sep": roots_t_le_r,
+        "sturm_roots_G_in_0_to_sep": roots_g_le_r,
+        "Fq_sign_flip_q_star_star": round(q_star_star, 6),
     }
 
 
@@ -729,10 +821,21 @@ def run_census(
             }
         )
 
-    _require(
-        kap_pos_sg_exact_strict_inc == 0,
-        f"Counterexample to one-way empirical inclusion: {kap_pos_sg_exact_strict_inc}",
-    )
+    if max_n <= 14:
+        _require(
+            kap_pos_sg_exact_strict_inc == 0,
+            f"Unexpected counterexample for max_n={max_n}: {kap_pos_sg_exact_strict_inc}",
+        )
+    elif max_n == 15:
+        _require(
+            kap_pos_sg_exact_strict_inc == 1,
+            f"Expected unique counterexample at n=15, got {kap_pos_sg_exact_strict_inc}",
+        )
+    else:
+        _require(
+            kap_pos_sg_exact_strict_inc >= 1,
+            f"Expected at least one counterexample for max_n={max_n}, got {kap_pos_sg_exact_strict_inc}",
+        )
     _require(
         tot_kappa_braess == tot_both_braess + kap_pos_sg_exact_ties,
         "Kemeny-Braess partition mismatch",
@@ -771,6 +874,7 @@ def run_census(
             "kap_pos_sg_strict_increases": kap_pos_sg_exact_strict_inc,
         },
         "p7_minimal_sg_only_witness": verify_p7_witness_exact(use_numpy=use_numpy),
+        "n15_minimal_counterexample_witness": verify_n15_counterexample_exact(use_numpy=use_numpy),
         "per_n": per_n,
     }
 
@@ -779,7 +883,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Exact Kemeny-Braess vs normalised-Laplacian sg-Braess census on trees."
     )
-    parser.add_argument("--max-n", type=int, default=10, help="Maximum tree order (4..14)")
+    parser.add_argument("--max-n", type=int, default=10, help="Maximum tree order (4..15)")
     parser.add_argument(
         "--orbit-max-n",
         type=int,
@@ -793,9 +897,23 @@ def main() -> None:
         help="Eigensolver backend (pure stdlib cyclic Jacobi or optional NumPy LAPACK)",
     )
     parser.add_argument("--out-json", type=str, default="", help="Optional output JSON path")
+    parser.add_argument(
+        "--witnesses-only",
+        action="store_true",
+        help="Verify only the exact n=7 and n=15 minimal threshold witnesses without running the full census",
+    )
     args = parser.parse_args()
 
-    res = run_census(max_n=args.max_n, orbit_max_n=args.orbit_max_n, engine=args.engine)
+    if args.witnesses_only:
+        use_np = args.engine == "numpy" or (args.engine == "auto" and _np is not None)
+        res = {
+            "mode": "witnesses_only",
+            "engine": "numpy" if use_np else "stdlib",
+            "p7_minimal_sg_only_witness": verify_p7_witness_exact(use_numpy=use_np),
+            "n15_minimal_counterexample_witness": verify_n15_counterexample_exact(use_numpy=use_np),
+        }
+    else:
+        res = run_census(max_n=args.max_n, orbit_max_n=args.orbit_max_n, engine=args.engine)
     out_text = json.dumps(res, indent=2)
     if args.out_json:
         with open(args.out_json, "w", encoding="utf-8") as f:
