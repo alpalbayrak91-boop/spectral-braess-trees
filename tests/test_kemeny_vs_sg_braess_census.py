@@ -121,5 +121,33 @@ class TestKemenyVsSgBraessCensus(unittest.TestCase):
         )
         self.assertEqual(w, saved_n15["n15_minimal_counterexample_witness"])
 
+    def test_07_n15_tree_generation_and_saved_n15_census_invariants(self) -> None:
+        trees_15 = mod.generate_unlabeled_trees(15)[15]
+        self.assertEqual(len(trees_15), 7741)
+        saved15 = json.loads(
+            (REPO_ROOT / "data" / "kemeny_vs_sg_braess_n15.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(saved15["max_n"], 15)
+        tot = saved15["totals"]
+        self.assertEqual(tot["trees"], 13185)
+        self.assertEqual(tot["labeled_nonedges"], 1083443)
+        self.assertEqual(tot["kappa_braess_total"], 130273)
+        self.assertEqual(
+            tot["kappa_braess_total"],
+            tot["kappa_braess_with_strict_sg_decrease"]
+            + tot["kappa_braess_with_exact_sg_tie"]
+            + tot["kappa_braess_with_strict_sg_increase"],
+        )
+        self.assertEqual(tot["kappa_braess_with_strict_sg_increase"], 1)
+        rows15 = saved15["per_n"]
+        self.assertEqual([r["n"] for r in rows15], list(range(4, 16)))
+        for r in rows15:
+            self.assertEqual(
+                r["kappa_braess"],
+                r["both_braess_dk_pos_dsg_neg"]
+                + r["kappa_pos_sg_exact_tie"]
+                + r["kappa_pos_sg_strict_inc"],
+            )
+
 if __name__ == "__main__":
     unittest.main()

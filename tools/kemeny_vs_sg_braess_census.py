@@ -2,10 +2,10 @@
 # SPDX-FileCopyrightText: 2026 Alp Albayrak
 # SPDX-License-Identifier: MIT
 """Exact and exhaustive census comparing Kemeny-Braess nonedges and
-normalised-Laplacian spectral-gap (sg-Braess) nonedges on trees (4 <= n <= 14).
+normalised-Laplacian spectral-gap (sg-Braess) nonedges on trees (4 <= n <= 15).
 
 Bridges Bodirsky-Ciardo-Kang (arXiv:2610.24143) Kemeny-Braess paradox on trees
-with the normalised-Laplacian spectral-gap Braess paradox (doi:10.5281/zenodo.24741215):
+with the normalised-Laplacian spectral-gap Braess paradox (cf. Eldan-Racz-Schramm, arXiv:1504.07669):
   1. Separates labeled nonedges C(n-1, 2) on each non-isomorphic tree representative
      from exact Aut(T)-equivalence classes (chord orbits via vertex-marked AHU center codes).
   2. Audits every nonedge with |Delta kappa| <= 1e-5 in exact Q (fractions.Fraction)
@@ -115,7 +115,7 @@ def canonical_tree_id(edges: Sequence[Tuple[int, int]], n: int) -> str:
 
 
 def generate_unlabeled_trees(max_n: int) -> Dict[int, List[List[Tuple[int, int]]]]:
-    _require(1 <= max_n <= 14, f"max_n={max_n} outside supported A000055 table 1..14")
+    _require(1 <= max_n <= 15, f"max_n={max_n} outside supported A000055 table 1..15")
     trees: Dict[int, List[List[Tuple[int, int]]]] = {1: [[]], 2: [[(0, 1)]]}
     for n in range(3, max_n + 1):
         seen: Dict[str, List[Tuple[int, int]]] = {}
@@ -670,7 +670,7 @@ def run_census(
     orbit_max_n: int = 10,
     engine: str = "auto",
 ) -> Dict[str, Any]:
-    _require(4 <= max_n <= 14, f"max_n={max_n} must satisfy 4 <= max_n <= 14")
+    _require(4 <= max_n <= 15, f"max_n={max_n} must satisfy 4 <= max_n <= 15")
     _require(engine in ("auto", "stdlib", "numpy"), f"Unknown engine={engine}")
     if engine == "numpy" and _np is None:
         raise RuntimeError("engine='numpy' requested but numpy is not installed")
@@ -837,7 +837,7 @@ def run_census(
             f"Expected at least one counterexample for max_n={max_n}, got {kap_pos_sg_exact_strict_inc}",
         )
     _require(
-        tot_kappa_braess == tot_both_braess + kap_pos_sg_exact_ties,
+        tot_kappa_braess == tot_both_braess + kap_pos_sg_exact_ties + kap_pos_sg_exact_strict_inc,
         "Kemeny-Braess partition mismatch",
     )
 
