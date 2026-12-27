@@ -60,13 +60,16 @@ the Zenodo record only. See `amb_chords/README.md`.
 ## License
 Manuscript: CC BY 4.0. Code and Lean files: MIT (see `LICENSE`).
 
-## Kemeny-Braess vs normalised-Laplacian spectral-gap census (`4 <= n <= 14`)
+## Kemeny-Braess vs normalised-Laplacian spectral-gap census (`4 <= n <= 15`)
 
-`tools/kemeny_vs_sg_braess_census.py`, `data/kemeny_vs_sg_braess_n14.json`, and `figures/kemeny_vs_sg_braess_n14.svg` compare random-walk Kemeny-Braess nonedges (`Delta kappa > 0`, cf. Bodirsky, Ciardo, and Kang, [arXiv:2610.24143](https://arxiv.org/abs/2610.24143)) against normalised-Laplacian spectral-gap Braess nonedges (`Delta(1 - lambda_2) < 0`) across all `5,444` non-isomorphic trees and `379,012` labeled nonedges on `4 <= n <= 14` vertices:
+`tools/kemeny_vs_sg_braess_census.py`, `data/kemeny_vs_sg_braess_n14.json`, `data/kemeny_vs_sg_braess_n15.json`, `data/kemeny_vs_sg_braess_n15_witness.json`, and `figures/kemeny_vs_sg_braess_n14.svg` compare random-walk Kemeny-Braess nonedges (`Delta kappa > 0`, cf. Bodirsky, Ciardo, and Kang, [arXiv:2610.24143](https://arxiv.org/abs/2610.24143)) against normalised-Laplacian spectral-gap Braess nonedges (`Delta(1 - lambda_2) < 0`, cf. Eldan, Rácz, and Schramm, [arXiv:1504.07669](https://arxiv.org/abs/1504.07669)) across all `13,185` non-isomorphic trees and `1,083,443` labeled nonedges on `4 <= n <= 15` vertices:
 
-- **Zero-exception empirical one-way inclusion (`4 <= n <= 14`):** Among all `47,234` Kemeny-Braess nonedges (`Delta kappa > 0`), `46,424` strictly decrease the spectral gap (`1 - lambda_2`), `810` leave `1 - lambda_2` exactly unchanged (certified via square-free polynomial GCD and Sturm chains in `Z[w]`), and `0` strictly increase `1 - lambda_2`.
-- **Converse failure from order `n = 7`:** `45,062` nonedges strictly decrease `1 - lambda_2` while strictly decreasing Kemeny's constant (`Delta kappa < 0`), plus `165` exact `Delta kappa = 0` ties. The minimal witness is `P_7 + (v_0, v_2)` (`kappa: 73/6 -> 254/21`, `Delta kappa = -1/14 < 0`; `1 - lambda_2: 1 - sqrt(3)/2 -> 0.128281393`, `Delta(1 - lambda_2) < 0`; spectral-moment crossover `q* = 1.134657`).
-- **Zero-dependency reproduction (`Python 3` standard library):**
+- **Zero-exception one-way inclusion through `n = 14` (`4 <= n <= 14`, `5,444` trees, `379,012` labeled nonedges):** Among all `47,234` Kemeny-Braess nonedges (`Delta kappa > 0`), `46,424` strictly decrease the spectral gap (`1 - lambda_2`), `810` leave `1 - lambda_2` exactly unchanged (certified via square-free polynomial GCD and Sturm chains in `Z[w]`), and `0` strictly increase `1 - lambda_2`.
+- **Converse failure from order `n = 7`:** Across `4 <= n <= 14`, `45,062` nonedges strictly decrease `1 - lambda_2` while strictly decreasing Kemeny's constant (`Delta kappa < 0`), plus `165` exact `Delta kappa = 0` ties (`131,429` strict + `257` exact ties across `4 <= n <= 15`). The minimal witness is `P_7 + (v_0, v_2)` (`kappa: 73/6 -> 254/21`, `Delta kappa = -1/14 < 0`; `1 - lambda_2: 1 - sqrt(3)/2 -> 0.128281393`, `Delta(1 - lambda_2) < 0`; spectral-moment crossover `q* = 1.134657`).
+- **Unique order-15 counterexample (`n = 15`, `7,741` trees, `704,431` labeled nonedges):** Among `83,039` Kemeny-Braess nonedges at `n = 15` (`82,167` strict decrease, `871` exact ties, `1` strict increase), the `n <= 14` inclusion breaks on a single caterpillar witness `T_15* + (6, 7)` (`|Aut(T_15*)| = 120`, chord orbit size `1`): `kappa` increases strictly from `577/14` to `1237/30` (`Delta kappa = +2/105 > 0`) while `1 - lambda_2` increases strictly from `0.041719874` to `0.041771125` (certified by rational Sturm separator `r = 167/4000`, `q** = 2.641967`).
+- **Zero-dependency reproduction (`Python 3` standard library, `--max-n` up to `15`):**
   ```bash
   python3 tools/kemeny_vs_sg_braess_census.py --max-n 10 --engine stdlib
+  python3 tools/kemeny_vs_sg_braess_census.py --witnesses-only --engine stdlib
+  python3 tools/kemeny_vs_sg_braess_census.py --max-n 15 --engine auto
   ```

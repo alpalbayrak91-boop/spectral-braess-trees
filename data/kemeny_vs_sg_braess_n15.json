@@ -1,0 +1,276 @@
+{
+  "max_n": 15,
+  "engine": "numpy",
+  "elapsed_sec": 56.466,
+  "counting_convention": "labeled_nonedges counts all C(n-1, 2) nonedges on each non-isomorphic tree representative (unreduced by Aut(T)); distinct_aut_chord_orbits gives the exact Aut(T)-orbit count up to n = 10.",
+  "totals": {
+    "trees": 13185,
+    "labeled_nonedges": 1083443,
+    "kappa_braess_total": 130273,
+    "kappa_braess_with_strict_sg_decrease": 128591,
+    "kappa_braess_with_exact_sg_tie": 1681,
+    "kappa_braess_with_strict_sg_increase": 1,
+    "sg_braess_total": 260277,
+    "sg_only_with_strict_kappa_improvement_dk_neg_cumulative": 131429,
+    "sg_only_with_exact_kappa_tie_dk_zero_cumulative": 257
+  },
+  "exact_arithmetic_loophole_audits": {
+    "near_zero_dk_threshold": 1e-05,
+    "near_zero_dk_audited_in_Q": 276,
+    "near_zero_dk_exact_zero": 276,
+    "near_zero_dk_exact_neg": 0,
+    "near_zero_dk_exact_pos": 0,
+    "kap_pos_borderline_sg_threshold": -1e-06,
+    "kap_pos_borderline_sg_audited_via_Sturm_GCD": 1701,
+    "kap_pos_sg_exact_ties_GCD": 1681,
+    "kap_pos_sg_tiny_strict_decreases": 19,
+    "kap_pos_sg_strict_increases": 1
+  },
+  "p7_minimal_sg_only_witness": {
+    "graph": "P_7 + (v_0, v_2)",
+    "kappa_P7_exact": "73/6",
+    "kappa_P7_plus_v0v2_exact": "254/21",
+    "delta_kappa_exact": "-1/14",
+    "sg_P7_exact_formula": "1 - sqrt(3)/2",
+    "sg_P7_float": 0.133974596,
+    "sg_P7_plus_v0v2_float": 0.128281393,
+    "delta_sg_sign_exact": -1,
+    "Fq_sign_flip_q_star": 1.134657
+  },
+  "n15_minimal_counterexample_witness": {
+    "graph": "T_15* + (6, 7)",
+    "n": 15,
+    "tree_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        14
+      ]
+    ],
+    "chord": [
+      6,
+      7
+    ],
+    "aut_order": 120,
+    "chord_fixed_under_aut": true,
+    "kappa_T_exact": "577/14",
+    "kappa_T_plus_chord_exact": "1237/30",
+    "delta_kappa_exact": "2/105",
+    "sg_T_float": 0.041719874,
+    "sg_T_plus_chord_float": 0.041771125,
+    "delta_sg_sign_exact": 1,
+    "sturm_separator_exact": "167/4000",
+    "sturm_roots_T_in_0_to_sep": 1,
+    "sturm_roots_G_in_0_to_sep": 0,
+    "Fq_sign_flip_q_star_star": 2.641967
+  },
+  "per_n": [
+    {
+      "n": 4,
+      "trees": 2,
+      "labeled_nonedges": 6,
+      "distinct_aut_chord_orbits": 3,
+      "kappa_braess": 3,
+      "sg_braess": 3,
+      "both_braess_dk_pos_dsg_neg": 3,
+      "kappa_pos_sg_exact_tie": 0,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 0,
+      "sg_only_dk_zero": 0
+    },
+    {
+      "n": 5,
+      "trees": 3,
+      "labeled_nonedges": 18,
+      "distinct_aut_chord_orbits": 9,
+      "kappa_braess": 7,
+      "sg_braess": 7,
+      "both_braess_dk_pos_dsg_neg": 7,
+      "kappa_pos_sg_exact_tie": 0,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 0,
+      "sg_only_dk_zero": 0
+    },
+    {
+      "n": 6,
+      "trees": 6,
+      "labeled_nonedges": 60,
+      "distinct_aut_chord_orbits": 27,
+      "kappa_braess": 16,
+      "sg_braess": 16,
+      "both_braess_dk_pos_dsg_neg": 16,
+      "kappa_pos_sg_exact_tie": 0,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 0,
+      "sg_only_dk_zero": 0
+    },
+    {
+      "n": 7,
+      "trees": 11,
+      "labeled_nonedges": 165,
+      "distinct_aut_chord_orbits": 79,
+      "kappa_braess": 33,
+      "sg_braess": 51,
+      "both_braess_dk_pos_dsg_neg": 32,
+      "kappa_pos_sg_exact_tie": 1,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 19,
+      "sg_only_dk_zero": 0
+    },
+    {
+      "n": 8,
+      "trees": 23,
+      "labeled_nonedges": 483,
+      "distinct_aut_chord_orbits": 233,
+      "kappa_braess": 88,
+      "sg_braess": 122,
+      "both_braess_dk_pos_dsg_neg": 85,
+      "kappa_pos_sg_exact_tie": 3,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 36,
+      "sg_only_dk_zero": 1
+    },
+    {
+      "n": 9,
+      "trees": 47,
+      "labeled_nonedges": 1316,
+      "distinct_aut_chord_orbits": 679,
+      "kappa_braess": 204,
+      "sg_braess": 331,
+      "both_braess_dk_pos_dsg_neg": 195,
+      "kappa_pos_sg_exact_tie": 9,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 131,
+      "sg_only_dk_zero": 5
+    },
+    {
+      "n": 10,
+      "trees": 106,
+      "labeled_nonedges": 3816,
+      "distinct_aut_chord_orbits": 1987,
+      "kappa_braess": 553,
+      "sg_braess": 970,
+      "both_braess_dk_pos_dsg_neg": 532,
+      "kappa_pos_sg_exact_tie": 21,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 436,
+      "sg_only_dk_zero": 2
+    },
+    {
+      "n": 11,
+      "trees": 235,
+      "labeled_nonedges": 10575,
+      "distinct_aut_chord_orbits": null,
+      "kappa_braess": 1462,
+      "sg_braess": 2621,
+      "both_braess_dk_pos_dsg_neg": 1417,
+      "kappa_pos_sg_exact_tie": 45,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 1199,
+      "sg_only_dk_zero": 5
+    },
+    {
+      "n": 12,
+      "trees": 551,
+      "labeled_nonedges": 30305,
+      "distinct_aut_chord_orbits": null,
+      "kappa_braess": 4003,
+      "sg_braess": 7358,
+      "both_braess_dk_pos_dsg_neg": 3904,
+      "kappa_pos_sg_exact_tie": 99,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 3437,
+      "sg_only_dk_zero": 17
+    },
+    {
+      "n": 13,
+      "trees": 1301,
+      "labeled_nonedges": 85866,
+      "distinct_aut_chord_orbits": null,
+      "kappa_braess": 10838,
+      "sg_braess": 20851,
+      "both_braess_dk_pos_dsg_neg": 10635,
+      "kappa_pos_sg_exact_tie": 203,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 10150,
+      "sg_only_dk_zero": 66
+    },
+    {
+      "n": 14,
+      "trees": 3159,
+      "labeled_nonedges": 246402,
+      "distinct_aut_chord_orbits": null,
+      "kappa_braess": 30027,
+      "sg_braess": 59321,
+      "both_braess_dk_pos_dsg_neg": 29598,
+      "kappa_pos_sg_exact_tie": 429,
+      "kappa_pos_sg_strict_inc": 0,
+      "sg_only_dk_neg": 29654,
+      "sg_only_dk_zero": 69
+    },
+    {
+      "n": 15,
+      "trees": 7741,
+      "labeled_nonedges": 704431,
+      "distinct_aut_chord_orbits": null,
+      "kappa_braess": 83039,
+      "sg_braess": 168626,
+      "both_braess_dk_pos_dsg_neg": 82167,
+      "kappa_pos_sg_exact_tie": 871,
+      "kappa_pos_sg_strict_inc": 1,
+      "sg_only_dk_neg": 86367,
+      "sg_only_dk_zero": 92
+    }
+  ]
+}
